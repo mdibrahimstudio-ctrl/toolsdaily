@@ -74,7 +74,7 @@ console.log('FRACTION STATIC');
     const schema = (faq ? faq.mainEntity : []).map((q) => ({ name: q.name, text: q.acceptedAnswer.text }));
     ok(visible.length === 3 && JSON.stringify(visible) === JSON.stringify(schema), `fraction: FAQPage schema exactly matches the ${visible.length} visible FAQs`);
   }
-  ok(html.includes('<p>68 tools · New tools added regularly.</p>'), 'fraction: footer says 68 tools');
+  ok(html.includes('<p>73 tools · New tools added regularly.</p>'), 'fraction: footer says 73 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'fraction: no emoji anywhere on the page');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   const related = ['percentage-calculator', 'scientific-calculator', 'unit-converter', 'bmi-calculator', 'date-difference-calculator'];
