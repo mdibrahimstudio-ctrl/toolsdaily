@@ -21,6 +21,7 @@
 - [Compress PDF](https://toolsdaily.vercel.app/pdf-compressor/): Free PDF compressor: shrink a PDF for email and upload limits, with a quality choice and before/after sizes.
 - [Calorie & TDEE Calculator](https://toolsdaily.vercel.app/calorie-tdee-calculator/): Free calorie and TDEE calculator: work out your BMR with the Mifflin-St Jeor formula and your daily calories for cutting, maintaining or bulking.
 - [Currency Converter](https://toolsdaily.vercel.app/currency-converter/): Free currency converter: convert between 150+ currencies with live exchange rates, with an offline fallback when you are not connected.
+- [Countdown to Date](https://toolsdaily.vercel.app/countdown-to-date/): Free countdown to date: count down the days, hours, minutes and seconds to any event date — with a live ticking display and a shareable link.
 - [Date Difference Calculator](https://toolsdaily.vercel.app/date-difference-calculator/): Free date difference calculator: find the days, weeks and calendar months between any two dates, including leap years, and add or subtract days from a date.
 - [Dice Roller & Coin Flip](https://toolsdaily.vercel.app/dice-roller-coin-flip/): Free dice roller and coin flip: roll d4, d6, d8, d10, d12 or d20 dice, up to 10 at once, with roll history — plus a coin flip with heads and tails totals.
 - [Discount Calculator](https://toolsdaily.vercel.app/discount-calculator/): Free discount calculator: work out the final price and your savings from any price, percent off and quantity.
@@ -29,6 +30,7 @@
 - [GPA Calculator](https://toolsdaily.vercel.app/gpa-calculator/): Free GPA calculator: work out your GPA on a 4.0 scale from course grades and credit hours, and find the GPA you need to hit your target.
 - [Fraction Calculator](https://toolsdaily.vercel.app/fraction-calculator/): Free fraction calculator: add, subtract, multiply and divide fractions — auto-simplified with decimal output and step-by-step working.
 - [Gold Weight Converter](https://toolsdaily.vercel.app/gold-weight-converter/): Free gold weight converter: convert between tola, bhori, masha, ratti, grams, kilograms and troy ounces.
+- [Hash Generator](https://toolsdaily.vercel.app/hash-generator/): Free hash generator: generate MD5, SHA-1, SHA-256 and SHA-512 hashes for text or an uploaded file, entirely in your browser.
 - [Image Compressor](https://toolsdaily.vercel.app/image-compressor/): Free image compressor: reduce image file size with a quality slider and optional resize.
 - [Image Converter](https://toolsdaily.vercel.app/image-converter/): Free image converter: change images between PNG, JPEG and WebP formats online.
 - [Image Cropper](https://toolsdaily.vercel.app/image-cropper/): Free image cropper: drag to crop any photo, lock it to an aspect ratio like 1:1 or 16:9, or type exact pixel coordinates.
@@ -36,6 +38,7 @@
 - [Image SynthID Remover](https://toolsdaily.vercel.app/image-synthid-remover/): Free Image SynthID Remover: see the hidden data your photo carries — EXIF, GPS, XMP and C2PA — and download a clean copy with it stripped.
 - [Image to PDF](https://toolsdaily.vercel.app/image-to-pdf/): Free image to PDF converter: turn one or more JPG and PNG images into a single PDF, one image per page.
 - [JSON Formatter](https://toolsdaily.vercel.app/json-formatter/): Free JSON formatter and validator: pretty-print, minify and check JSON with clear error messages.
+- [JWT Decoder](https://toolsdaily.vercel.app/jwt-decoder/): Free JWT decoder: decode a JSON Web Token’s header and payload, check its expiry — the token never leaves your device.
 - [Lorem Ipsum Generator](https://toolsdaily.vercel.app/lorem-ipsum-generator/): Free lorem ipsum generator: create placeholder text by paragraphs, sentences or words, with the classic 'Lorem ipsum dolor sit amet…' opening.
 - [Land Area Converter](https://toolsdaily.vercel.app/land-area-converter/): Free land area converter: convert between decimal, katha, bigha, acre, hectare, square feet, square metres, marla and kanal.
 - [Loan Calculator](https://toolsdaily.vercel.app/loan-calculator/): Free loan calculator: work out the monthly payment, total interest and payoff time, with a full amortization schedule and CSV download.
@@ -65,9 +68,11 @@
 - [Stopwatch & Countdown Timer](https://toolsdaily.vercel.app/stopwatch-countdown-timer/): Free online stopwatch with lap times and a countdown timer with presets and an alarm, right in your browser.
 - [Text Case Converter](https://toolsdaily.vercel.app/text-case-converter/): Free text case converter: change text to UPPERCASE, lowercase, Title Case, Sentence case, alternating case, or reverse it.
 - [Text to Speech](https://toolsdaily.vercel.app/text-to-speech/): Free text to speech reader: type or paste any text and hear it read aloud in your browser, with your choice of voice, speed and pitch.
+- [Time Zone Converter](https://toolsdaily.vercel.app/time-zone-converter/): Free time zone converter: convert any time between time zones, DST-aware, with a live world clock.
 - [Tip Calculator](https://toolsdaily.vercel.app/tip-calculator/): Free tip calculator: work out the tip, the total bill and each person's share.
 - [Typing Speed Test](https://toolsdaily.vercel.app/typing-speed-test/): Free typing speed test: test your typing speed in 60 seconds — live WPM and accuracy, with instant restart.
 - [Unit Converter](https://toolsdaily.vercel.app/unit-converter/): Free unit converter for length, weight and temperature: kilometres to miles, kilograms to pounds, Celsius to Fahrenheit and more, with instant results.
+- [Unix Timestamp Converter](https://toolsdaily.vercel.app/unix-timestamp-converter/): Free Unix timestamp converter: convert epoch timestamps to human dates and back, in seconds or milliseconds, with a live current timestamp.
 - [Unlock PDF](https://toolsdaily.vercel.app/unlock-pdf/): Free PDF unlocker: remove the password from a PDF you own, when you already know the password.
 - [URL Encoder / Decoder](https://toolsdaily.vercel.app/url-encoder-decoder/): Free URL encoder and decoder: percent-encode text for safe use in links and query strings, or decode an encoded URL back to readable text.
 - [Username Generator](https://toolsdaily.vercel.app/username-generator/): Free username generator: create unique usernames from a keyword and style — gamer, cool or professional — in bulk, with one-click copy and .txt download.
@@ -80,5 +85,5 @@
 
 ## Site
 
-- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 68 free tools by category, with live search.
+- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 73 free tools by category, with live search.
 - [Feedback](https://toolsdaily.vercel.app/feedback/): suggest a new tool or report a problem with one — we read every message.
