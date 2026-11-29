@@ -62,17 +62,17 @@ console.log('TIMER STATIC');
   const related = ['date-difference-calculator', 'age-calculator', 'percentage-calculator', 'tip-calculator', 'bmi-calculator', 'gpa-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'timer: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 70, 'sitemap.xml has 70 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 75, 'sitemap.xml has 75 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/stopwatch-countdown-timer/'), 'sitemap includes stopwatch-countdown-timer');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 68, 'home has exactly 68 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 73, 'home has exactly 73 tool cards');
   ok(home.includes('/stopwatch-countdown-timer/'), 'home cards + nav include stopwatch-countdown-timer');
-  ok(home.includes('Sixty-eight handy tools'), 'home lead says Sixty-eight tools');
-  ok(home.includes('Search 68 tools'), 'home search placeholder says 68 tools');
-  ok(home.includes('Calculators <span class="n">21</span>'), 'home Calculators chip says 21');
+  ok(home.includes('Seventy-three handy tools'), 'home lead says Seventy-three tools');
+  ok(home.includes('Search 73 tools'), 'home search placeholder says 73 tools');
+  ok(home.includes('Calculators <span class="n">22</span>'), 'home Calculators chip says 22');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
   ok(llms.includes('https://toolsdaily.vercel.app/stopwatch-countdown-timer/'), 'llms.txt lists the new tool');
-  ok(llms.includes('browse all 68 free tools'), 'llms.txt says 68 tools');
+  ok(llms.includes('browse all 73 free tools'), 'llms.txt says 73 tools');
 }
 
 console.log('TIMER CORE');
@@ -288,7 +288,7 @@ console.log('TIMER UI');
   setVal(hw, '#tool-search', 'timer');
   await sleep(200); // v2 filter animates hides over 150ms before adding .hidden
   let visible = [...hw.document.querySelectorAll('.tool-card')].filter((x) => !x.classList.contains('hidden'));
-  ok(visible.length === 1 && visible[0].getAttribute('href') === 'https://toolsdaily.vercel.app/stopwatch-countdown-timer/', 'home search "timer" finds the new tool');
+  ok(visible.length === 2 && visible.some((x) => x.getAttribute('href') === 'https://toolsdaily.vercel.app/stopwatch-countdown-timer/') && visible.some((x) => x.getAttribute('href') === 'https://toolsdaily.vercel.app/countdown-to-date/'), 'home search "timer" finds the stopwatch and the countdown tool');
   setVal(hw, '#tool-search', 'stopwatch');
   await sleep(200); // v2 filter animates hides over 150ms before adding .hidden
   visible = [...hw.document.querySelectorAll('.tool-card')].filter((x) => !x.classList.contains('hidden'));
@@ -300,7 +300,7 @@ console.log('TIMER UI');
   setVal(hw, '#tool-search', 'calculator');
   await sleep(200); // v2 filter animates hides over 150ms before adding .hidden
   visible = [...hw.document.querySelectorAll('.tool-card')].filter((x) => !x.classList.contains('hidden'));
-  ok(visible.length === 21, 'home search "calculator" finds all 21 Calculators (v2 kicker labels make section membership searchable)');
+  ok(visible.length === 22, 'home search "calculator" finds all 22 Calculators (v2 kicker labels make section membership searchable)');
   homeDom.window.close();
   dom.window.close();
 }
