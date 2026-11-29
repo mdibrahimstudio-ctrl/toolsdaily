@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT Decoder — Free JWT Decoder — ToolsDaily</title>
+<meta name="description" content="Decode a JSON Web Token's header and payload in your browser — the token never leaves your device.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/jwt-decoder/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JWT Decoder — Free JWT Decoder — ToolsDaily">
+<meta property="og:description" content="Decode a JSON Web Token's header and payload in your browser — the token never leaves your device.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/jwt-decoder/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JWT Decoder — Free JWT Decoder — ToolsDaily">
+<meta name="twitter:description" content="Decode a JSON Web Token's header and payload in your browser — the token never leaves your device.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JWT Decoder",
+    "url": "https://toolsdaily.vercel.app/jwt-decoder/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Decode a JSON Web Token's header and payload in your browser — the token never leaves your device."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is it safe to paste my JWT here?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Your token is decoded locally in your browser and never sent anywhere. The token never leaves your device, and nothing is uploaded or stored."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool verify the JWT signature?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This tool only decodes the header and payload so you can read them. Verifying a signature needs the secret or public key, which you should never paste into any website."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does it mean if my token is expired?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If the payload has an exp claim, this tool shows the expiry date and time and whether the token is still valid. An expired token should not be accepted by an API — ask the issuer for a fresh one."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Text Tools · No. 73</p></div>
+<h1 class="rise rise-1">JWT Decoder</h1>
+<p class="lead rise rise-2">Decode a JSON Web Token's header and payload in your browser — the token never leaves your device.</p>
+
+<div class="card rise rise-3" id="tool">
+  <label for="input">Paste your JWT</label>
+  <textarea id="input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c" rows="4"></textarea>
+  <p><button id="decode" type="button">Decode token <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button> <button id="clear" type="button" class="secondary">Clear</button></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <p><button id="download" type="button" class="secondary">Download payload (.json) <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button></p>
+  <p class="hidden"><a id="dl" class="hidden" href="#" download="jwt-payload.json">Download payload (.json)</a></p>
+  <div id="output">
+    <h3>Header</h3>
+    <p><button id="copy-header" type="button" class="secondary">Copy header JSON</button></p>
+    <pre id="header-out" class="code-out">Decoded header JSON appears here…</pre>
+    <h3>Payload</h3>
+    <p><button id="copy-payload" type="button" class="secondary">Copy payload JSON</button></p>
+    <pre id="payload-out" class="code-out">Decoded payload JSON appears here…</pre>
+    <h3>Signature</h3>
+    <p id="sig">Paste a token to see its signature status. This tool does NOT verify signatures — verification needs the secret, which must never be pasted into any website.</p>
+    <h3>Expiry</h3>
+    <p id="expiry">Paste a token to see its expiry status.</p>
+  </div>
+  <p class="note">Your token is decoded locally in your browser and never sent anywhere.</p>
+</div>
+<script>
+(function(){
+  'use strict';
+
+  function b64urlDecode(str) {
+    if (typeof str !== 'string' || !/^[A-Za-z0-9_-]+$/.test(str)) {
+      throw new Error('Invalid base64url characters.');
+    }
+    var s = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin;
+    try { bin = atob(s); }
+    catch (e) { throw new Error('Invalid base64url data.'); }
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+    catch (e) { throw new Error('Decoded data is not valid UTF-8 text.'); }
+  }
+
+  function decodeJwt(token) {
+    var empty = { header: null, payload: null, signaturePresent: false, error: null };
+    if (typeof token !== 'string' || !token.trim()) {
+      empty.error = 'Paste a JWT to decode it.';
+      return empty;
+    }
+    var parts = token.trim().split('.');
+    if (parts.length !== 3) {
+      empty.error = 'A JWT has three parts separated by dots (header.payload.signature). This token has ' + parts.length + ' part(s).';
+      return empty;
+    }
+    if (!parts[0] || !parts[1]) {
+      empty.error = 'The header or payload part is empty.';
+      return empty;
+    }
+    var header, payload;
+    try { header = JSON.parse(b64urlDecode(parts[0])); }
+    catch (e) { empty.error = 'Could not decode the header: ' + e.message; return empty; }
+    try { payload = JSON.parse(b64urlDecode(parts[1])); }
+    catch (e) { empty.error = 'Could not decode the payload: ' + e.message; return empty; }
+    if (!header || typeof header !== 'object' || Array.isArray(header)) {
+      empty.error = 'The decoded header is not a JSON object.';
+      return empty;
+    }
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+      empty.error = 'The decoded payload is not a JSON object.';
+      return empty;
+    }
+    return { header: header, payload: payload, signaturePresent: parts[2].length > 0, error: null };
+  }
+
+  function expiryInfo(payload, nowMs) {
+    var now = (typeof nowMs === 'number' && isFinite(nowMs)) ? nowMs : Date.now();
+    if (!payload || typeof payload.exp !== 'number' || !isFinite(payload.exp)) {
+      return { hasExp: false, date: null, expired: false, remainingMs: null };
+    }
+    var expMs = payload.exp * 1000;
+    var remaining = expMs - now;
+    return { hasExp: true, date: new Date(expMs).toISOString(), expired: remaining <= 0, remainingMs: remaining };
+  }
+
+  function formatDuration(ms) {
+    var abs = Math.abs(ms);
+    var totalSeconds = Math.floor(abs / 1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    var years = Math.floor(days / 365);
+    var remDays = days % 365;
+    if (years > 0) return years + 'y ' + remDays + 'd ' + hours + 'h';
+    if (days > 0) return days + 'd ' + hours + 'h ' + minutes + 'm';
+    if (hours > 0) return hours + 'h ' + minutes + 'm ' + seconds + 's';
+    if (minutes > 0) return minutes + 'm ' + seconds + 's';
+    return seconds + 's';
+  }
+
+  function formatDateTime(date) {
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return date.getUTCFullYear() + '-' + pad(date.getUTCMonth() + 1) + '-' + pad(date.getUTCDate()) +
+      ' ' + pad(date.getUTCHours()) + ':' + pad(date.getUTCMinutes()) + ':' + pad(date.getUTCSeconds()) + ' UTC';
+  }
+
+  window.TD_jwt = { decodeJwt: decodeJwt, expiryInfo: expiryInfo, formatDuration: formatDuration };
+
+  var input = document.getElementById('input');
+  var msg = document.getElementById('msg');
+  var headerOut = document.getElementById('header-out');
+  var payloadOut = document.getElementById('payload-out');
+  var sigEl = document.getElementById('sig');
+  var expiryEl = document.getElementById('expiry');
+  var dl = document.getElementById('dl');
+  var lastPayload = null;
+
+  var HEADER_PLACEHOLDER = 'Decoded header JSON appears here…';
+  var PAYLOAD_PLACEHOLDER = 'Decoded payload JSON appears here…';
+  var SIG_DEFAULT = 'Paste a token to see its signature status. This tool does NOT verify signatures — verification needs the secret, which must never be pasted into any website.';
+  var EXPIRY_DEFAULT = 'Paste a token to see its expiry status.';
+
+  function showMsg(text, kind) {
+    msg.textContent = text || '';
+    msg.className = 'msg ' + (kind || '');
+  }
+
+  function render() {
+    var raw = input.value;
+    if (!raw.trim()) {
+      headerOut.textContent = HEADER_PLACEHOLDER;
+      payloadOut.textContent = PAYLOAD_PLACEHOLDER;
+      sigEl.textContent = SIG_DEFAULT;
+      expiryEl.textContent = EXPIRY_DEFAULT;
+      dl.setAttribute('href', '#');
+      lastPayload = null;
+      showMsg('', '');
+      return;
+    }
+    var result = decodeJwt(raw);
+    if (result.error) {
+      headerOut.textContent = HEADER_PLACEHOLDER;
+      payloadOut.textContent = PAYLOAD_PLACEHOLDER;
+      sigEl.textContent = SIG_DEFAULT;
+      expiryEl.textContent = EXPIRY_DEFAULT;
+      dl.setAttribute('href', '#');
+      lastPayload = null;
+      showMsg(result.error, 'err');
+      return;
+    }
+    var headerJson = JSON.stringify(result.header, null, 2);
+    var payloadJson = JSON.stringify(result.payload, null, 2);
+    headerOut.textContent = headerJson;
+    payloadOut.textContent = payloadJson;
+    lastPayload = result.payload;
+    if (result.signaturePresent) {
+      sigEl.textContent = 'Signature part present. This tool does NOT verify signatures — verification needs the secret, which must never be pasted into any website.';
+    } else {
+      sigEl.textContent = 'No signature part present — this token is unsigned. This tool does NOT verify signatures — verification needs the secret, which must never be pasted into any website.';
+    }
+    var info = expiryInfo(result.payload);
+    if (!info.hasExp) {
+      expiryEl.textContent = 'This token has no expiry claim (exp).';
+    } else {
+      var expDate = new Date(info.date);
+      var line = 'Expires ' + formatDateTime(expDate) + ' (' + expDate.toLocaleString() + ' local time). ';
+      if (info.expired) {
+        line += 'Expired — this token expired ' + formatDuration(info.remainingMs) + ' ago.';
+      } else {
+        line += 'Still valid — ' + formatDuration(info.remainingMs) + ' remaining.';
+      }
+      expiryEl.textContent = line;
+    }
+    try {
+      dl.setAttribute('href', 'data:application/json;charset=utf-8,' + encodeURIComponent(payloadJson));
+    } catch (e) {
+      dl.setAttribute('href', '#');
+    }
+    showMsg('Decoded.', 'ok');
+  }
+
+  function copyText(text, what) {
+    if (!text) { showMsg('Nothing to copy yet — decode a token first.', 'err'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showMsg(what + ' copied to clipboard.', 'ok');
+      }, function() {
+        showMsg('Copy failed — select the text and press Ctrl+C.', 'err');
+      });
+    } else {
+      showMsg(what + ' is shown above — select it and press Ctrl+C to copy.', 'ok');
+    }
+  }
+
+  document.getElementById('decode').addEventListener('click', render);
+  input.addEventListener('input', render);
+  document.getElementById('clear').addEventListener('click', function() {
+    input.value = '';
+    render();
+  });
+  document.getElementById('copy-header').addEventListener('click', function() {
+    copyText(headerOut.textContent === HEADER_PLACEHOLDER ? '' : headerOut.textContent, 'Header JSON');
+  });
+  document.getElementById('copy-payload').addEventListener('click', function() {
+    copyText(payloadOut.textContent === PAYLOAD_PLACEHOLDER ? '' : payloadOut.textContent, 'Payload JSON');
+  });
+  document.getElementById('download').addEventListener('click', function() {
+    if (!dl || dl.getAttribute('href') === '#') {
+      showMsg('Decode a token first — there is nothing to download yet.', 'err');
+      return;
+    }
+    dl.click();
+    showMsg('Downloaded jwt-payload.json.', 'ok');
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Paste your JWT into the box above — it is decoded automatically as you type.</li>
+    <li>Read the decoded header and payload, and check the expiry readout to see whether the token is still valid.</li>
+    <li>Copy the header or payload JSON, or download the decoded payload as a .json file.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>Is it safe to paste my JWT here?</summary><p>Yes. Your token is decoded locally in your browser and never sent anywhere. The token never leaves your device, and nothing is uploaded or stored.</p></details>
+  <details><summary>Does this tool verify the JWT signature?</summary><p>No. This tool only decodes the header and payload so you can read them. Verifying a signature needs the secret or public key, which you should never paste into any website.</p></details>
+  <details><summary>What does it mean if my token is expired?</summary><p>If the payload has an exp claim, this tool shows the expiry date and time and whether the token is still valid. An expired token should not be accepted by an API — ask the issuer for a fresh one.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../hash-generator/">Hash Generator</a></li>
+        <li><a href="../base64-encoder-decoder/">Base64 Encoder / Decoder</a></li>
+        <li><a href="../json-formatter/">JSON Formatter</a></li>
+        <li><a href="../password-generator/">Password Generator</a></li>
+        <li><a href="../url-encoder-decoder/">URL Encoder / Decoder</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>73 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
