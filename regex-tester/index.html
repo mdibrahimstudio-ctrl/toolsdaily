@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex Tester — Free Regex Tester — ToolsDaily</title>
+<meta name="description" content="Test regular expressions live in your browser — match highlighting, capture groups and replace, with common-pattern presets. Your text never leaves your device.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/regex-tester/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Regex Tester — Free Regex Tester — ToolsDaily">
+<meta property="og:description" content="Test regular expressions live in your browser — match highlighting, capture groups and replace, with common-pattern presets. Your text never leaves your device.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/regex-tester/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regex Tester — Free Regex Tester — ToolsDaily">
+<meta name="twitter:description" content="Test regular expressions live in your browser — match highlighting, capture groups and replace, with common-pattern presets. Your text never leaves your device.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<style>
+.flags{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:.5rem 0 0}
+.flags label{display:inline-flex;align-items:center;gap:.35rem;font-weight:500;cursor:pointer}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0 0}
+mark.hl{background:var(--accent-soft);color:var(--brand);border-radius:4px;padding:0 1px;box-shadow:0 0 0 1px var(--border-strong)}
+#highlighted{white-space:pre-wrap;word-break:break-word}
+#match-list{margin:.5rem 0 0;padding-left:1.25rem}
+#match-list li{margin:.25rem 0;font-family:var(--font-mono,monospace);font-size:.9rem;overflow-wrap:anywhere}
+</style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Regex Tester",
+    "url": "https://toolsdaily.vercel.app/regex-tester/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Test regular expressions live in your browser — match highlighting, capture groups and replace, with common-pattern presets. Your text never leaves your device."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my test text sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The pattern, flags and test text are processed locally in your browser and never sent anywhere. Your text never leaves your device, and nothing is uploaded or stored."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if my regular expression is invalid?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The tool shows a clear error message explaining the problem, for example an unmatched parenthesis, and your test text stays untouched. Nothing crashes — fix the pattern and the matches update live."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do capture groups and replace work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every match in the list shows its index and its capture groups, so you can see exactly what each set of parentheses caught. In replace mode, use $1, $2 and so on in the replacement text to reuse capture groups — for example, replacing (\\w+)@(\\w+) with $2@$1 swaps the two parts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do the flags g, i, m, s and u do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The g flag finds all matches instead of just the first; i makes matching case-insensitive; m lets ^ and $ match at line starts and ends; s lets the dot match newlines; u turns on full Unicode mode. Tick the flags you need and the matches update live."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Text Tools · No. 74</p></div>
+<h1 class="rise rise-1">Regex Tester</h1>
+<p class="lead rise rise-2">Test regular expressions live — matches highlighted in your text, with capture groups, presets and replace. Your text never leaves your device.</p>
+
+<div class="card rise rise-3" id="tool">
+  <label for="pattern">Regular expression pattern</label>
+  <input id="pattern" type="text" placeholder="\b\w+@\w+\.\w+\b" autocomplete="off" spellcheck="false">
+  <div class="flags" role="group" aria-label="Regex flags">
+    <label><input type="checkbox" id="flag-g" checked> g — global</label>
+    <label><input type="checkbox" id="flag-i"> i — ignore case</label>
+    <label><input type="checkbox" id="flag-m"> m — multiline</label>
+    <label><input type="checkbox" id="flag-s"> s — dot matches newline</label>
+    <label><input type="checkbox" id="flag-u"> u — Unicode</label>
+  </div>
+  <p class="presets" aria-label="Common patterns">
+    <button id="preset-email" type="button" class="secondary" data-preset="email">Email</button>
+    <button id="preset-url" type="button" class="secondary" data-preset="url">URL</button>
+    <button id="preset-phone" type="button" class="secondary" data-preset="phone">Phone</button>
+    <button id="preset-date" type="button" class="secondary" data-preset="date">Date YYYY-MM-DD</button>
+    <button id="preset-ipv4" type="button" class="secondary" data-preset="ipv4">IPv4</button>
+    <button id="preset-hex" type="button" class="secondary" data-preset="hex">Hex color</button>
+  </p>
+  <label for="input">Test text</label>
+  <textarea id="input" placeholder="Paste or type the text you want to test your pattern against…" rows="6"></textarea>
+  <p><button id="sample" type="button" class="secondary">Load sample</button> <button id="clear" type="button" class="secondary">Clear</button></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <p><button id="download" type="button" class="secondary">Download results (.txt) <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button></p>
+  <p class="hidden"><a id="dl" class="hidden" href="#" download="regex-results.txt">Download results (.txt)</a></p>
+  <div id="output">
+    <h3>Highlighted text</h3>
+    <pre id="highlighted" class="code-out">Your test text with matches highlighted appears here…</pre>
+    <h3>Matches</h3>
+    <p id="match-count" aria-live="polite">0 matches</p>
+    <ol id="match-list"><li>Run a match to see the list here.</li></ol>
+    <h3>Replace</h3>
+    <label for="replace">Replacement text ($1, $2 … reuse capture groups)</label>
+    <input id="replace" type="text" placeholder="$1" autocomplete="off" spellcheck="false">
+    <p><button id="replace-btn" type="button">Replace all</button></p>
+    <pre id="replace-out" class="code-out">Replaced text appears here…</pre>
+  </div>
+  <p class="note">Your pattern and test text are processed locally in your browser and never sent anywhere.</p>
+</div>
+<script>
+(function(){
+  'use strict';
+
+  var PRESETS = {
+    email: { pattern: '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}', label: 'Email' },
+    url: { pattern: 'https?://[^\\s/$.?#].[^\\s]*', label: 'URL' },
+    phone: { pattern: '(?:\\+\\d{1,3}[-.\\s]?)?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}', label: 'Phone' },
+    date: { pattern: '\\b\\d{4}-\\d{2}-\\d{2}\\b', label: 'Date YYYY-MM-DD' },
+    ipv4: { pattern: '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', label: 'IPv4' },
+    hex: { pattern: '#(?:[0-9a-fA-F]{3}){1,2}\\b', label: 'Hex color' }
+  };
+
+  var MAX_MATCHES = 1000;
+
+  function dedupeFlags(flags) {
+    var out = '';
+    var seen = {};
+    String(flags || '').split('').forEach(function(f) {
+      if ('gimsuy'.indexOf(f) !== -1 && !seen[f]) { seen[f] = true; out += f; }
+    });
+    return out;
+  }
+
+  function compile(pattern, flags) {
+    if (typeof pattern !== 'string' || pattern === '') {
+      return { re: null, error: 'Enter a regular expression pattern first.' };
+    }
+    var re;
+    try { re = new RegExp(pattern, dedupeFlags(flags)); }
+    catch (e) { return { re: null, error: 'Invalid regular expression: ' + e.message }; }
+    return { re: re, error: null };
+  }
+
+  function findMatches(pattern, flags, text) {
+    var src = (text === null || text === undefined) ? '' : String(text);
+    var c = compile(pattern, flags);
+    if (c.error) return { matches: [], count: 0, truncated: false, error: c.error };
+    var re = c.re;
+    var matches = [];
+    var truncated = false;
+    if (re.global) {
+      var m;
+      re.lastIndex = 0;
+      while ((m = re.exec(src)) !== null) {
+        matches.push({ match: m[0], index: m.index, groups: Array.prototype.slice.call(m, 1) });
+        if (matches.length >= MAX_MATCHES) { truncated = true; break; }
+        if (m[0] === '') re.lastIndex++;
+      }
+    } else {
+      var single = re.exec(src);
+      if (single) matches.push({ match: single[0], index: single.index, groups: Array.prototype.slice.call(single, 1) });
+    }
+    return { matches: matches, count: matches.length, truncated: truncated, error: null };
+  }
+
+  function applyReplace(pattern, flags, text, replacement) {
+    var src = (text === null || text === undefined) ? '' : String(text);
+    var rep = (replacement === null || replacement === undefined) ? '' : String(replacement);
+    var c = compile(pattern, flags);
+    if (c.error) return { result: null, count: 0, error: c.error };
+    var flagsAll = dedupeFlags(flags);
+    if (flagsAll.indexOf('g') === -1) flagsAll += 'g';
+    var re;
+    try { re = new RegExp(pattern, flagsAll); }
+    catch (e) { return { result: null, count: 0, error: 'Invalid regular expression: ' + e.message }; }
+    var found = findMatches(pattern, flagsAll, src);
+    var result;
+    try { result = src.replace(re, rep); }
+    catch (e) { return { result: null, count: 0, error: 'Replace failed: ' + e.message }; }
+    return { result: result, count: found.count, error: null };
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function highlightMatches(text, matches) {
+    var src = (text === null || text === undefined) ? '' : String(text);
+    var list = (matches || []).filter(function(m) { return m && m.match && m.match.length > 0; });
+    list.sort(function(a, b) { return a.index - b.index; });
+    var out = '';
+    var pos = 0;
+    list.forEach(function(m) {
+      if (m.index < pos) return; // skip overlaps
+      out += escapeHtml(src.slice(pos, m.index));
+      out += '<mark class="hl">' + escapeHtml(m.match) + '</mark>';
+      pos = m.index + m.match.length;
+    });
+    out += escapeHtml(src.slice(pos));
+    return out;
+  }
+
+  function buildResultsText(pattern, flags, text, result) {
+    var lines = [];
+    lines.push('Regex Tester results — ToolsDaily');
+    lines.push('Pattern: /' + pattern + '/' + dedupeFlags(flags));
+    lines.push('Test text:');
+    lines.push(String(text === null || text === undefined ? '' : text));
+    lines.push('');
+    lines.push('Matches: ' + result.count + (result.truncated ? ' (showing first ' + MAX_MATCHES + ')' : ''));
+    result.matches.forEach(function(m, i) {
+      var groups = (m.groups && m.groups.length)
+        ? m.groups.map(function(g, gi) { return '$' + (gi + 1) + '=' + (g === undefined ? '(not matched)' : JSON.stringify(g)); }).join(', ')
+        : 'no capture groups';
+      lines.push((i + 1) + '. "' + m.match + '" at index ' + m.index + ' — ' + groups);
+    });
+    return lines.join('\n');
+  }
+
+  window.TD_regex = {
+    findMatches: findMatches,
+    applyReplace: applyReplace,
+    highlightMatches: highlightMatches,
+    buildResultsText: buildResultsText,
+    PRESETS: PRESETS
+  };
+
+  var patternEl = document.getElementById('pattern');
+  var inputEl = document.getElementById('input');
+  var msg = document.getElementById('msg');
+  var highlightedEl = document.getElementById('highlighted');
+  var countEl = document.getElementById('match-count');
+  var listEl = document.getElementById('match-list');
+  var replaceEl = document.getElementById('replace');
+  var replaceOut = document.getElementById('replace-out');
+  var dl = document.getElementById('dl');
+  var lastResult = null;
+  var lastPattern = '';
+  var lastFlags = '';
+
+  var HIGHLIGHT_PLACEHOLDER = 'Your test text with matches highlighted appears here…';
+  var REPLACE_PLACEHOLDER = 'Replaced text appears here…';
+  var LIST_PLACEHOLDER = 'Run a match to see the list here.';
+
+  function readFlags() {
+    var f = '';
+    if (document.getElementById('flag-g').checked) f += 'g';
+    if (document.getElementById('flag-i').checked) f += 'i';
+    if (document.getElementById('flag-m').checked) f += 'm';
+    if (document.getElementById('flag-s').checked) f += 's';
+    if (document.getElementById('flag-u').checked) f += 'u';
+    return f;
+  }
+
+  function showMsg(text, kind) {
+    msg.textContent = text || '';
+    msg.className = 'msg ' + (kind || '');
+  }
+
+  function renderList(result) {
+    listEl.innerHTML = '';
+    if (!result.matches.length) {
+      var li = document.createElement('li');
+      li.textContent = 'No matches found.';
+      listEl.appendChild(li);
+      return;
+    }
+    result.matches.forEach(function(m, i) {
+      var li = document.createElement('li');
+      var groups = (m.groups && m.groups.length)
+        ? m.groups.map(function(g, gi) { return '$' + (gi + 1) + '=' + (g === undefined ? '(not matched)' : '"' + g + '"'); }).join(', ')
+        : 'no capture groups';
+      li.textContent = (i + 1) + '. "' + m.match + '" at index ' + m.index + ' — ' + groups;
+      listEl.appendChild(li);
+    });
+  }
+
+  function render() {
+    var pattern = patternEl.value;
+    var text = inputEl.value;
+    var flags = readFlags();
+    lastPattern = pattern;
+    lastFlags = flags;
+    if (!pattern) {
+      highlightedEl.textContent = text ? text : HIGHLIGHT_PLACEHOLDER;
+      countEl.textContent = '0 matches';
+      listEl.innerHTML = '<li>' + LIST_PLACEHOLDER + '</li>';
+      replaceOut.textContent = REPLACE_PLACEHOLDER;
+      dl.setAttribute('href', '#');
+      lastResult = null;
+      showMsg(text ? 'Enter a regular expression pattern first.' : '', text ? 'err' : '');
+      return;
+    }
+    var result = findMatches(pattern, flags, text);
+    if (result.error) {
+      highlightedEl.textContent = text ? text : HIGHLIGHT_PLACEHOLDER;
+      countEl.textContent = '0 matches';
+      listEl.innerHTML = '<li>No matches found.</li>';
+      replaceOut.textContent = REPLACE_PLACEHOLDER;
+      dl.setAttribute('href', '#');
+      lastResult = null;
+      showMsg(result.error, 'err');
+      return;
+    }
+    lastResult = result;
+    highlightedEl.innerHTML = text ? highlightMatches(text, result.matches) : HIGHLIGHT_PLACEHOLDER;
+    countEl.textContent = result.count + (result.count === 1 ? ' match' : ' matches') + (result.truncated ? ' (showing first ' + MAX_MATCHES + ')' : '');
+    renderList(result);
+    try {
+      dl.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(buildResultsText(pattern, flags, text, result)));
+    } catch (e) {
+      dl.setAttribute('href', '#');
+    }
+    showMsg(result.count ? 'Found ' + result.count + (result.count === 1 ? ' match.' : ' matches.') : 'No matches found.', result.count ? 'ok' : 'err');
+  }
+
+  function doReplace() {
+    var pattern = patternEl.value;
+    var text = inputEl.value;
+    var flags = readFlags();
+    var r = applyReplace(pattern, flags, text, replaceEl.value);
+    if (r.error) {
+      replaceOut.textContent = REPLACE_PLACEHOLDER;
+      showMsg(r.error, 'err');
+      return;
+    }
+    replaceOut.textContent = r.result;
+    showMsg('Replaced ' + r.count + (r.count === 1 ? ' match.' : ' matches.'), 'ok');
+  }
+
+  patternEl.addEventListener('input', render);
+  inputEl.addEventListener('input', render);
+  ['flag-g', 'flag-i', 'flag-m', 'flag-s', 'flag-u'].forEach(function(id) {
+    document.getElementById(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('[data-preset]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var p = PRESETS[btn.getAttribute('data-preset')];
+      if (!p) return;
+      patternEl.value = p.pattern;
+      document.getElementById('flag-g').checked = true;
+      render();
+    });
+  });
+  document.getElementById('sample').addEventListener('click', function() {
+    patternEl.value = PRESETS.email.pattern;
+    document.getElementById('flag-g').checked = true;
+    inputEl.value = 'Contact us at hello@example.com or support@toolsdaily.app — not-an-email is not one.';
+    render();
+  });
+  document.getElementById('clear').addEventListener('click', function() {
+    patternEl.value = '';
+    inputEl.value = '';
+    replaceEl.value = '';
+    render();
+  });
+  document.getElementById('replace-btn').addEventListener('click', doReplace);
+  document.getElementById('download').addEventListener('click', function() {
+    if (!dl || dl.getAttribute('href') === '#') {
+      showMsg('Run a match first — there are no results to download yet.', 'err');
+      return;
+    }
+    try {
+      dl.click();
+    } catch (e) { /* headless environments may block navigation; the file is still prepared */ }
+    showMsg('Downloaded regex-results.txt.', 'ok');
+  });
+  render();
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Type or paste a regular expression pattern, pick your flags, and paste the text to test into the test-text box — matches highlight live as you type.</li>
+    <li>Read the match count and the list below, which shows every match with its index and capture groups. Use a preset button to start from a common pattern.</li>
+    <li>For replace mode, type the replacement text (use $1, $2 … to reuse capture groups) and press “Replace all” — then download the results list as a .txt file.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>Is my test text sent anywhere?</summary><p>No. The pattern, flags and test text are processed locally in your browser and never sent anywhere. Your text never leaves your device, and nothing is uploaded or stored.</p></details>
+  <details><summary>What happens if my regular expression is invalid?</summary><p>The tool shows a clear error message explaining the problem, for example an unmatched parenthesis, and your test text stays untouched. Nothing crashes — fix the pattern and the matches update live.</p></details>
+  <details><summary>How do capture groups and replace work?</summary><p>Every match in the list shows its index and its capture groups, so you can see exactly what each set of parentheses caught. In replace mode, use $1, $2 and so on in the replacement text to reuse capture groups — for example, replacing (\w+)@(\w+) with $2@$1 swaps the two parts.</p></details>
+  <details><summary>What do the flags g, i, m, s and u do?</summary><p>The g flag finds all matches instead of just the first; i makes matching case-insensitive; m lets ^ and $ match at line starts and ends; s lets the dot match newlines; u turns on full Unicode mode. Tick the flags you need and the matches update live.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../text-case-converter/">Text Case Converter</a></li>
+        <li><a href="../word-counter/">Word Counter</a></li>
+        <li><a href="../remove-duplicate-lines/">Remove Duplicate Lines</a></li>
+        <li><a href="../json-formatter/">JSON Formatter</a></li>
+        <li><a href="../url-encoder-decoder/">URL Encoder / Decoder</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>78 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
