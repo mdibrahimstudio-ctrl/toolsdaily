@@ -61,12 +61,12 @@ console.log('URL STATIC');
   const related = ['base64-encoder-decoder', 'json-formatter', 'unit-converter', 'color-converter', 'qr-generator', 'binary-text-converter'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'url: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 75, 'sitemap.xml has 75 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 80, 'sitemap.xml has 80 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/url-encoder-decoder/'), 'sitemap includes url-encoder-decoder');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 73, 'home has exactly 73 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 78, 'home has exactly 78 tool cards');
   ok(home.includes('/url-encoder-decoder/'), 'home cards + nav include url-encoder-decoder');
-  ok(home.includes('Seventy-three handy tools'), 'home lead says Seventy-three tools');
+  ok(home.includes('Seventy-eight handy tools'), 'home lead says Seventy-eight tools');
 }
 
 console.log('URL CORE');
