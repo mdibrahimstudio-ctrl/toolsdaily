@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV to JSON Converter — Convert CSV to JSON and Back — ToolsDaily</title>
+<meta name="description" content="Free CSV to JSON converter: turn CSV into pretty JSON or JSON back into CSV, with delimiter choice, header-row control and full quoted-field support. Runs entirely in your browser.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/csv-to-json-converter/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSV to JSON Converter — Convert CSV to JSON and Back — ToolsDaily">
+<meta property="og:description" content="Free CSV to JSON converter: turn CSV into pretty JSON or JSON back into CSV, with delimiter choice, header-row control and full quoted-field support. Runs entirely in your browser.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/csv-to-json-converter/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV to JSON Converter — Convert CSV to JSON and Back — ToolsDaily">
+<meta name="twitter:description" content="Free CSV to JSON converter: turn CSV into pretty JSON or JSON back into CSV, with delimiter choice, header-row control and full quoted-field support. Runs entirely in your browser.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSV to JSON Converter",
+    "url": "https://toolsdaily.vercel.app/csv-to-json-converter/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free CSV to JSON converter: turn CSV into pretty JSON or JSON back into CSV, with delimiter choice, header-row control and full quoted-field support. Runs entirely in your browser."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How are quoted fields handled?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fields wrapped in double quotes may contain commas, line breaks and the delimiter itself. A literal quote inside a quoted field is written as two quotes (\"\"). The converter follows that standard CSV rule, so quoted values from spreadsheets paste in cleanly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to rows with missing or extra fields?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With a header row, short rows are padded with empty values so every object has the same keys, and extra values are kept under keys named column5, column6 and so on. Without a header row, each row is returned as an array exactly as it was written."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I convert JSON back to CSV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — switch the direction to JSON to CSV. It accepts an array of objects or a single object, takes the header row from the object keys, and writes nested objects or arrays as JSON text inside their cell. Fields that contain the delimiter, a quote or a line break are quoted automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The conversion runs entirely in your browser — your CSV and JSON never leave your device."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Converters · No. 75</p></div>
+<h1 class="rise rise-1">CSV to JSON Converter</h1>
+<p class="lead rise rise-2">Turn CSV into pretty JSON — or JSON back into CSV — with delimiter choice, header-row control and proper quoted-field handling, all in your browser.</p>
+
+<div class="card rise rise-3" id="tool">
+  <fieldset>
+    <legend>Direction</legend>
+    <label><input type="radio" name="mode" id="mode-csvjson" value="csvjson" checked> CSV to JSON</label>
+    <label><input type="radio" name="mode" id="mode-jsoncsv" value="jsoncsv"> JSON to CSV</label>
+  </fieldset>
+  <label for="delimiter">Delimiter</label>
+  <select id="delimiter"><option value="comma" selected>Comma (,)</option><option value="semicolon">Semicolon (;)</option><option value="tab">Tab</option><option value="pipe">Pipe (|)</option></select>
+  <label><input type="checkbox" id="headers" checked> First row is a header row</label>
+  <label for="input" id="input-label">CSV input</label>
+  <textarea id="input" placeholder="name,age,city&#10;Alice,30,&quot;New York, NY&quot;&#10;Bob,25,London"></textarea>
+  <p><button id="convert" type="button">Convert</button> <button id="sample-csv" type="button" class="secondary">Load CSV sample</button> <button id="sample-json" type="button" class="secondary">Load JSON sample</button> <button id="clear" type="button" class="secondary">Clear</button></p>
+  <label for="output" id="output-label">JSON output</label>
+  <textarea id="output" readonly placeholder="Your converted result appears here."></textarea>
+  <div class="stats">
+    <div class="stat"><b id="st-rows">–</b><span>Rows converted</span></div>
+    <div class="stat"><b id="st-in">–</b><span>Input characters</span></div>
+    <div class="stat"><b id="st-out">–</b><span>Output characters</span></div>
+  </div>
+  <p><button id="copy" type="button" class="secondary">Copy output</button> <button id="download" type="button" class="secondary">Download JSON</button></p>
+  <p class="msg" id="msg"></p>
+  <a id="dl" class="hidden" href="#" download="data.json">Download</a>
+</div>
+<script>
+(function(){
+  var DELIMS = { comma: ',', semicolon: ';', tab: '\t', pipe: '|' };
+  var SAMPLE_CSV = 'name,age,city\nAlice,30,"New York, NY"\nBob,25,London';
+  var SAMPLE_JSON = '[\n  {\n    "name": "Alice",\n    "age": 30,\n    "city": "New York, NY"\n  },\n  {\n    "name": "Bob",\n    "age": 25,\n    "city": "London"\n  }\n]';
+
+  // --- CSV parser: quoted fields may contain the delimiter, quotes ("") and newlines. ---
+  function parseCsv(text, delim) {
+    var s = String(text == null ? '' : text);
+    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
+    var rows = [], row = [], field = '', inQuotes = false, touched = false, i = 0;
+    function endRow() {
+      if (!touched) return;
+      row.push(field);
+      rows.push(row);
+      row = []; field = ''; touched = false;
+    }
+    while (i < s.length) {
+      var c = s[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (s[i + 1] === '"') { field += '"'; i += 2; continue; }
+          inQuotes = false; i++; continue;
+        }
+        field += c; i++; continue;
+      }
+      if (c === '"') {
+        if (field === '') { inQuotes = true; touched = true; i++; continue; }
+        field += c; i++; continue;
+      }
+      if (c === delim) { row.push(field); field = ''; touched = true; i++; continue; }
+      if (c === '\r' || c === '\n') {
+        if (c === '\r' && s[i + 1] === '\n') i++;
+        endRow();
+        i++; continue;
+      }
+      field += c; touched = true; i++;
+    }
+    if (inQuotes) return { error: 'Unterminated quoted field — check for a missing closing quote.' };
+    endRow();
+    return { rows: rows };
+  }
+
+  function csvToJson(csv, opts) {
+    opts = opts || {};
+    var delim = opts.delimiter || ',';
+    var headers = opts.headers !== false;
+    var text = csv == null ? '' : String(csv);
+    if (text.trim() === '') return { text: '' };
+    var parsed = parseCsv(text, delim);
+    if (parsed.error) return { error: parsed.error };
+    var rows = parsed.rows;
+    if (rows.length === 0) return { text: '' };
+    var out, count;
+    if (headers) {
+      var header = rows[0];
+      out = rows.slice(1).map(function (r) {
+        var obj = {};
+        for (var j = 0; j < header.length; j++) obj[header[j] || ('column' + (j + 1))] = j < r.length ? r[j] : '';
+        for (var k = header.length; k < r.length; k++) obj['column' + (k + 1)] = r[k];
+        return obj;
+      });
+      count = out.length;
+    } else {
+      out = rows;
+      count = rows.length;
+    }
+    return { text: JSON.stringify(out, null, 2), rows: count };
+  }
+
+  function csvEscape(value, delim) {
+    var s = value === null || value === undefined ? '' : (typeof value === 'object' ? JSON.stringify(value) : String(value));
+    if (s.indexOf(delim) !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1 || s.indexOf('\r') !== -1) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function jsonToCsv(jsonText, opts) {
+    opts = opts || {};
+    var delim = opts.delimiter || ',';
+    var headers = opts.headers !== false;
+    var text = jsonText == null ? '' : String(jsonText);
+    if (text.trim() === '') return { text: '' };
+    var data;
+    try { data = JSON.parse(text); } catch (e) { return { error: 'Invalid JSON: ' + e.message }; }
+    var arr;
+    if (Array.isArray(data)) arr = data;
+    else if (data && typeof data === 'object') arr = [data];
+    else return { error: 'JSON must be an array of objects or a single object.' };
+    if (arr.length === 0) return { text: '' };
+    var isObjects = arr.every(function (v) { return v && typeof v === 'object' && !Array.isArray(v); });
+    var isPrimitives = arr.every(function (v) { return v === null || typeof v !== 'object'; });
+    if (!isObjects && !isPrimitives) return { error: 'Mixed arrays and objects are not supported — use an array of objects.' };
+    var keys = [];
+    if (isObjects) {
+      arr.forEach(function (o) {
+        Object.keys(o).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+      });
+    } else {
+      keys = ['value'];
+    }
+    var lines = [];
+    if (headers) lines.push(keys.map(function (k) { return csvEscape(k, delim); }).join(delim));
+    arr.forEach(function (item) {
+      if (isObjects) lines.push(keys.map(function (k) { return csvEscape(item[k], delim); }).join(delim));
+      else lines.push(csvEscape(item, delim));
+    });
+    return { text: lines.join('\n'), rows: arr.length };
+  }
+
+  window.TD_csvjson = { csvToJson: csvToJson, jsonToCsv: jsonToCsv, parseCsv: parseCsv };
+
+  var msgEl = document.getElementById('msg');
+  var dlEl = document.getElementById('dl');
+  function showMsg(text, kind) { msgEl.textContent = text; msgEl.className = 'msg ' + (kind || ''); }
+  function setStats(rows, inp, out) {
+    document.getElementById('st-rows').textContent = rows;
+    document.getElementById('st-in').textContent = inp;
+    document.getElementById('st-out').textContent = out;
+  }
+  function mode() { return document.getElementById('mode-jsoncsv').checked ? 'jsoncsv' : 'csvjson'; }
+  function resetDl() {
+    dlEl.setAttribute('href', '#');
+  }
+  function updateModeUI() {
+    var m = mode();
+    document.getElementById('input-label').textContent = m === 'csvjson' ? 'CSV input' : 'JSON input';
+    document.getElementById('output-label').textContent = m === 'csvjson' ? 'JSON output' : 'CSV output';
+    document.getElementById('download').textContent = m === 'csvjson' ? 'Download JSON' : 'Download CSV';
+    document.getElementById('input').placeholder = m === 'csvjson'
+      ? 'name,age,city\nAlice,30,"New York, NY"\nBob,25,London'
+      : '[{"name": "Alice", "age": 30}, {"name": "Bob", "age": 25}]';
+    dlEl.setAttribute('download', m === 'csvjson' ? 'data.json' : 'data.csv');
+  }
+  function convert() {
+    var m = mode();
+    var delim = DELIMS[document.getElementById('delimiter').value] || ',';
+    var headers = document.getElementById('headers').checked;
+    var inp = document.getElementById('input').value;
+    var outEl = document.getElementById('output');
+    var r = m === 'csvjson'
+      ? csvToJson(inp, { delimiter: delim, headers: headers })
+      : jsonToCsv(inp, { delimiter: delim, headers: headers });
+    if (r.error) {
+      outEl.value = '';
+      setStats('–', '–', '–');
+      resetDl();
+      showMsg(r.error, 'err');
+      return;
+    }
+    outEl.value = r.text;
+    if (r.text) {
+      // data: URL (same pattern as the JWT Decoder) — works in browsers and in jsdom,
+      // where URL.createObjectURL is not available.
+      var mime = m === 'csvjson' ? 'data:application/json;charset=utf-8,' : 'data:text/csv;charset=utf-8,';
+      dlEl.setAttribute('href', mime + encodeURIComponent(r.text));
+    } else {
+      resetDl();
+    }
+    if (r.text) {
+      setStats(String(r.rows), String(inp.length), String(r.text.length));
+      showMsg('Converted — ' + r.rows + ' row' + (r.rows === 1 ? '' : 's') + '. Copy it or download it.', 'ok');
+    } else {
+      setStats('–', '–', '–');
+      showMsg('', '');
+    }
+  }
+  document.getElementById('input').addEventListener('input', convert);
+  document.getElementById('delimiter').addEventListener('change', convert);
+  document.getElementById('headers').addEventListener('change', convert);
+  document.getElementById('mode-csvjson').addEventListener('change', function () { updateModeUI(); convert(); });
+  document.getElementById('mode-jsoncsv').addEventListener('change', function () { updateModeUI(); convert(); });
+  document.getElementById('convert').addEventListener('click', convert);
+  document.getElementById('sample-csv').addEventListener('click', function () {
+    document.getElementById('mode-csvjson').checked = true;
+    document.getElementById('input').value = SAMPLE_CSV;
+    updateModeUI();
+    convert();
+  });
+  document.getElementById('sample-json').addEventListener('click', function () {
+    document.getElementById('mode-jsoncsv').checked = true;
+    document.getElementById('input').value = SAMPLE_JSON;
+    updateModeUI();
+    convert();
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    document.getElementById('input').value = '';
+    document.getElementById('output').value = '';
+    setStats('–', '–', '–');
+    resetDl();
+    showMsg('', '');
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    var value = document.getElementById('output').value;
+    if (!value) { showMsg('Nothing to copy yet — convert something first.', 'err'); return; }
+    var settled = false;
+    function done(okCopy) {
+      if (settled) return; settled = true;
+      showMsg(okCopy ? 'Copied the output to the clipboard.' : 'Could not copy automatically — select the text and copy it manually.', okCopy ? 'ok' : 'err');
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        document.body.appendChild(ta);
+        ta.select();
+        var okCopy = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (okCopy) { done(true); return; }
+      } catch (err) { /* fall through */ }
+      done(false);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var timer = setTimeout(fallback, 1500);
+        navigator.clipboard.writeText(value).then(function () { clearTimeout(timer); done(true); }, function () { clearTimeout(timer); fallback(); });
+        return;
+      }
+    } catch (err) { /* fall through to the fallback */ }
+    fallback();
+  });
+  document.getElementById('download').addEventListener('click', function () {
+    if (dlEl.getAttribute('href') === '#') { showMsg('Nothing to download yet — convert something first.', 'err'); return; }
+    dlEl.click();
+    showMsg('Downloaded ' + dlEl.getAttribute('download') + '.', 'ok');
+  });
+  updateModeUI();
+  convert();
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Pick a direction — CSV to JSON or JSON to CSV — and choose your delimiter (comma, semicolon, tab or pipe).</li>
+    <li>Paste your CSV or JSON, or load a sample — the result appears instantly, with quoted fields handled correctly.</li>
+    <li>Copy the output or download it as a .json or .csv file. Your data never leaves your browser.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>How are quoted fields handled?</summary><p>Fields wrapped in double quotes may contain commas, line breaks and the delimiter itself. A literal quote inside a quoted field is written as two quotes (""). The converter follows that standard CSV rule, so quoted values from spreadsheets paste in cleanly.</p></details>
+  <details><summary>What happens to rows with missing or extra fields?</summary><p>With a header row, short rows are padded with empty values so every object has the same keys, and extra values are kept under keys named column5, column6 and so on. Without a header row, each row is returned as an array exactly as it was written.</p></details>
+  <details><summary>Can I convert JSON back to CSV?</summary><p>Yes — switch the direction to JSON to CSV. It accepts an array of objects or a single object, takes the header row from the object keys, and writes nested objects or arrays as JSON text inside their cell. Fields that contain the delimiter, a quote or a line break are quoted automatically.</p></details>
+  <details><summary>Is my data uploaded?</summary><p>No. The conversion runs entirely in your browser — your CSV and JSON never leave your device.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../json-formatter/">JSON Formatter</a></li>
+        <li><a href="../base64-encoder-decoder/">Base64 Encoder / Decoder</a></li>
+        <li><a href="../binary-text-converter/">Binary / Text Converter</a></li>
+        <li><a href="../unit-converter/">Unit Converter</a></li>
+        <li><a href="../roman-numeral-converter/">Roman Numeral Converter</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>78 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
