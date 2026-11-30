@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Diff Checker — Compare Two Texts Side by Side — ToolsDaily</title>
+<meta name="description" content="Free text diff checker: compare two texts side by side, line by line or word by word, with added and removed parts highlighted. Runs entirely in your browser.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/text-diff-checker/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text Diff Checker — Compare Two Texts Side by Side — ToolsDaily">
+<meta property="og:description" content="Free text diff checker: compare two texts side by side, line by line or word by word, with added and removed parts highlighted. Runs entirely in your browser.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/text-diff-checker/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text Diff Checker — Compare Two Texts Side by Side — ToolsDaily">
+<meta name="twitter:description" content="Free text diff checker: compare two texts side by side, line by line or word by word, with added and removed parts highlighted. Runs entirely in your browser.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Text Diff Checker",
+    "url": "https://toolsdaily.vercel.app/text-diff-checker/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free text diff checker: compare two texts side by side, line by line or word by word, with added and removed parts highlighted. Runs entirely in your browser."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a text diff checker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A text diff checker compares two versions of a text and shows exactly what changed: which lines or words were added, which were removed, and which stayed the same. It is handy for checking edits to documents, code, essays and lists."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between line mode and word mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Line mode compares your texts line by line and highlights whole lines that changed, which is best for lists, code and documents. Word mode compares word by word and highlights only the changed words inside a line, which is best for spotting small edits in a paragraph."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The comparison happens entirely in your browser — your text is never uploaded or saved anywhere."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download the diff result?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. After comparing two texts, press Download summary (.txt) to save a plain-text file with the change counts and the added and removed lines."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+<style>
+.diff-cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.diff-col{border:1px solid var(--border);border-radius:10px;padding:.8rem;min-height:120px;background:var(--input-bg);overflow-x:auto}
+.diff-col h3{font-size:.85rem;margin:0 0 .6rem;color:var(--muted);font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.diff-line{white-space:pre-wrap;word-break:break-word;padding:.15rem .4rem;border-radius:6px;line-height:1.55}
+.diff-line.del,.diff-del{background:#fdecec;color:#7a1414}
+.diff-line.add,.diff-add{background:#e8f7ee;color:#14532d}
+.diff-line.gap{background:transparent;min-height:1.55em}
+[data-theme="dark"] .diff-line.del,[data-theme="dark"] .diff-del{background:#3d2027;color:#fecaca}
+[data-theme="dark"] .diff-line.add,[data-theme="dark"] .diff-add{background:#173526;color:#bbf7d0}
+.diff-words{white-space:pre-wrap;word-break:break-word;line-height:1.7}
+.mode-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.mode-row button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (max-width:640px){.diff-cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Text Tools · No. 78</p></div>
+<h1 class="rise rise-1">Text Diff Checker</h1>
+<p class="lead rise rise-2">Paste two versions of a text and see exactly what changed — added and removed lines or words highlighted side by side.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div class="mode-row" role="group" aria-label="Diff mode">
+    <span>Mode:</span>
+    <button id="mode-line" type="button" class="secondary" aria-pressed="true">Line diff</button>
+    <button id="mode-word" type="button" class="secondary" aria-pressed="false">Word diff</button>
+  </div>
+  <div><label for="input-a">Original text</label><textarea id="input-a" placeholder="Paste the original version here…"></textarea></div>
+  <div><label for="input-b">Revised text</label><textarea id="input-b" placeholder="Paste the revised version here…"></textarea></div>
+  <p>
+    <button id="compare" type="button">Compare texts</button>
+    <button id="sample" type="button" class="secondary">Compare sample</button>
+    <button id="swap" type="button" class="secondary">Swap texts</button>
+    <button id="clear" type="button" class="secondary">Clear</button>
+    <button id="download" type="button" class="secondary">Download summary (.txt)</button>
+  </p>
+  <a id="dl" class="hidden" href="#" download="text-diff-summary.txt">Download</a>
+  <p class="msg" id="msg"></p>
+  <div class="stats">
+    <div class="stat"><b id="st-added">–</b><span id="lbl-added">Added</span></div>
+    <div class="stat"><b id="st-removed">–</b><span id="lbl-removed">Removed</span></div>
+    <div class="stat"><b id="st-unchanged">–</b><span id="lbl-unchanged">Unchanged</span></div>
+    <div class="stat"><b id="st-changed">–</b><span id="lbl-changed">Changed</span></div>
+  </div>
+  <div class="diff-cols" id="diff-out" aria-live="polite">
+    <div class="diff-col"><h3>Original</h3><div id="out-a"><p class="diff-line">Your comparison will appear here…</p></div></div>
+    <div class="diff-col"><h3>Revised</h3><div id="out-b"><p class="diff-line">Your comparison will appear here…</p></div></div>
+  </div>
+  <p class="foot-note">Your text is compared locally in your browser and never sent anywhere.</p>
+</div>
+<script>
+(function(){
+  // ---- Pure diff logic (LCS-based, no library) ----
+  function splitLines(text){
+    if (text === '') return [];
+    return String(text).split(/\r\n|\r|\n/);
+  }
+  function tokenizeWords(text){
+    var m = String(text).match(/\s+|[^\s]+/g);
+    return m || [];
+  }
+  // Classic LCS dynamic program. lcsDiffRaw returns one op per item;
+  // diffLines / diffWords merge consecutive same-type ops.
+  function diffLines(a, b){
+    var aLines = splitLines(a == null ? '' : String(a));
+    var bLines = splitLines(b == null ? '' : String(b));
+    // Run LCS on lines, then join merged same-type lines with '\n' for the
+    // merged-op text. Recompute merging with '\n' separators.
+    var raw = lcsDiffRaw(aLines, bLines);
+    var merged = [];
+    raw.forEach(function(op){
+      var last = merged[merged.length - 1];
+      if (last && last.type === op.type) last.text += '\n' + op.text;
+      else merged.push({ type: op.type, text: op.text });
+    });
+    return merged;
+  }
+  function lcsDiffRaw(aItems, bItems){
+    var n = aItems.length, m = bItems.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) { dp[i] = []; for (var j = 0; j <= m; j++) dp[i][j] = 0; }
+    for (var x = 1; x <= n; x++) {
+      for (var y = 1; y <= m; y++) {
+        dp[x][y] = aItems[x - 1] === bItems[y - 1] ? dp[x - 1][y - 1] + 1
+          : Math.max(dp[x - 1][y], dp[x][y - 1]);
+      }
+    }
+    var ops = [];
+    var p = n, q = m;
+    while (p > 0 || q > 0) {
+      if (p > 0 && q > 0 && aItems[p - 1] === bItems[q - 1]) {
+        ops.unshift({ type: 'same', text: aItems[p - 1] });
+        p--; q--;
+      } else if (q > 0 && (p === 0 || dp[p][q - 1] >= dp[p - 1][q])) {
+        ops.unshift({ type: 'add', text: bItems[q - 1] });
+        q--;
+      } else if (p > 0) {
+        ops.unshift({ type: 'del', text: aItems[p - 1] });
+        p--;
+      } else { break; }
+    }
+    return ops;
+  }
+  function diffWords(a, b){
+    var aTok = tokenizeWords(a == null ? '' : String(a));
+    var bTok = tokenizeWords(b == null ? '' : String(b));
+    var raw = lcsDiffRaw(aTok, bTok);
+    var merged = [];
+    raw.forEach(function(op){
+      var last = merged[merged.length - 1];
+      if (last && last.type === op.type) last.text += op.text;
+      else merged.push({ type: op.type, text: op.text });
+    });
+    return merged;
+  }
+  function countWords(text){
+    var w = String(text).split(/\s+/).filter(function(s){ return s.length > 0; });
+    return w.length;
+  }
+  // mode: 'lines' (default) counts lines inside each op's text;
+  // 'words' counts words inside each op's text.
+  function summarizeDiff(ops, mode){
+    var s = { added: 0, removed: 0, unchanged: 0, changed: 0, total: 0 };
+    (ops || []).forEach(function(op){
+      var n = mode === 'words' ? countWords(op.text) : String(op.text).split('\n').length;
+      if (op.type === 'add') s.added += n;
+      else if (op.type === 'del') s.removed += n;
+      else if (op.type === 'same') s.unchanged += n;
+    });
+    s.changed = s.added + s.removed;
+    s.total = s.added + s.removed + s.unchanged;
+    return s;
+  }
+  window.TD_textdiff = {
+    diffLines: diffLines,
+    diffWords: diffWords,
+    summarizeDiff: summarizeDiff,
+    splitLines: splitLines,
+    tokenizeWords: tokenizeWords
+  };
+
+  // ---- UI ----
+  var mode = 'lines';
+  var lastOps = null;
+  var lastSummary = null;
+  var msgEl = document.getElementById('msg');
+  var dl = document.getElementById('dl');
+  function showMsg(text, kind){ msgEl.textContent = text; msgEl.className = 'msg ' + (kind || ''); }
+  function escapeHtml(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function setMode(next){
+    mode = next;
+    document.getElementById('mode-line').setAttribute('aria-pressed', String(mode === 'lines'));
+    document.getElementById('mode-word').setAttribute('aria-pressed', String(mode === 'words'));
+    document.getElementById('lbl-added').textContent = mode === 'lines' ? 'Lines added' : 'Words added';
+    document.getElementById('lbl-removed').textContent = mode === 'lines' ? 'Lines removed' : 'Words removed';
+    document.getElementById('lbl-unchanged').textContent = mode === 'lines' ? 'Lines unchanged' : 'Words unchanged';
+    document.getElementById('lbl-changed').textContent = mode === 'lines' ? 'Lines changed' : 'Words changed';
+    if (lastOps) doCompare(true);
+  }
+  function renderDiff(ops){
+    var outA = document.getElementById('out-a');
+    var outB = document.getElementById('out-b');
+    if (mode === 'lines') {
+      var htmlA = '', htmlB = '';
+      ops.forEach(function(op){
+        var lines = op.text.split('\n');
+        lines.forEach(function(line){
+          var shown = line === '' ? '&nbsp;' : escapeHtml(line);
+          if (op.type === 'same') {
+            htmlA += '<div class="diff-line">' + shown + '</div>';
+            htmlB += '<div class="diff-line">' + shown + '</div>';
+          } else if (op.type === 'del') {
+            htmlA += '<div class="diff-line del">' + shown + '</div>';
+            htmlB += '<div class="diff-line gap">&nbsp;</div>';
+          } else {
+            htmlA += '<div class="diff-line gap">&nbsp;</div>';
+            htmlB += '<div class="diff-line add">' + shown + '</div>';
+          }
+        });
+      });
+      outA.innerHTML = htmlA;
+      outB.innerHTML = htmlB;
+    } else {
+      var wA = '', wB = '';
+      ops.forEach(function(op){
+        var esc = escapeHtml(op.text);
+        if (op.type === 'same') { wA += esc; wB += esc; }
+        else if (op.type === 'del') { wA += '<span class="diff-del">' + esc + '</span>'; }
+        else { wB += '<span class="diff-add">' + esc + '</span>'; }
+      });
+      outA.innerHTML = '<div class="diff-words">' + (wA === '' ? '&nbsp;' : wA) + '</div>';
+      outB.innerHTML = '<div class="diff-words">' + (wB === '' ? '&nbsp;' : wB) + '</div>';
+    }
+  }
+  function updateStats(s){
+    document.getElementById('st-added').textContent = String(s.added);
+    document.getElementById('st-removed').textContent = String(s.removed);
+    document.getElementById('st-unchanged').textContent = String(s.unchanged);
+    document.getElementById('st-changed').textContent = String(s.changed);
+  }
+  function clearStats(){
+    document.getElementById('st-added').textContent = '–';
+    document.getElementById('st-removed').textContent = '–';
+    document.getElementById('st-unchanged').textContent = '–';
+    document.getElementById('st-changed').textContent = '–';
+  }
+  function buildSummaryText(ops, s){
+    var unit = mode === 'lines' ? 'lines' : 'words';
+    var out = ['Text Diff Checker — summary', 'Mode: ' + mode, ''];
+    out.push('Added (' + unit + '): ' + s.added);
+    out.push('Removed (' + unit + '): ' + s.removed);
+    out.push('Unchanged (' + unit + '): ' + s.unchanged);
+    out.push('Changed (' + unit + '): ' + s.changed);
+    out.push('');
+    var addedLines = [], removedLines = [];
+    ops.forEach(function(op){
+      if (op.type === 'add') addedLines.push(op.text);
+      else if (op.type === 'del') removedLines.push(op.text);
+    });
+    out.push('Added:');
+    out.push(addedLines.length ? addedLines.join(mode === 'lines' ? '\n' : '') : '(none)');
+    out.push('');
+    out.push('Removed:');
+    out.push(removedLines.length ? removedLines.join(mode === 'lines' ? '\n' : '') : '(none)');
+    return out.join('\n');
+  }
+  function doCompare(silent){
+    var a = document.getElementById('input-a').value;
+    var b = document.getElementById('input-b').value;
+    if (a === '' && b === '') {
+      if (!silent) {
+        showMsg('Paste some text in at least one box first — or press "Compare sample" to try a demo.', 'err');
+        clearStats();
+      }
+      return false;
+    }
+    var ops = mode === 'lines' ? diffLines(a, b) : diffWords(a, b);
+    var s = summarizeDiff(ops, mode);
+    lastOps = ops;
+    lastSummary = s;
+    renderDiff(ops);
+    updateStats(s);
+    var unit = mode === 'lines' ? 'line' : 'word';
+    if (s.changed === 0) {
+      showMsg('No differences found — the two texts are identical.', 'ok');
+    } else {
+      showMsg('Found ' + s.added + ' added and ' + s.removed + ' removed ' + unit + (s.added + s.removed === 1 ? '' : 's') + ' (' + s.changed + ' changed in total).', 'ok');
+    }
+    var blob;
+    try {
+      blob = new Blob([buildSummaryText(ops, s)], { type: 'text/plain;charset=utf-8' });
+      dl.href = URL.createObjectURL(blob);
+    } catch (e) {
+      dl.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(buildSummaryText(ops, s));
+    }
+    return true;
+  }
+  document.getElementById('compare').addEventListener('click', function(){ doCompare(false); });
+  document.getElementById('mode-line').addEventListener('click', function(){ setMode('lines'); });
+  document.getElementById('mode-word').addEventListener('click', function(){ setMode('words'); });
+  document.getElementById('sample').addEventListener('click', function(){
+    document.getElementById('input-a').value = 'The quick brown fox\njumps over the lazy dog\nand runs into the forest';
+    document.getElementById('input-b').value = 'The quick red fox\njumps over the lazy dog\nand runs into the forest\nto hide from the hunter';
+    doCompare(false);
+  });
+  document.getElementById('swap').addEventListener('click', function(){
+    var aEl = document.getElementById('input-a'), bEl = document.getElementById('input-b');
+    var tmp = aEl.value; aEl.value = bEl.value; bEl.value = tmp;
+    if (lastOps) doCompare(true);
+  });
+  document.getElementById('clear').addEventListener('click', function(){
+    document.getElementById('input-a').value = '';
+    document.getElementById('input-b').value = '';
+    document.getElementById('out-a').innerHTML = '<p class="diff-line">Your comparison will appear here…</p>';
+    document.getElementById('out-b').innerHTML = '<p class="diff-line">Your comparison will appear here…</p>';
+    dl.href = '#';
+    lastOps = null;
+    lastSummary = null;
+    clearStats();
+    showMsg('', '');
+  });
+  document.getElementById('download').addEventListener('click', function(){
+    if (dl.href === '#' || dl.getAttribute('href') === '#') {
+      showMsg('Compare two texts first — then the summary will be ready to download.', 'err');
+      return;
+    }
+    dl.click();
+    showMsg('Downloaded text-diff-summary.txt.', 'ok');
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Paste the original text in the first box and the revised text in the second box.</li>
+    <li>Choose Line diff to compare line by line, or Word diff to highlight only the changed words inside each line.</li>
+    <li>Press "Compare texts". Added parts are highlighted in the Revised column, removed parts in the Original column, and the counts show how much changed. Press "Download summary (.txt)" to save the result.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>What is a text diff checker?</summary><p>A text diff checker compares two versions of a text and shows exactly what changed: which lines or words were added, which were removed, and which stayed the same. It is handy for checking edits to documents, code, essays and lists.</p></details>
+  <details><summary>What is the difference between line mode and word mode?</summary><p>Line mode compares your texts line by line and highlights whole lines that changed, which is best for lists, code and documents. Word mode compares word by word and highlights only the changed words inside a line, which is best for spotting small edits in a paragraph.</p></details>
+  <details><summary>Is my text sent anywhere?</summary><p>No. The comparison happens entirely in your browser — your text is never uploaded or saved anywhere.</p></details>
+  <details><summary>Can I download the diff result?</summary><p>Yes. After comparing two texts, press Download summary (.txt) to save a plain-text file with the change counts and the added and removed lines.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../word-counter/">Word Counter</a></li>
+        <li><a href="../remove-duplicate-lines/">Remove Duplicate Lines</a></li>
+        <li><a href="../text-case-converter/">Text Case Converter</a></li>
+        <li><a href="../word-frequency-counter/">Word Frequency Counter</a></li>
+        <li><a href="../json-formatter/">JSON Formatter</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded or saved anywhere.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>78 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
