@@ -61,12 +61,12 @@ console.log('TIP STATIC');
   const related = ['percentage-calculator', 'emi-calculator', 'bmi-calculator', 'age-calculator', 'date-difference-calculator', 'gpa-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'tip: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 75, 'sitemap.xml has 75 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 80, 'sitemap.xml has 80 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/tip-calculator/'), 'sitemap includes tip-calculator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 73, 'home has exactly 73 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 78, 'home has exactly 78 tool cards');
   ok(home.includes('/tip-calculator/'), 'home cards + nav include tip-calculator');
-  ok(home.includes('Seventy-three handy tools'), 'home lead says Seventy-three tools');
+  ok(home.includes('Seventy-eight handy tools'), 'home lead says Seventy-eight tools');
 }
 
 console.log('TIP CORE');
@@ -164,7 +164,7 @@ console.log('TIP UI');
   setVal(hw, '#tool-search', 'tip');
   await sleep(200); // v2 filter animates hides over 150ms before adding .hidden
   const visible = [...hw.document.querySelectorAll('.tool-card')].filter((x) => !x.classList.contains('hidden'));
-  ok(visible.length === 2 && visible[0].getAttribute('href') === 'https://toolsdaily.vercel.app/tip-calculator/' && visible[1].getAttribute('href') === 'https://toolsdaily.vercel.app/fraction-calculator/', 'home search "tip" finds Tip Calculator first, then Fraction Calculator ("multiply" contains "tip")');
+  ok(visible.length === 3 && visible[0].getAttribute('href') === 'https://toolsdaily.vercel.app/tip-calculator/' && visible[1].getAttribute('href') === 'https://toolsdaily.vercel.app/fraction-calculator/' && visible[2].getAttribute('href') === 'https://toolsdaily.vercel.app/password-strength-checker/', 'home search "tip" finds Tip Calculator first, then Fraction Calculator ("multiply" contains "tip"), then Password Strength Checker ("concrete tips")');
   homeDom.window.close();
   dom.window.close();
 }
