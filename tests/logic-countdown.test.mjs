@@ -79,7 +79,7 @@ console.log('COUNTDOWN STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'countdown: More-tools nav links the 5 related tools');
   ok(nav.indexOf('date-difference-calculator') < nav.indexOf('stopwatch-countdown-timer') && nav.indexOf('stopwatch-countdown-timer') < nav.indexOf('age-calculator') && nav.indexOf('age-calculator') < nav.indexOf('time-zone-converter') && nav.indexOf('time-zone-converter') < nav.indexOf('unix-timestamp-converter'), 'countdown: More-tools nav links are in the required order');
   ok(nav.includes('>Date Difference Calculator<') && nav.includes('>Stopwatch &amp; Countdown Timer<') && nav.includes('>Age Calculator<') && nav.includes('>Time Zone Converter<') && nav.includes('>Unix Timestamp Converter<'), 'countdown: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>73 tools · New tools added regularly.</p>'), 'countdown: footer says 73 tools');
+  ok(html.includes('<p>78 tools · New tools added regularly.</p>'), 'countdown: footer says 78 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'countdown: no emoji anywhere on the page');
   for (const id of ['#event-name', '#target-date', '#target-time', '#start', '#reset', '#copy-link', '#msg', '#cd-status', '#cd-summary', '#cd-days', '#cd-hours', '#cd-mins', '#cd-secs']) {
     ok(html.includes(`id="${id.slice(1)}"`), `countdown: element ${id} present`);

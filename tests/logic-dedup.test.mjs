@@ -61,12 +61,12 @@ console.log('DEDUP STATIC');
   const related = ['word-counter', 'text-case-converter', 'lorem-ipsum-generator', 'text-to-speech', 'morse-code-translator', 'fancy-text-generator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'dedup: More-tools nav links exactly its 5 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 75, 'sitemap.xml has 75 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 80, 'sitemap.xml has 80 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/remove-duplicate-lines/'), 'sitemap includes remove-duplicate-lines');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 73, 'home has exactly 73 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 78, 'home has exactly 78 tool cards');
   ok(home.includes('/remove-duplicate-lines/'), 'home cards + nav include remove-duplicate-lines');
-  ok(home.includes('Seventy-three handy tools'), 'home lead says Seventy-three tools');
+  ok(home.includes('Seventy-eight handy tools'), 'home lead says Seventy-eight tools');
 }
 
 console.log('DEDUP CORE');

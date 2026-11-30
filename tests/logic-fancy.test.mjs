@@ -61,16 +61,16 @@ console.log('FANCY STATIC');
   const related = ['word-counter', 'text-case-converter', 'lorem-ipsum-generator', 'remove-duplicate-lines', 'morse-code-translator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'fancy: More-tools nav links exactly its 5 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 75, 'sitemap.xml has 75 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 80, 'sitemap.xml has 80 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/fancy-text-generator/'), 'sitemap includes fancy-text-generator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 73, 'home has exactly 73 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 78, 'home has exactly 78 tool cards');
   ok(home.includes('/fancy-text-generator/'), 'home cards + nav include fancy-text-generator');
-  ok(home.includes('Seventy-three handy tools'), 'home lead says Seventy-three tools');
-  ok(home.includes('Text Tools <span class="n">10</span>'), 'home Text Tools chip says 10');
-  ok(home.includes('<span class="cat-n">10 tools</span>'), 'home Text Tools section says 10 tools');
+  ok(home.includes('Seventy-eight handy tools'), 'home lead says Seventy-eight tools');
+  ok(home.includes('Text Tools <span class="n">12</span>'), 'home Text Tools chip says 12');
+  ok(home.includes('<span class="cat-n">12 tools</span>'), 'home Text Tools section says 12 tools');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
-  ok(llms.includes('browse all 73 free tools'), 'llms.txt says 73 tools');
+  ok(llms.includes('browse all 78 free tools'), 'llms.txt says 78 tools');
   ok(llms.includes('https://toolsdaily.vercel.app/fancy-text-generator/'), 'llms.txt lists fancy-text-generator');
 }
 
