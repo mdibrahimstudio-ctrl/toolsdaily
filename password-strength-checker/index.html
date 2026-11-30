@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Strength Checker — Check How Strong Your Password Is — ToolsDaily</title>
+<meta name="description" content="Free password strength checker: see your password's strength score, entropy in bits, and estimated crack time — all checked in your browser, never sent anywhere.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/password-strength-checker/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Password Strength Checker — Check How Strong Your Password Is — ToolsDaily">
+<meta property="og:description" content="Free password strength checker: see your password's strength score, entropy in bits, and estimated crack time — all checked in your browser, never sent anywhere.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/password-strength-checker/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Password Strength Checker — Check How Strong Your Password Is — ToolsDaily">
+<meta name="twitter:description" content="Free password strength checker: see your password's strength score, entropy in bits, and estimated crack time — all checked in your browser, never sent anywhere.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<style>
+.checklist{list-style:none;padding:0;margin:.5rem 0}
+.checklist li{padding:.3rem 0;color:var(--muted)}
+.checklist li.met{color:var(--ok)}
+.checklist li .mark{display:inline-block;width:1.4em;font-family:var(--font-mono)}
+#strength-label{font-size:1.25rem}
+#common-warning{display:none;margin-top:.7rem;padding:.65rem .9rem;border-radius:10px;background:#fdecec;color:var(--err);font-size:.92rem}
+#common-warning.show{display:block}
+.pw-row{display:flex;gap:.5rem;align-items:stretch}
+.pw-row input{flex:1;min-width:0}
+.pw-row button{white-space:nowrap}
+.stat-row{display:flex;flex-wrap:wrap;gap:1.5rem;margin:.7rem 0}
+.stat-row p{margin:0}
+.stat-row b{font-family:var(--font-mono)}
+</style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Password Strength Checker",
+    "url": "https://toolsdaily.vercel.app/password-strength-checker/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free password strength checker: see your password's strength score, entropy in bits, and estimated crack time — all checked in your browser, never sent anywhere."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my password sent anywhere when I check it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The check runs entirely in your browser. Your password is never sent to a server, stored, or logged — closing the tab erases it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What makes a password strong?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Length matters most, then variety. A password of 16 or more characters using lowercase, uppercase, digits, and symbols has far more possible combinations than a short one, so it takes far longer to crack."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is entropy, in bits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Entropy estimates how many guesses an attacker would need on average. It is calculated from the character sets your password actually uses multiplied by its length. Around 80 bits or more is strong; under 40 bits is weak."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the crack time estimated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The estimate assumes an offline attack trying 10 billion guesses per second, and an online attack limited to about 100 guesses per second. Real attacks vary, so treat the numbers as a rough guide, not a guarantee."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Generators · No. 77</p></div>
+<h1 class="rise rise-1">Password Strength Checker</h1>
+<p class="lead rise rise-2">Type a password and see instantly how strong it is — score, entropy, and crack time. Checked on your device only; your password is never sent anywhere or stored.</p>
+
+<div class="card rise rise-3" id="tool">
+  <label for="password">Your password</label>
+  <div class="pw-row">
+    <input type="password" id="password" class="mono" placeholder="Type a password to check it" autocomplete="off" spellcheck="false">
+    <button id="toggle-visibility" type="button" class="secondary" aria-pressed="false">Show</button>
+  </div>
+  <p id="common-warning" role="alert"></p>
+  <p style="margin-top:1rem">Strength: <b id="strength-label">Enter a password</b> <span class="mono" id="score">0 / 4</span></p>
+  <div class="bar" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="strength-meter"><div id="strength-bar"></div></div>
+  <div class="stat-row">
+    <p>Entropy: <b id="entropy">–</b></p>
+    <p>Offline crack time: <b id="crack-offline">–</b></p>
+    <p>Online crack time: <b id="crack-online">–</b></p>
+  </div>
+  <h3>Checklist</h3>
+  <ul class="checklist" id="checks">
+    <li data-check="lower"><span class="mark">✗</span> Lowercase letters (a–z)</li>
+    <li data-check="upper"><span class="mark">✗</span> Uppercase letters (A–Z)</li>
+    <li data-check="digits"><span class="mark">✗</span> Digits (0–9)</li>
+    <li data-check="symbols"><span class="mark">✗</span> Symbols (!@#$…)</li>
+    <li data-check="length12"><span class="mark">✗</span> At least 12 characters</li>
+    <li data-check="length16"><span class="mark">✗</span> At least 16 characters</li>
+  </ul>
+  <h3>How to improve it</h3>
+  <ul id="tips"><li>Type a password to see tips for making it stronger.</li></ul>
+  <p>
+    <button id="sample-weak" type="button" class="secondary">Try a weak sample</button>
+    <button id="sample-strong" type="button" class="secondary">Try a strong sample</button>
+    <button id="clear" type="button" class="secondary">Clear</button>
+  </p>
+  <p class="msg" id="msg"></p>
+  <p class="muted" style="margin-top:.7rem">Your password never leaves this page: the analysis runs 100% in your browser and nothing is sent to a server or saved.</p>
+</div>
+<script>
+(function(){
+  var COMMON_PASSWORDS = ['123456','password','123456789','12345','12345678','qwerty','1234567','111111','1234567890','123123','abc123','1234','password1','iloveyou','1qaz2wsx','qwerty123','000000','qwertyuiop','123321','654321','12345678910','123abc','admin','welcome','login','letmein','monkey','dragon','football','sunshine','master','shadow'];
+  var DICTIONARY_WORDS = ['password','qwerty','letmein','welcome','admin','monkey','dragon','football','sunshine','master','shadow','iloveyou','login','secret'];
+  var SET_SIZES = { lower: 26, upper: 26, digits: 10, symbols: 32 };
+  var LABELS = ['Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'];
+  var OFFLINE_RATE = 1e10, ONLINE_RATE = 100;
+
+  function round1(x){ return Math.round(x * 10) / 10; }
+  function plural(n, word){ if (n === 1) return n + ' ' + word; if (word.slice(-1) === 'y') return n + ' ' + word.slice(0, -1) + 'ies'; return n + ' ' + word + 's'; }
+  function formatDuration(seconds){
+    if (!isFinite(seconds) || seconds <= 0) return 'less than a second';
+    if (seconds < 1) return 'less than a second';
+    if (seconds < 60) return plural(Math.round(seconds), 'second');
+    if (seconds < 3600) return plural(round1(seconds / 60), 'minute');
+    if (seconds < 86400) return plural(round1(seconds / 3600), 'hour');
+    if (seconds < 2592000) return plural(round1(seconds / 86400), 'day');
+    if (seconds < 31557600) return plural(round1(seconds / 2592000), 'month');
+    var years = seconds / 31557600;
+    if (years < 100) return plural(round1(years), 'year');
+    var centuries = years / 100;
+    if (centuries < 1000) return plural(Math.round(centuries), 'century');
+    if (centuries < 1e6) return 'thousands of centuries';
+    return 'millions of centuries';
+  }
+  function hasPattern(pw, lower){
+    var patterns = [];
+    if (lower.indexOf('123') !== -1 || lower.indexOf('qwerty') !== -1) patterns.push('sequence');
+    if (lower.indexOf('password') !== -1) patterns.push('password');
+    if (/(.)\1{2,}/.test(pw)) patterns.push('repeated');
+    for (var i = 0; i < DICTIONARY_WORDS.length; i++){
+      if (DICTIONARY_WORDS[i] === 'password') continue; // already counted as the 'password' pattern above
+      if (lower.indexOf(DICTIONARY_WORDS[i]) !== -1){ patterns.push('dictionary'); break; }
+    }
+    return patterns;
+  }
+  function analyzePassword(pw){
+    if (typeof pw !== 'string') pw = '';
+    var len = pw.length;
+    var lower = /[a-z]/.test(pw), upper = /[A-Z]/.test(pw), digits = /[0-9]/.test(pw);
+    var symbols = /[^a-zA-Z0-9]/.test(pw);
+    var poolSize = (lower ? SET_SIZES.lower : 0) + (upper ? SET_SIZES.upper : 0) +
+      (digits ? SET_SIZES.digits : 0) + (symbols ? SET_SIZES.symbols : 0);
+    var entropyBits = poolSize > 0 ? len * Math.log2(poolSize) : 0;
+    var checks = { lower: lower, upper: upper, digits: digits, symbols: symbols,
+      length12: len >= 12, length16: len >= 16 };
+    var isCommon = COMMON_PASSWORDS.indexOf(pw.toLowerCase()) !== -1;
+    var patterns = hasPattern(pw, pw.toLowerCase());
+    var tips = [];
+    var score, label;
+    if (len === 0){
+      score = 0; label = 'Enter a password';
+      tips = ['Enter a password to see how strong it is.'];
+    } else {
+      var base = entropyBits < 28 ? 0 : (entropyBits < 40 ? 1 : (entropyBits < 60 ? 2 : (entropyBits < 80 ? 3 : 4)));
+      score = base - patterns.length;
+      if (len < 8 && score > 1) score = 1;
+      if (score < 0) score = 0;
+      if (score > 4) score = 4;
+      label = LABELS[score];
+      if (len < 12) tips.push('Add ' + (12 - len) + ' more character' + (12 - len === 1 ? '' : 's') + ' to reach 12 characters');
+      else if (len < 16) tips.push('Add ' + (16 - len) + ' more character' + (16 - len === 1 ? '' : 's') + ' to reach 16 characters');
+      if (!lower) tips.push('Add a lowercase letter (a–z)');
+      if (!upper) tips.push('Add an uppercase letter (A–Z)');
+      if (!digits) tips.push('Add a digit (0–9)');
+      if (!symbols) tips.push('Add a symbol (!@#…)');
+      if (patterns.indexOf('sequence') !== -1) tips.push('Avoid common patterns like "123" or "qwerty"');
+      if (patterns.indexOf('password') !== -1) tips.push('Avoid using the word "password" in your password');
+      if (patterns.indexOf('dictionary') !== -1) tips.push('Avoid dictionary words — use random characters instead');
+      if (patterns.indexOf('repeated') !== -1) tips.push('Avoid repeating the same character three or more times');
+      if (isCommon){
+        score = 0; label = LABELS[0];
+        tips.unshift('This is one of the most common passwords — pick something completely different.');
+      }
+    }
+    var combinations = Math.pow(2, entropyBits);
+    var offlineSeconds = combinations / OFFLINE_RATE;
+    var onlineSeconds = combinations / ONLINE_RATE;
+    return {
+      score: score, label: label, entropyBits: entropyBits, poolSize: poolSize, length: len,
+      crackTimeOffline: formatDuration(offlineSeconds), crackTimeOnline: formatDuration(onlineSeconds),
+      crackSecondsOffline: offlineSeconds, crackSecondsOnline: onlineSeconds,
+      checks: checks, tips: tips, isCommon: isCommon, patterns: patterns
+    };
+  }
+  window.TD_passstrength = { analyzePassword: analyzePassword, formatDuration: formatDuration, COMMON_PASSWORDS: COMMON_PASSWORDS };
+  var WEAK_SAMPLE = 'qwerty123';
+  var STRONG_SAMPLE = 'K7$mQ2!vX9#pL4&wR8zT';
+
+  var input = document.getElementById('password');
+  var labelEl = document.getElementById('strength-label');
+  var scoreEl = document.getElementById('score');
+  var barEl = document.getElementById('strength-bar');
+  var meterEl = document.getElementById('strength-meter');
+  var entropyEl = document.getElementById('entropy');
+  var offlineEl = document.getElementById('crack-offline');
+  var onlineEl = document.getElementById('crack-online');
+  var tipsEl = document.getElementById('tips');
+  var warnEl = document.getElementById('common-warning');
+  var msgEl = document.getElementById('msg');
+
+  function render(){
+    var r = analyzePassword(input.value);
+    labelEl.textContent = r.label;
+    scoreEl.textContent = r.score + ' / 4';
+    barEl.style.transform = 'scaleX(' + (r.score / 4) + ')';
+    meterEl.setAttribute('aria-valuenow', String(r.score));
+    entropyEl.textContent = input.value.length === 0 ? '–' : (Math.round(r.entropyBits * 10) / 10) + ' bits';
+    offlineEl.textContent = input.value.length === 0 ? '–' : r.crackTimeOffline;
+    onlineEl.textContent = input.value.length === 0 ? '–' : r.crackTimeOnline;
+    var items = document.querySelectorAll('#checks li');
+    items.forEach(function(li){
+      var key = li.getAttribute('data-check');
+      var met = !!r.checks[key];
+      li.classList.toggle('met', met);
+      li.querySelector('.mark').textContent = met ? '✓' : '✗';
+    });
+    tipsEl.innerHTML = '';
+    r.tips.forEach(function(t){
+      var li = document.createElement('li');
+      li.textContent = t;
+      tipsEl.appendChild(li);
+    });
+    if (r.isCommon){
+      warnEl.textContent = 'Warning: this is one of the most commonly used passwords. Change it — attackers try it first.';
+      warnEl.classList.add('show');
+    } else {
+      warnEl.textContent = '';
+      warnEl.classList.remove('show');
+    }
+  }
+  input.addEventListener('input', render);
+  document.getElementById('toggle-visibility').addEventListener('click', function(){
+    var show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    this.textContent = show ? 'Hide' : 'Show';
+    this.setAttribute('aria-pressed', String(show));
+  });
+  document.getElementById('sample-weak').addEventListener('click', function(){
+    input.value = WEAK_SAMPLE; render();
+    msgEl.textContent = 'Weak sample loaded — see how fast it could be cracked.';
+    msgEl.className = 'msg err';
+  });
+  document.getElementById('sample-strong').addEventListener('click', function(){
+    input.value = STRONG_SAMPLE; render();
+    msgEl.textContent = 'Strong sample loaded — 20 characters, all four character types.';
+    msgEl.className = 'msg ok';
+  });
+  document.getElementById('clear').addEventListener('click', function(){
+    input.value = ''; render();
+    msgEl.textContent = ''; msgEl.className = 'msg';
+  });
+  render();
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Type a password into the field — the strength score, entropy, and crack-time estimate update live as you type.</li>
+    <li>Read the checklist and the improvement tips to see exactly what would make it stronger.</li>
+    <li>Try the weak and strong samples to compare, then use the Password Generator to create a strong password of your own.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>Is my password sent anywhere when I check it?</summary><p>No. The check runs entirely in your browser. Your password is never sent to a server, stored, or logged — closing the tab erases it.</p></details>
+  <details><summary>What makes a password strong?</summary><p>Length matters most, then variety. A password of 16 or more characters using lowercase, uppercase, digits, and symbols has far more possible combinations than a short one, so it takes far longer to crack.</p></details>
+  <details><summary>What is entropy, in bits?</summary><p>Entropy estimates how many guesses an attacker would need on average. It is calculated from the character sets your password actually uses multiplied by its length. Around 80 bits or more is strong; under 40 bits is weak.</p></details>
+  <details><summary>How is the crack time estimated?</summary><p>The estimate assumes an offline attack trying 10 billion guesses per second, and an online attack limited to about 100 guesses per second. Real attacks vary, so treat the numbers as a rough guide, not a guarantee.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../password-generator/">Password Generator</a></li>
+        <li><a href="../uuid-generator/">UUID Generator</a></li>
+        <li><a href="../hash-generator/">Hash Generator</a></li>
+        <li><a href="../username-generator/">Username Generator</a></li>
+        <li><a href="../random-number-generator/">Random Number Generator</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>78 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
