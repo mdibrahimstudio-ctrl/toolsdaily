@@ -61,12 +61,12 @@ console.log('URL STATIC');
   const related = ['base64-encoder-decoder', 'json-formatter', 'unit-converter', 'color-converter', 'qr-generator', 'binary-text-converter'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'url: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 80, 'sitemap.xml has 80 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 85, 'sitemap.xml has 85 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/url-encoder-decoder/'), 'sitemap includes url-encoder-decoder');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 78, 'home has exactly 78 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 83, 'home has exactly 83 tool cards');
   ok(home.includes('/url-encoder-decoder/'), 'home cards + nav include url-encoder-decoder');
-  ok(home.includes('Seventy-eight handy tools'), 'home lead says Seventy-eight tools');
+  ok(home.includes('Eighty-three handy tools'), 'home lead says Eighty-three tools');
 }
 
 console.log('URL CORE');
@@ -191,8 +191,9 @@ console.log('URL UI');
   await sleep(200); // v2 filter animates hides over 150ms before adding .hidden
   const visible = [...hw.document.querySelectorAll('.tool-card')].filter((x) => !x.classList.contains('hidden'));
   // 'url' is a substring of 'hourly', so the Salary & Hourly Pay Calculator card
-  // matches too — both cards are genuine substring matches.
-  ok(visible.length === 2 && JSON.stringify(visible.map((x) => x.getAttribute('href')).sort()) === JSON.stringify(['https://toolsdaily.vercel.app/salary-pay-calculator/', 'https://toolsdaily.vercel.app/url-encoder-decoder/']), 'home search "url" finds the URL tool + the Salary tool (hourly contains url)');
+  // matches too — and the Slug Generator card carries 'url' in its search keywords,
+  // so all three cards are genuine substring matches.
+  ok(visible.length === 3 && JSON.stringify(visible.map((x) => x.getAttribute('href')).sort()) === JSON.stringify(['https://toolsdaily.vercel.app/salary-pay-calculator/', 'https://toolsdaily.vercel.app/slug-generator/', 'https://toolsdaily.vercel.app/url-encoder-decoder/']), 'home search "url" finds the URL tool + the Salary tool (hourly contains url) + the Slug Generator');
   homeDom.window.close();
   dom.window.close();
 }

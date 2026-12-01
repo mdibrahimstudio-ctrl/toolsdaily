@@ -130,12 +130,12 @@ for (const { slug, name } of NEW_PAGES) {
 }
 {
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 80, 'sitemap.xml has 80 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 85, 'sitemap.xml has 85 URLs');
   ok(NEW_PAGES.every(({ slug }) => sitemap.includes(`https://toolsdaily.vercel.app/${slug}/`)), 'sitemap includes all 16 new tools');
   ok(sitemap.includes('https://toolsdaily.vercel.app/image-resizer/'), 'sitemap includes image-resizer');
   ok(sitemap.includes('https://toolsdaily.vercel.app/base64-encoder-decoder/'), 'sitemap includes base64-encoder-decoder');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 78, 'home has exactly 78 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 83, 'home has exactly 83 tool cards');
   ok(NEW_PAGES.every(({ slug }) => home.includes(`/${slug}/`)), 'home cards + nav include all 16 new tools');
   ok(home.includes('/image-resizer/'), 'home cards + nav include image-resizer');
   ok(home.includes('/base64-encoder-decoder/'), 'home cards + nav include base64-encoder-decoder');
@@ -151,7 +151,7 @@ console.log('HOME SEARCH');
   const dom = await loadPage('');
   const w = dom.window;
   const visibleCount = () => [...w.document.querySelectorAll('.tool-card')].filter((c) => !c.classList.contains('hidden')).length;
-  ok(visibleCount() === 78, 'home shows 78 cards before searching');
+  ok(visibleCount() === 83, 'home shows 78 cards before searching');
   setVal(w, '#tool-search', 'pdf');
   await sleep(200); // v2 filter animates hides over 150ms before adding .hidden
   ok(visibleCount() === 13, 'search "pdf" filters to the 13 PDF tools');
@@ -163,7 +163,7 @@ console.log('HOME SEARCH');
   ok(visibleCount() === 1, 'search "base64" finds only the new tool (1)');
   setVal(w, '#tool-search', '');
   await sleep(200);
-  ok(visibleCount() === 78, 'clearing the search restores all 78 cards');
+  ok(visibleCount() === 83, 'clearing the search restores all 78 cards');
   dom.window.close();
 }
 
