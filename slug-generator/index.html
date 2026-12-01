@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slug Generator — Free Slug Generator — ToolsDaily</title>
+<meta name="description" content="Turn any title into a clean URL slug — with separator, lowercase and stop-word options, plus a bulk mode for many titles at once.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/slug-generator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slug Generator — Free Slug Generator — ToolsDaily">
+<meta property="og:description" content="Turn any title into a clean URL slug — with separator, lowercase and stop-word options, plus a bulk mode for many titles at once.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/slug-generator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slug Generator — Free Slug Generator — ToolsDaily">
+<meta name="twitter:description" content="Turn any title into a clean URL slug — with separator, lowercase and stop-word options, plus a bulk mode for many titles at once.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Slug Generator",
+    "url": "https://toolsdaily.vercel.app/slug-generator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Turn any title into a clean URL slug — with separator, lowercase and stop-word options, plus a bulk mode for many titles at once."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a URL slug?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A URL slug is the clean, readable part of a web address that identifies a page, like hello-world in example.com/blog/hello-world. Slugs use lowercase letters, numbers and hyphens, with no spaces or special characters, so links are easy to read, share and remember."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are stop words, and should I remove them?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Stop words are small filler words such as a, an, the, and, of and to. Removing them makes slugs shorter and cleaner, which is usually better for blog posts and product pages. Keep them if the exact phrase matters for your URL."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my text sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your titles are converted entirely in your browser — nothing is uploaded or saved anywhere."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Text Tools · No. 80</p></div>
+<h1 class="rise rise-1">Slug Generator</h1>
+<p class="lead rise rise-2">Turn any title into a clean, shareable URL slug in seconds — lowercase, hyphenated and ready to paste into your address bar.</p>
+
+<div class="card rise rise-3" id="tool">
+  <label for="input">Title</label>
+  <textarea id="input" placeholder="How to Brew the Perfect Cup of Coffee"></textarea>
+  <div class="checks">
+    <label><input type="checkbox" id="bulk"> Bulk mode — one title per line</label>
+  </div>
+  <div class="row">
+    <div>
+      <label for="separator">Separator</label>
+      <select id="separator">
+        <option value="-" selected>Hyphen (-)</option>
+        <option value="_">Underscore (_)</option>
+      </select>
+    </div>
+    <div>
+      <label for="maxlength">Max length (0 = no limit)</label>
+      <input id="maxlength" type="number" min="0" max="200" value="60">
+    </div>
+  </div>
+  <div class="checks">
+    <label><input type="checkbox" id="lowercase" checked> Lowercase</label>
+    <label><input type="checkbox" id="stopwords"> Remove stop words (a, an, the, and, or, of, to, in, on, for, with, by, at, from)</label>
+  </div>
+  <label for="output">Slug</label>
+  <textarea id="output" readonly placeholder="Your slug will appear here…"></textarea>
+  <p>
+    <button id="copy" type="button">Copy slug</button>
+    <button id="clear" type="button" class="secondary">Clear</button>
+    <button id="download" type="button" class="secondary">Download .txt</button>
+  </p>
+  <a id="dl" class="hidden" href="#" download="slugs.txt">Download</a>
+  <p class="msg" id="msg"></p>
+  <div class="stats">
+    <div class="stat"><b id="st-chars">–</b><span>Characters</span></div>
+    <div class="stat"><b id="st-removed">–</b><span>Words removed</span></div>
+    <div class="stat"><b id="st-slugs">–</b><span>Slugs</span></div>
+  </div>
+  <p class="foot-note">Your titles are converted locally in your browser and never sent anywhere.</p>
+</div>
+<script>
+(function(){
+  // ---- Pure slug logic (no DOM) ----
+  var STOP_WORDS = ['a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'by', 'at', 'from'];
+  var STOP_SET = {};
+  STOP_WORDS.forEach(function(w){ STOP_SET[w] = true; });
+  // Characters NFD + diacritic stripping cannot transliterate on its own.
+  var TRANSLIT = {'ß':'ss','ẞ':'SS','æ':'ae','Æ':'AE','œ':'oe','Œ':'OE','ø':'o','Ø':'O','đ':'d','Đ':'D','ł':'l','Ł':'L','þ':'th','Þ':'TH','ð':'d','Ð':'D','ħ':'h','ŋ':'n','ƒ':'f'};
+  var TRANSLIT_RE = /[ßẞæÆœŒøØđĐłŁþÞðÐħŋƒ]/g;
+  function transliterate(s){
+    return String(s).replace(TRANSLIT_RE, function(ch){ return TRANSLIT[ch] || ch; });
+  }
+  function defaults(options){
+    var o = options || {};
+    var ml = o.maxLength;
+    if (ml === undefined || ml === null || ml === '') ml = 60;
+    ml = parseInt(ml, 10);
+    if (isNaN(ml)) ml = 60;
+    if (ml < 0) ml = 0;
+    return {
+      separator: o.separator === '_' ? '_' : '-',
+      lowercase: o.lowercase !== false,
+      removeStopWords: !!o.removeStopWords,
+      maxLength: ml
+    };
+  }
+  function tokenize(title){
+    var s = transliterate(title == null ? '' : String(title));
+    s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.split(/[^A-Za-z0-9]+/).filter(function(w){ return w.length > 0; });
+  }
+  function slugify(title, options){
+    var o = defaults(options);
+    var words = tokenize(title);
+    if (o.removeStopWords) {
+      words = words.filter(function(w){ return !STOP_SET[w.toLowerCase()]; });
+    }
+    if (o.lowercase) {
+      words = words.map(function(w){ return w.toLowerCase(); });
+    }
+    var slug = words.join(o.separator);
+    if (o.maxLength > 0 && slug.length > o.maxLength) {
+      slug = slug.slice(0, o.maxLength);
+      while (slug.length > 0 && slug.charAt(slug.length - 1) === o.separator) {
+        slug = slug.slice(0, -1);
+      }
+    }
+    return slug;
+  }
+  function slugifyBulk(text, options){
+    return String(text == null ? '' : text)
+      .split(/\r\n|\r|\n/)
+      .map(function(line){ return line.trim(); })
+      .filter(function(line){ return line.length > 0; })
+      .map(function(line){ return slugify(line, options); })
+      .filter(function(s){ return s.length > 0; });
+  }
+  function countStopWords(title, options){
+    var o = defaults(options);
+    if (!o.removeStopWords) return 0;
+    var n = 0;
+    tokenize(title).forEach(function(w){ if (STOP_SET[w.toLowerCase()]) n++; });
+    return n;
+  }
+  window.TD_slug = {
+    slugify: slugify,
+    slugifyBulk: slugifyBulk,
+    countStopWords: countStopWords,
+    STOP_WORDS: STOP_WORDS
+  };
+
+  // ---- UI ----
+  var inputEl = document.getElementById('input');
+  var outputEl = document.getElementById('output');
+  var msgEl = document.getElementById('msg');
+  var dl = document.getElementById('dl');
+  var lastUrl = null;
+  function showMsg(text, kind){ msgEl.textContent = text; msgEl.className = 'msg ' + (kind || ''); }
+  function currentOptions(){
+    return {
+      separator: document.getElementById('separator').value,
+      lowercase: document.getElementById('lowercase').checked,
+      removeStopWords: document.getElementById('stopwords').checked,
+      maxLength: parseInt(document.getElementById('maxlength').value, 10)
+    };
+  }
+  function setDownload(text){
+    if (lastUrl) {
+      try { if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(lastUrl); } catch (e) {}
+      lastUrl = null;
+    }
+    if (!text) { dl.href = '#'; return; }
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    if (typeof URL.createObjectURL === 'function') {
+      lastUrl = URL.createObjectURL(blob);
+      dl.href = lastUrl;
+    } else {
+      dl.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
+    }
+  }
+  function update(){
+    var opts = currentOptions();
+    var bulk = document.getElementById('bulk').checked;
+    var raw = inputEl.value;
+    var out, removed = 0, count = 0;
+    if (bulk) {
+      var slugs = slugifyBulk(raw, opts);
+      out = slugs.join('\n');
+      count = slugs.length;
+      raw.split(/\r\n|\r|\n/).forEach(function(line){ removed += countStopWords(line, opts); });
+    } else {
+      out = slugify(raw, opts);
+      count = out ? 1 : 0;
+      removed = countStopWords(raw, opts);
+    }
+    outputEl.value = out;
+    document.getElementById('st-chars').textContent = out ? String(out.length) : '–';
+    document.getElementById('st-removed').textContent = out ? String(removed) : '–';
+    document.getElementById('st-slugs').textContent = out ? String(count) : '–';
+    setDownload(out);
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      if (typeof document.execCommand === 'function') document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  inputEl.addEventListener('input', update);
+  document.getElementById('bulk').addEventListener('change', update);
+  document.getElementById('separator').addEventListener('change', update);
+  document.getElementById('lowercase').addEventListener('change', update);
+  document.getElementById('stopwords').addEventListener('change', update);
+  document.getElementById('maxlength').addEventListener('input', update);
+  document.getElementById('maxlength').addEventListener('change', update);
+  document.getElementById('copy').addEventListener('click', function(){
+    if (!outputEl.value) {
+      showMsg('Type a title first — there is no slug to copy yet.', 'err');
+      return;
+    }
+    var text = outputEl.value;
+    function done(){ showMsg('Copied to clipboard.', 'ok'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  });
+  document.getElementById('clear').addEventListener('click', function(){
+    inputEl.value = '';
+    outputEl.value = '';
+    document.getElementById('st-chars').textContent = '–';
+    document.getElementById('st-removed').textContent = '–';
+    document.getElementById('st-slugs').textContent = '–';
+    setDownload('');
+    showMsg('', '');
+    inputEl.focus();
+  });
+  document.getElementById('download').addEventListener('click', function(){
+    if (dl.getAttribute('href') === '#') {
+      showMsg('Type a title first — then the slug file will be ready to download.', 'err');
+      return;
+    }
+    dl.click();
+    showMsg('Downloaded slugs.txt.', 'ok');
+  });
+  update();
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Type or paste a title in the box. Tick Bulk mode to convert one title per line instead.</li>
+    <li>Choose a separator, turn lowercase and stop-word removal on or off, and set a max length if you want shorter slugs.</li>
+    <li>Copy the slug, or press "Download .txt" to save it as a plain-text file.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>What is a URL slug?</summary><p>A URL slug is the clean, readable part of a web address that identifies a page, like hello-world in example.com/blog/hello-world. Slugs use lowercase letters, numbers and hyphens, with no spaces or special characters, so links are easy to read, share and remember.</p></details>
+  <details><summary>What are stop words, and should I remove them?</summary><p>Stop words are small filler words such as a, an, the, and, of and to. Removing them makes slugs shorter and cleaner, which is usually better for blog posts and product pages. Keep them if the exact phrase matters for your URL.</p></details>
+  <details><summary>Is my text sent anywhere?</summary><p>No. Your titles are converted entirely in your browser — nothing is uploaded or saved anywhere.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../word-counter/">Word Counter</a></li>
+        <li><a href="../text-case-converter/">Text Case Converter</a></li>
+        <li><a href="../url-encoder-decoder/">URL Encoder / Decoder</a></li>
+        <li><a href="../lorem-ipsum-generator/">Lorem Ipsum Generator</a></li>
+        <li><a href="../remove-duplicate-lines/">Remove Duplicate Lines</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded or saved anywhere.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>83 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
