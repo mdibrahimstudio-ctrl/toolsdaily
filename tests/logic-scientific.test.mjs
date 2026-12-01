@@ -76,7 +76,7 @@ console.log('SCIENTIFIC STATIC');
   // Note: href-prefixed matching — 'age-calculator' is a substring of 'percentage-calculator'.
   ok(related.every((s, i, a) => i === 0 || nav.indexOf(`href="../${a[i - 1]}/"`) < nav.indexOf(`href="../${s}/"`)), 'scientific: More-tools nav links are in the required order');
   ok(nav.includes('>Percentage Calculator<') && nav.includes('>Fraction Calculator<') && nav.includes('>BMI Calculator<') && nav.includes('>Age Calculator<') && nav.includes('>Unit Converter<'), 'scientific: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>78 tools · New tools added regularly.</p>'), 'scientific: footer says 78 tools');
+  ok(html.includes('<p>83 tools · New tools added regularly.</p>'), 'scientific: footer says 83 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'scientific: no emoji anywhere on the page');
   for (const id of ['display', 'history', 'equals', 'clear', 'backspace', 'copy', 'msg', 'clear-history']) {
     ok(html.includes(`id="${id}"`), `scientific: element #${id} present`);

@@ -84,7 +84,7 @@ console.log('REGEX STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'regex: More-tools nav links the 5 related tools');
   ok(nav.indexOf('text-case-converter') < nav.indexOf('word-counter') && nav.indexOf('word-counter') < nav.indexOf('remove-duplicate-lines') && nav.indexOf('remove-duplicate-lines') < nav.indexOf('json-formatter') && nav.indexOf('json-formatter') < nav.indexOf('url-encoder-decoder'), 'regex: More-tools nav links are in the required order');
   ok(nav.includes('>Text Case Converter<') && nav.includes('>Word Counter<') && nav.includes('>Remove Duplicate Lines<') && nav.includes('>JSON Formatter<') && nav.includes('>URL Encoder / Decoder<'), 'regex: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>78 tools · New tools added regularly.</p>'), 'regex: footer says 78 tools');
+  ok(html.includes('<p>83 tools · New tools added regularly.</p>'), 'regex: footer says 83 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'regex: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
