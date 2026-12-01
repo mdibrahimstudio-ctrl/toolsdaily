@@ -62,17 +62,17 @@ console.log('TIMER STATIC');
   const related = ['date-difference-calculator', 'age-calculator', 'percentage-calculator', 'tip-calculator', 'bmi-calculator', 'gpa-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'timer: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 80, 'sitemap.xml has 80 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 85, 'sitemap.xml has 85 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/stopwatch-countdown-timer/'), 'sitemap includes stopwatch-countdown-timer');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 78, 'home has exactly 78 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 83, 'home has exactly 83 tool cards');
   ok(home.includes('/stopwatch-countdown-timer/'), 'home cards + nav include stopwatch-countdown-timer');
-  ok(home.includes('Seventy-eight handy tools'), 'home lead says Seventy-eight tools');
-  ok(home.includes('Search 78 tools'), 'home search placeholder says 78 tools');
+  ok(home.includes('Eighty-three handy tools'), 'home lead says Eighty-three tools');
+  ok(home.includes('Search 83 tools'), 'home search placeholder says 83 tools');
   ok(home.includes('Calculators <span class="n">22</span>'), 'home Calculators chip says 22');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
   ok(llms.includes('https://toolsdaily.vercel.app/stopwatch-countdown-timer/'), 'llms.txt lists the new tool');
-  ok(llms.includes('browse all 78 free tools'), 'llms.txt says 78 tools');
+  ok(llms.includes('browse all 83 free tools'), 'llms.txt says 83 tools');
 }
 
 console.log('TIMER CORE');

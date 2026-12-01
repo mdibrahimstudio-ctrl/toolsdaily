@@ -61,12 +61,12 @@ console.log('TIP STATIC');
   const related = ['percentage-calculator', 'emi-calculator', 'bmi-calculator', 'age-calculator', 'date-difference-calculator', 'gpa-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'tip: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 80, 'sitemap.xml has 80 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 85, 'sitemap.xml has 85 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/tip-calculator/'), 'sitemap includes tip-calculator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 78, 'home has exactly 78 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 83, 'home has exactly 83 tool cards');
   ok(home.includes('/tip-calculator/'), 'home cards + nav include tip-calculator');
-  ok(home.includes('Seventy-eight handy tools'), 'home lead says Seventy-eight tools');
+  ok(home.includes('Eighty-three handy tools'), 'home lead says Eighty-three tools');
 }
 
 console.log('TIP CORE');
