@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Palette Generator — Free Color Palette Generator — ToolsDaily</title>
+<meta name="description" content="Generate beautiful harmonious color palettes in one click — lock the colors you love, copy HEX or RGB, and export the palette as text.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/color-palette-generator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Color Palette Generator — Free Color Palette Generator — ToolsDaily">
+<meta property="og:description" content="Generate beautiful harmonious color palettes in one click — lock the colors you love, copy HEX or RGB, and export the palette as text.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/color-palette-generator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Color Palette Generator — Free Color Palette Generator — ToolsDaily">
+<meta name="twitter:description" content="Generate beautiful harmonious color palettes in one click — lock the colors you love, copy HEX or RGB, and export the palette as text.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Color Palette Generator",
+    "url": "https://toolsdaily.vercel.app/color-palette-generator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Generate beautiful harmonious color palettes in one click — lock the colors you love, copy HEX or RGB, and export the palette as text."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the color palette generator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Press Generate to create a new five-color palette based on the harmony mode you picked — Random, Analogous, Complementary, Triadic or Monochromatic. Click any color to copy it, lock the ones you love, and press Generate again to re-roll only the unlocked colors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I copy colors as HEX or RGB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use the Copy as toggle to switch between HEX and RGB. Clicking a color copies it in the format you chose, and the downloaded text file uses the same format."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my palette sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every palette is generated entirely in your browser — nothing is uploaded or saved anywhere."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+<style>
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:1rem}
+.swatch-col{display:flex;flex-direction:column;gap:.45rem}
+.swatch{width:100%;height:132px;border:1px solid var(--border);border-radius:10px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:.6rem .3rem;font-family:var(--font-mono);font-size:.82rem;font-weight:600;letter-spacing:.02em;transition:transform 180ms ease-out}
+.swatch:hover{transform:translateY(-3px)}
+.swatch:active{transform:scale(.98)}
+.swatch .code{word-break:break-all;text-align:center;line-height:1.35}
+.lock-btn{width:100%}
+.lock-btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.controls-row{display:flex;gap:.6rem;align-items:flex-end;flex-wrap:wrap;margin-top:.4rem}
+.controls-row>div{display:flex;flex-direction:column;gap:.3rem}
+.controls-row label{margin-bottom:0}
+.fmt-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.fmt-row button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (max-width:640px){.palette{grid-template-columns:repeat(5,1fr);gap:.35rem}.swatch{height:96px;font-size:.68rem;padding:.4rem .15rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Generators · No. 82</p></div>
+<h1 class="rise rise-1">Color Palette Generator</h1>
+<p class="lead rise rise-2">Generate a harmonious five-color palette in one click, lock the colors you love, and copy or download the whole set for your next design.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div class="controls-row">
+    <div>
+      <label for="harmony">Harmony mode</label>
+      <select id="harmony">
+        <option value="random" selected>Random</option>
+        <option value="analogous">Analogous</option>
+        <option value="complementary">Complementary</option>
+        <option value="triadic">Triadic</option>
+        <option value="monochromatic">Monochromatic</option>
+      </select>
+    </div>
+    <div>
+      <button id="generate" type="button">Generate</button>
+    </div>
+    <div>
+      <button id="reset" type="button" class="secondary">Reset</button>
+    </div>
+  </div>
+  <div class="fmt-row" role="group" aria-label="Copy format">
+    <span>Copy as:</span>
+    <button id="fmt-hex" type="button" class="secondary" aria-pressed="true">HEX</button>
+    <button id="fmt-rgb" type="button" class="secondary" aria-pressed="false">RGB</button>
+  </div>
+  <div class="palette" id="palette" aria-live="polite">
+    <div class="swatch-col">
+      <button id="swatch-0" type="button" class="swatch" aria-label="Copy color 1"><span class="code" id="code-0">#000000</span></button>
+      <button id="lock-0" type="button" class="secondary lock-btn" aria-pressed="false" aria-label="Lock color 1">Lock</button>
+    </div>
+    <div class="swatch-col">
+      <button id="swatch-1" type="button" class="swatch" aria-label="Copy color 2"><span class="code" id="code-1">#000000</span></button>
+      <button id="lock-1" type="button" class="secondary lock-btn" aria-pressed="false" aria-label="Lock color 2">Lock</button>
+    </div>
+    <div class="swatch-col">
+      <button id="swatch-2" type="button" class="swatch" aria-label="Copy color 3"><span class="code" id="code-2">#000000</span></button>
+      <button id="lock-2" type="button" class="secondary lock-btn" aria-pressed="false" aria-label="Lock color 3">Lock</button>
+    </div>
+    <div class="swatch-col">
+      <button id="swatch-3" type="button" class="swatch" aria-label="Copy color 4"><span class="code" id="code-3">#000000</span></button>
+      <button id="lock-3" type="button" class="secondary lock-btn" aria-pressed="false" aria-label="Lock color 4">Lock</button>
+    </div>
+    <div class="swatch-col">
+      <button id="swatch-4" type="button" class="swatch" aria-label="Copy color 5"><span class="code" id="code-4">#000000</span></button>
+      <button id="lock-4" type="button" class="secondary lock-btn" aria-pressed="false" aria-label="Lock color 5">Lock</button>
+    </div>
+  </div>
+  <p>
+    <button id="download" type="button" class="secondary">Download .txt</button>
+  </p>
+  <a id="dl" class="hidden" href="#" download="color-palette.txt">Download</a>
+  <p class="msg" id="msg"></p>
+  <p class="foot-note">Click a color to copy it. Lock the colors you love, then press Generate to re-roll only the rest. Your palette is generated locally in your browser and never sent anywhere.</p>
+</div>
+<script>
+(function(){
+  // ---- Pure color logic (seeded, deterministic) ----
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+  function normalizeHex(hex){
+    var h = String(hex).replace(/^#/, '');
+    if (/^[0-9a-fA-F]{3}$/.test(h)) h = h.split('').map(function(c){ return c + c; }).join('');
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return String(hex).toUpperCase();
+    return '#' + h.toUpperCase();
+  }
+  function hexToRgb(hex){
+    var h = normalizeHex(hex).slice(1);
+    var n = parseInt(h, 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+  function rgbToHex(r, g, b){
+    function p(v){ var s = clamp(Math.round(v), 0, 255).toString(16).toUpperCase(); return s.length === 1 ? '0' + s : s; }
+    return '#' + p(r) + p(g) + p(b);
+  }
+  function hslToRgb(h, s, l){
+    h = ((h % 360) + 360) % 360; s = clamp(s, 0, 100) / 100; l = clamp(l, 0, 100) / 100;
+    var c = (1 - Math.abs(2 * l - 1)) * s;
+    var x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    var m = l - c / 2, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255) };
+  }
+  function hslToHex(h, s, l){
+    var c = hslToRgb(h, s, l);
+    return rgbToHex(c.r, c.g, c.b);
+  }
+  function rgbToHsl(r, g, b){
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h: h, s: s * 100, l: l * 100 };
+  }
+  function hexToHsl(hex){
+    var c = hexToRgb(hex);
+    return rgbToHsl(c.r, c.g, c.b);
+  }
+  // mode: 'random' | 'analogous' | 'complementary' | 'triadic' | 'monochromatic'
+  // locked: array of 5 (hex string to keep, or null/undefined to re-roll).
+  function generatePalette(mode, seed, locked){
+    var rng = mulberry32((seed == null ? 1 : seed) >>> 0);
+    var baseHue = rng() * 360;
+    var baseSat = 55 + rng() * 35;
+    var baseLight = 50 + rng() * 10;
+    var hues;
+    if (mode === 'analogous') hues = [0, 15, 30, -15, -30].map(function(o){ return (baseHue + o + 360) % 360; });
+    else if (mode === 'complementary') hues = [0, 180, 0, 180, 0].map(function(o){ return (baseHue + o) % 360; });
+    else if (mode === 'triadic') hues = [0, 120, 240, 120, 240].map(function(o){ return (baseHue + o) % 360; });
+    else if (mode === 'monochromatic') hues = [baseHue, baseHue, baseHue, baseHue, baseHue];
+    else { // random: well-spread hues via the golden angle plus a little jitter
+      hues = [];
+      for (var i = 0; i < 5; i++) hues.push((baseHue + i * 137.508 + rng() * 20) % 360);
+    }
+    var monoLights = [30, 42, 55, 68, 80];
+    var out = [];
+    for (var j = 0; j < 5; j++) {
+      var s, l;
+      if (mode === 'monochromatic') {
+        s = clamp(baseSat + (rng() * 16 - 8), 30, 95);
+        l = clamp(monoLights[j] + (rng() * 6 - 3), 15, 92);
+      } else if (mode === 'random') {
+        s = 55 + rng() * 35;
+        l = 35 + rng() * 35;
+      } else {
+        s = clamp(baseSat + (rng() * 20 - 10), 30, 95);
+        l = clamp(baseLight + (rng() * 24 - 12), 25, 85);
+      }
+      out.push(hslToHex(hues[j], s, l));
+    }
+    (locked || []).forEach(function(hex, idx){
+      if (hex && idx < 5) out[idx] = normalizeHex(hex);
+    });
+    return out;
+  }
+  function exportText(palette, format){
+    return palette.map(function(hex, i){
+      var rgb = hexToRgb(hex);
+      var rgbStr = 'RGB(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ')';
+      if (format === 'rgb') return (i + 1) + '. ' + rgbStr + ' — ' + normalizeHex(hex);
+      return (i + 1) + '. ' + normalizeHex(hex) + ' — ' + rgbStr;
+    }).join('\n');
+  }
+  window.TD_palette = {
+    hexToRgb: hexToRgb,
+    rgbToHex: rgbToHex,
+    hslToHex: hslToHex,
+    hexToHsl: hexToHsl,
+    rgbToHsl: rgbToHsl,
+    hslToRgb: hslToRgb,
+    generatePalette: generatePalette,
+    exportText: exportText,
+    mulberry32: mulberry32
+  };
+
+  // ---- UI ----
+  var palette = [];
+  var locked = [false, false, false, false, false];
+  var format = 'hex';
+  var msgEl = document.getElementById('msg');
+  var dl = document.getElementById('dl');
+  function showMsg(text, kind){ msgEl.textContent = text; msgEl.className = 'msg ' + (kind || ''); }
+  function textFor(hex){
+    if (format === 'rgb') {
+      var c = hexToRgb(hex);
+      return 'RGB(' + c.r + ', ' + c.g + ', ' + c.b + ')';
+    }
+    return normalizeHex(hex);
+  }
+  function isLight(hex){
+    var c = hexToRgb(hex);
+    return (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) > 140;
+  }
+  function render(){
+    for (var i = 0; i < 5; i++) {
+      var sw = document.getElementById('swatch-' + i);
+      sw.style.background = palette[i];
+      sw.style.color = isLight(palette[i]) ? '#1B1730' : '#FFFFFF';
+      document.getElementById('code-' + i).textContent = textFor(palette[i]);
+      var lk = document.getElementById('lock-' + i);
+      lk.setAttribute('aria-pressed', String(locked[i]));
+      lk.textContent = locked[i] ? 'Locked' : 'Lock';
+    }
+  }
+  function updateDownload(){
+    var text = exportText(palette, format);
+    try {
+      if (dl.href && dl.href.indexOf('blob:') === 0) { try { URL.revokeObjectURL(dl.href); } catch (e) {} }
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      dl.href = URL.createObjectURL(blob);
+    } catch (e) {
+      dl.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
+    }
+  }
+  function lockedHexes(){
+    return palette.map(function(hex, i){ return locked[i] ? hex : null; });
+  }
+  function doGenerate(){
+    var mode = document.getElementById('harmony').value;
+    var seed = Math.floor(Math.random() * 4294967296);
+    palette = generatePalette(mode, seed, lockedHexes());
+    render();
+    updateDownload();
+    showMsg('New palette generated — click any color to copy it.', 'ok');
+  }
+  function copyText(text){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text);
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function setFormat(next){
+    format = next;
+    document.getElementById('fmt-hex').setAttribute('aria-pressed', String(format === 'hex'));
+    document.getElementById('fmt-rgb').setAttribute('aria-pressed', String(format === 'rgb'));
+    render();
+    if (palette.length === 5) updateDownload();
+  }
+  for (var i = 0; i < 5; i++) {
+    (function(idx){
+      document.getElementById('swatch-' + idx).addEventListener('click', function(){
+        var text = textFor(palette[idx]);
+        copyText(text);
+        showMsg('Copied ' + text + ' to clipboard.', 'ok');
+      });
+      document.getElementById('lock-' + idx).addEventListener('click', function(){
+        locked[idx] = !locked[idx];
+        render();
+        showMsg(locked[idx] ? 'Color ' + (idx + 1) + ' locked — Generate will keep it.' : 'Color ' + (idx + 1) + ' unlocked.', 'ok');
+      });
+    })(i);
+  }
+  document.getElementById('generate').addEventListener('click', doGenerate);
+  document.getElementById('harmony').addEventListener('change', function(){ showMsg('Harmony mode set — press Generate for a new palette.', 'ok'); });
+  document.getElementById('fmt-hex').addEventListener('click', function(){ setFormat('hex'); });
+  document.getElementById('fmt-rgb').addEventListener('click', function(){ setFormat('rgb'); });
+  document.getElementById('reset').addEventListener('click', function(){
+    locked = [false, false, false, false, false];
+    var mode = document.getElementById('harmony').value;
+    palette = generatePalette(mode, Math.floor(Math.random() * 4294967296), null);
+    render();
+    dl.href = '#';
+    showMsg('Palette reset — press Generate to create a downloadable palette.', 'ok');
+  });
+  document.getElementById('download').addEventListener('click', function(){
+    if (dl.href === '#' || dl.getAttribute('href') === '#') {
+      showMsg('Generate a palette first — then the text file will be ready to download.', 'err');
+      return;
+    }
+    dl.click();
+    showMsg('Downloaded color-palette.txt.', 'ok');
+  });
+  // Initial palette, downloadable from page load.
+  palette = generatePalette('random', Math.floor(Math.random() * 4294967296), null);
+  render();
+  updateDownload();
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Pick a harmony mode — Random, Analogous, Complementary, Triadic or Monochromatic — and press Generate to create a five-color palette.</li>
+    <li>Click any color to copy its HEX or RGB value, and press Lock on the colors you want to keep when you generate again.</li>
+    <li>Press Download .txt to save the palette as a plain-text file you can paste into your design tool or code.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>How does the color palette generator work?</summary><p>Press Generate to create a new five-color palette based on the harmony mode you picked — Random, Analogous, Complementary, Triadic or Monochromatic. Click any color to copy it, lock the ones you love, and press Generate again to re-roll only the unlocked colors.</p></details>
+  <details><summary>Can I copy colors as HEX or RGB?</summary><p>Yes. Use the Copy as toggle to switch between HEX and RGB. Clicking a color copies it in the format you chose, and the downloaded text file uses the same format.</p></details>
+  <details><summary>Is my palette sent anywhere?</summary><p>No. Every palette is generated entirely in your browser — nothing is uploaded or saved anywhere.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../color-converter/">Color Converter</a></li>
+        <li><a href="../fancy-text-generator/">Fancy Text Generator</a></li>
+        <li><a href="../image-compressor/">Image Compressor</a></li>
+        <li><a href="../random-number-generator/">Random Number Generator</a></li>
+        <li><a href="../username-generator/">Username Generator</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded or saved anywhere.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>83 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
