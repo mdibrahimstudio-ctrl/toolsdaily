@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Encryptor — Free Text Encryptor — ToolsDaily</title>
+<meta name="description" content="Encrypt and decrypt text with a passphrase using AES-GCM encryption, entirely in your browser.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/text-encryptor/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text Encryptor — Free Text Encryptor — ToolsDaily">
+<meta property="og:description" content="Encrypt and decrypt text with a passphrase using AES-GCM encryption, entirely in your browser.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/text-encryptor/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text Encryptor — Free Text Encryptor — ToolsDaily">
+<meta name="twitter:description" content="Encrypt and decrypt text with a passphrase using AES-GCM encryption, entirely in your browser.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Text Encryptor",
+    "url": "https://toolsdaily.vercel.app/text-encryptor/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Encrypt and decrypt text with a passphrase using AES-GCM encryption, entirely in your browser."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my text sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The encryption runs entirely in your browser using the Web Crypto API — your text and passphrase never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What encryption does this tool use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AES-256-GCM, with a key derived from your passphrase using PBKDF2 (SHA-256, 100,000 iterations) and a random salt. Each encryption uses a fresh random salt and IV, so the same text encrypts to a different result every time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I forget my passphrase?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no way to recover the text. The passphrase is never stored or sent anywhere, so only the exact passphrase can decrypt the result — keep it safe."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+<style>
+.mode-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.mode-row button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Text Tools · No. 79</p></div>
+<h1 class="rise rise-1">Text Encryptor</h1>
+<p class="lead rise rise-2">Lock any text with a passphrase — AES-256 encryption that runs entirely in your browser, so only someone with the passphrase can read it.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div class="mode-row" role="group" aria-label="Mode">
+    <span>Mode:</span>
+    <button id="mode-encrypt" type="button" class="secondary" aria-pressed="true">Encrypt</button>
+    <button id="mode-decrypt" type="button" class="secondary" aria-pressed="false">Decrypt</button>
+  </div>
+  <div><label for="input">Text</label><textarea id="input" placeholder="Type or paste the text to encrypt — or paste encrypted text to decrypt…"></textarea></div>
+  <div><label for="passphrase">Passphrase</label><input id="passphrase" type="password" placeholder="Enter a strong passphrase" autocomplete="off"></div>
+  <p>
+    <button id="run" type="button">Encrypt text</button>
+    <button id="copy" type="button" class="secondary">Copy output</button>
+    <button id="clear" type="button" class="secondary">Clear</button>
+    <button id="download" type="button" class="secondary">Download .txt</button>
+  </p>
+  <a id="dl" class="hidden" href="#" download="encrypted-text.txt">Download</a>
+  <p class="msg" id="msg"></p>
+  <div><label for="output">Output</label><textarea id="output" readonly placeholder="Your encrypted or decrypted text will appear here…"></textarea></div>
+  <p class="foot-note">Your text and passphrase are encrypted locally in your browser and never sent anywhere.</p>
+</div>
+<script>
+(function(){
+  // ---- Pure crypto logic (AES-256-GCM via Web Crypto, no library) ----
+  // Packed output format (single Base64 string):
+  //   salt (16 bytes) || IV (12 bytes) || ciphertext + GCM auth tag (16 bytes)
+  // The salt and IV are fresh random values on every encryption, so the same
+  // plaintext + passphrase encrypts to a different string each time.
+  var SALT_LEN = 16, IV_LEN = 12, MIN_PACKED_LEN = 16 + 12 + 16;
+
+  // Resolve the Web Crypto subtle object, or null when unavailable.
+  // jsdom does NOT implement crypto.subtle, so this returns null there and
+  // callers show a clean "not available" error instead of throwing.
+  function getSubtle(){
+    if (typeof window !== 'undefined' && window.crypto && window.crypto.subtle) return window.crypto.subtle;
+    if (typeof crypto !== 'undefined' && crypto.subtle) return crypto.subtle;
+    return null;
+  }
+  function getRandomValues(arr){
+    if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) return window.crypto.getRandomValues(arr);
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) return crypto.getRandomValues(arr);
+    throw new Error('Secure random values are not available in this browser.');
+  }
+  function bytesToBase64(bytes){
+    var bin = '', i;
+    for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function base64ToBytes(b64){
+    if (typeof b64 !== 'string' || !/^[A-Za-z0-9+/]*={0,2}$/.test(b64.replace(/\s+/g, '')) || b64.replace(/\s+/g, '').length % 4 !== 0) {
+      throw new Error('Invalid encrypted text: not valid Base64.');
+    }
+    var bin, bytes, i;
+    try { bin = atob(b64.replace(/\s+/g, '')); } catch (e) {
+      throw new Error('Invalid encrypted text: not valid Base64.');
+    }
+    bytes = new Uint8Array(bin.length);
+    for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function packPayload(salt, iv, ciphertext){
+    var out = new Uint8Array(SALT_LEN + IV_LEN + ciphertext.length), i;
+    out.set(salt, 0);
+    out.set(iv, SALT_LEN);
+    out.set(ciphertext, SALT_LEN + IV_LEN);
+    return bytesToBase64(out);
+  }
+  function unpackPayload(b64){
+    var bytes = base64ToBytes(b64);
+    if (bytes.length < MIN_PACKED_LEN) {
+      throw new Error('Invalid encrypted text: too short to hold the salt, IV and ciphertext.');
+    }
+    return {
+      salt: bytes.slice(0, SALT_LEN),
+      iv: bytes.slice(SALT_LEN, SALT_LEN + IV_LEN),
+      ciphertext: bytes.slice(SALT_LEN + IV_LEN)
+    };
+  }
+  async function deriveKey(passphrase, salt, subtleImpl){
+    var s = subtleImpl || getSubtle();
+    if (!s) throw new Error('Encryption is not available in this browser — Web Crypto (crypto.subtle) is not supported here.');
+    if (typeof passphrase !== 'string' || passphrase === '') throw new Error('Enter a passphrase first.');
+    var keyMaterial = await s.importKey('raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+    return s.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: 100000, hash: 'SHA-256' },
+      keyMaterial, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+    );
+  }
+  async function encryptText(plaintext, passphrase, subtleImpl){
+    var s = subtleImpl || getSubtle();
+    if (!s) throw new Error('Encryption is not available in this browser — Web Crypto (crypto.subtle) is not supported here.');
+    if (typeof plaintext !== 'string') throw new Error('Input must be text.');
+    if (typeof passphrase !== 'string' || passphrase === '') throw new Error('Enter a passphrase first.');
+    var salt = getRandomValues(new Uint8Array(SALT_LEN));
+    var iv = getRandomValues(new Uint8Array(IV_LEN));
+    var key = await deriveKey(passphrase, salt, s);
+    var data = new TextEncoder().encode(plaintext);
+    var ct = await s.encrypt({ name: 'AES-GCM', iv: iv }, key, data);
+    return packPayload(salt, iv, new Uint8Array(ct));
+  }
+  async function decryptText(packed, passphrase, subtleImpl){
+    var s = subtleImpl || getSubtle();
+    if (!s) throw new Error('Decryption is not available in this browser — Web Crypto (crypto.subtle) is not supported here.');
+    if (typeof packed !== 'string' || packed.trim() === '') throw new Error('Paste the encrypted text first.');
+    if (typeof passphrase !== 'string' || passphrase === '') throw new Error('Enter a passphrase first.');
+    var parts = unpackPayload(packed.trim());
+    var key = await deriveKey(passphrase, parts.salt, s);
+    var pt;
+    try {
+      pt = await s.decrypt({ name: 'AES-GCM', iv: parts.iv }, key, parts.ciphertext);
+    } catch (e) {
+      throw new Error('Decryption failed — wrong passphrase, or the encrypted text was changed or corrupted.');
+    }
+    return new TextDecoder().decode(pt);
+  }
+  window.TD_encrypt = {
+    encryptText: encryptText,
+    decryptText: decryptText,
+    deriveKey: deriveKey,
+    packPayload: packPayload,
+    unpackPayload: unpackPayload,
+    bytesToBase64: bytesToBase64,
+    base64ToBytes: base64ToBytes,
+    getSubtle: getSubtle,
+    SALT_LEN: SALT_LEN,
+    IV_LEN: IV_LEN
+  };
+
+  // ---- UI wiring ----
+  var mode = 'encrypt';
+  var input = document.getElementById('input');
+  var passphrase = document.getElementById('passphrase');
+  var output = document.getElementById('output');
+  var runBtn = document.getElementById('run');
+  var msgEl = document.getElementById('msg');
+  var dl = document.getElementById('dl');
+  var currentDlUrl = null;
+
+  function showMsg(text, kind){ msgEl.textContent = text; msgEl.className = 'msg ' + (kind || ''); }
+  function resetDownload(){
+    if (currentDlUrl && currentDlUrl.indexOf('blob:') === 0 && window.URL && URL.revokeObjectURL) URL.revokeObjectURL(currentDlUrl);
+    currentDlUrl = null;
+    dl.setAttribute('href', '#');
+  }
+  function setDownload(text){
+    resetDownload();
+    try {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      currentDlUrl = URL.createObjectURL(blob);
+      dl.setAttribute('href', currentDlUrl);
+    } catch (e) {
+      dl.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+    }
+  }
+  function setMode(next){
+    mode = next;
+    document.getElementById('mode-encrypt').setAttribute('aria-pressed', String(mode === 'encrypt'));
+    document.getElementById('mode-decrypt').setAttribute('aria-pressed', String(mode === 'decrypt'));
+    runBtn.textContent = mode === 'encrypt' ? 'Encrypt text' : 'Decrypt text';
+  }
+  async function doRun(){
+    var text = input.value;
+    var pass = passphrase.value;
+    if (text === '') {
+      showMsg(mode === 'encrypt' ? 'Type or paste some text first.' : 'Paste the encrypted text first.', 'err');
+      return;
+    }
+    if (pass === '') {
+      showMsg('Enter a passphrase first.', 'err');
+      return;
+    }
+    try {
+      var result = mode === 'encrypt'
+        ? await encryptText(text, pass)
+        : await decryptText(text, pass);
+      output.value = result;
+      setDownload(result);
+      showMsg(mode === 'encrypt' ? 'Text encrypted. Only the passphrase can unlock it.' : 'Text decrypted successfully.', 'ok');
+    } catch (e) {
+      output.value = '';
+      resetDownload();
+      showMsg(e && e.message ? e.message : 'Something went wrong — please try again.', 'err');
+    }
+  }
+  document.getElementById('mode-encrypt').addEventListener('click', function(){ setMode('encrypt'); });
+  document.getElementById('mode-decrypt').addEventListener('click', function(){ setMode('decrypt'); });
+  runBtn.addEventListener('click', function(){ doRun(); });
+  document.getElementById('copy').addEventListener('click', function(){
+    if (output.value === '') {
+      showMsg('Nothing to copy yet — encrypt or decrypt some text first.', 'err');
+      return;
+    }
+    function done(){ showMsg('Output copied to clipboard.', 'ok'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(output.value).then(done, function(){
+        output.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { showMsg('Copy is not supported in this browser — select the output and copy it manually.', 'err'); }
+      });
+    } else {
+      output.select();
+      try { document.execCommand('copy'); done(); }
+      catch (e) { showMsg('Copy is not supported in this browser — select the output and copy it manually.', 'err'); }
+    }
+  });
+  document.getElementById('clear').addEventListener('click', function(){
+    input.value = '';
+    passphrase.value = '';
+    output.value = '';
+    resetDownload();
+    showMsg('', '');
+  });
+  document.getElementById('download').addEventListener('click', function(){
+    if (dl.getAttribute('href') === '#') {
+      showMsg('Encrypt or decrypt some text first — then the result will be ready to download.', 'err');
+      return;
+    }
+    dl.click();
+    showMsg('Downloaded encrypted-text.txt.', 'ok');
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Type or paste the text you want to protect, then choose a strong passphrase.</li>
+    <li>Keep Encrypt selected to lock the text, or switch to Decrypt and paste an encrypted result to unlock it.</li>
+    <li>Press "Encrypt text" (or "Decrypt text"). Copy the result, or press "Download .txt" to save it as a file.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>Is my text sent anywhere?</summary><p>No. The encryption runs entirely in your browser using the Web Crypto API — your text and passphrase never leave your device.</p></details>
+  <details><summary>What encryption does this tool use?</summary><p>AES-256-GCM, with a key derived from your passphrase using PBKDF2 (SHA-256, 100,000 iterations) and a random salt. Each encryption uses a fresh random salt and IV, so the same text encrypts to a different result every time.</p></details>
+  <details><summary>What happens if I forget my passphrase?</summary><p>There is no way to recover the text. The passphrase is never stored or sent anywhere, so only the exact passphrase can decrypt the result — keep it safe.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../hash-generator/">Hash Generator</a></li>
+        <li><a href="../base64-encoder-decoder/">Base64 Encoder / Decoder</a></li>
+        <li><a href="../password-generator/">Password Generator</a></li>
+        <li><a href="../password-strength-checker/">Password Strength Checker</a></li>
+        <li><a href="../jwt-decoder/">JWT Decoder</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>83 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
