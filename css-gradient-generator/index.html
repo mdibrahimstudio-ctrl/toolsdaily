@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Gradient Generator — Free CSS Gradient Generator — ToolsDaily</title>
+<meta name="description" content="Design beautiful CSS gradients — linear or radial, with custom color stops and angle — and copy the code or download a ready-to-use .css file.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/css-gradient-generator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSS Gradient Generator — Free CSS Gradient Generator — ToolsDaily">
+<meta property="og:description" content="Design beautiful CSS gradients — linear or radial, with custom color stops and angle — and copy the code or download a ready-to-use .css file.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/css-gradient-generator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSS Gradient Generator — Free CSS Gradient Generator — ToolsDaily">
+<meta name="twitter:description" content="Design beautiful CSS gradients — linear or radial, with custom color stops and angle — and copy the code or download a ready-to-use .css file.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSS Gradient Generator",
+    "url": "https://toolsdaily.vercel.app/css-gradient-generator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Design beautiful CSS gradients — linear or radial, with custom color stops and angle — and copy the code or download a ready-to-use .css file."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a CSS gradient generator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A CSS gradient generator lets you design a smooth blend between two or more colors and gives you the ready-to-use CSS code. Pick your colors, set the angle or shape, and copy the code straight into your stylesheet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the generated CSS on my website?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The CSS is standard, works in all modern browsers, and you can use it for backgrounds on any element — buttons, hero sections, cards and more. The downloaded .css file contains a ready-to-use class you can drop into your project."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything runs in your browser — your colors and settings never leave your device."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+<style>
+.gradient-preview{height:180px;border-radius:10px;border:1px solid var(--border);margin:1rem 0}
+.stop-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+.stop-row label{font-size:.85rem;color:var(--muted)}
+.stop-row input[type="color"]{width:52px;height:38px;padding:2px;border:1px solid var(--border);border-radius:8px;background:var(--input-bg);cursor:pointer}
+.stop-row input[type="number"]{width:90px}
+.angle-row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.angle-row input[type="range"]{flex:1;min-width:160px}
+.angle-row input[type="number"]{width:90px}
+.preset-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .8rem}
+.preset-row button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.css-out{white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:.9rem;font-family:var(--font-mono);font-size:.9rem;line-height:1.6;margin:.6rem 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Generators · No. 83</p></div>
+<h1 class="rise rise-1">CSS Gradient Generator</h1>
+<p class="lead rise rise-2">Design a beautiful CSS gradient in seconds — pick your colors, angle and direction, watch it update live, then copy the code or download a ready-to-use .css file.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div class="gradient-preview" id="preview" aria-label="Live gradient preview"></div>
+  <div>
+    <label for="type">Gradient type</label>
+    <select id="type">
+      <option value="linear" selected>Linear</option>
+      <option value="radial">Radial</option>
+    </select>
+  </div>
+  <div id="angle-wrap">
+    <label for="angle">Angle</label>
+    <div class="angle-row">
+      <input type="range" id="angle" min="0" max="360" step="1" value="90">
+      <input type="number" id="angle-num" min="0" max="360" step="1" value="90" aria-label="Angle in degrees">
+      <span>degrees</span>
+    </div>
+    <div class="preset-row" role="group" aria-label="Preset directions">
+      <button type="button" class="secondary" data-angle="90" data-preset="right">To right</button>
+      <button type="button" class="secondary" data-angle="180" data-preset="bottom">To bottom</button>
+      <button type="button" class="secondary" data-angle="45">45°</button>
+      <button type="button" class="secondary" data-angle="135">135°</button>
+    </div>
+  </div>
+  <div>
+    <label>Color stops</label>
+    <div id="stops"></div>
+    <p>
+      <button id="add-stop" type="button" class="secondary">Add stop</button>
+      <button id="remove-stop" type="button" class="secondary">Remove stop</button>
+    </p>
+  </div>
+  <div>
+    <label for="css-out">CSS code</label>
+    <pre class="css-out" id="css-out" tabindex="0"></pre>
+    <p class="foot-note">CSS preview: the code above is the exact CSS used for the live preview — and the same code saved in the downloaded .css file.</p>
+  </div>
+  <p>
+    <button id="copy" type="button">Copy CSS</button>
+    <button id="download" type="button" class="secondary">Download .css</button>
+  </p>
+  <a id="dl" class="hidden" href="#" download="gradient.css">Download</a>
+  <p class="msg" id="msg"></p>
+  <p class="foot-note">Your gradient is built locally in your browser and never sent anywhere.</p>
+</div>
+<script>
+(function(){
+  // ---- Pure gradient logic ----
+  function defaultStops(){
+    return [
+      { color: '#FF6B6B', position: 0 },
+      { color: '#6BCB77', position: 100 }
+    ];
+  }
+  function validateHex(color){
+    return typeof color === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(color);
+  }
+  // Stable sort by position; duplicate positions keep input order.
+  function sortStops(stops){
+    return (stops || []).slice().sort(function(a, b){
+      return Number(a.position) - Number(b.position);
+    });
+  }
+  function gradientValue(opts){
+    var type = (opts && opts.type) || 'linear';
+    var stops = sortStops((opts && opts.stops) || []);
+    var parts = stops.map(function(s){
+      return String(s.color).toUpperCase() + ' ' + Number(s.position) + '%';
+    }).join(', ');
+    if (type === 'radial') return 'radial-gradient(circle, ' + parts + ')';
+    var angle = (opts && opts.angle != null && isFinite(Number(opts.angle))) ? Number(opts.angle) : 90;
+    return 'linear-gradient(' + angle + 'deg, ' + parts + ')';
+  }
+  function buildGradient(opts){
+    return 'background: ' + gradientValue(opts) + ';';
+  }
+  function buildCssFile(css){
+    return '.my-gradient {\n  ' + css + '\n}\n';
+  }
+  window.TD_gradient = {
+    buildGradient: buildGradient,
+    gradientValue: gradientValue,
+    sortStops: sortStops,
+    validateHex: validateHex,
+    defaultStops: defaultStops,
+    buildCssFile: buildCssFile
+  };
+
+  // ---- UI ----
+  var msgEl = document.getElementById('msg');
+  var dl = document.getElementById('dl');
+  var preview = document.getElementById('preview');
+  var cssOut = document.getElementById('css-out');
+  var typeEl = document.getElementById('type');
+  var angleEl = document.getElementById('angle');
+  var angleNumEl = document.getElementById('angle-num');
+  var angleWrap = document.getElementById('angle-wrap');
+  var stopsEl = document.getElementById('stops');
+  var currentUrl = null;
+
+  function showMsg(text, kind){ msgEl.textContent = text; msgEl.className = 'msg ' + (kind || ''); }
+  function readStops(){
+    var rows = stopsEl.querySelectorAll('.stop-row');
+    var stops = [];
+    rows.forEach(function(row){
+      var color = row.querySelector('.stop-color').value;
+      var pos = row.querySelector('.stop-pos').value;
+      var p = parseFloat(pos);
+      if (!isFinite(p)) p = 0;
+      p = Math.max(0, Math.min(100, Math.round(p)));
+      stops.push({ color: validateHex(color) ? color : '#000000', position: p });
+    });
+    return stops;
+  }
+  function addStopRow(stop, index){
+    var row = document.createElement('div');
+    row.className = 'stop-row';
+    var label = document.createElement('label');
+    label.textContent = 'Stop ' + (index + 1);
+    var color = document.createElement('input');
+    color.type = 'color';
+    color.className = 'stop-color';
+    color.value = stop.color;
+    color.setAttribute('aria-label', 'Stop ' + (index + 1) + ' color');
+    var pos = document.createElement('input');
+    pos.type = 'number';
+    pos.className = 'stop-pos';
+    pos.min = '0';
+    pos.max = '100';
+    pos.step = '1';
+    pos.value = String(stop.position);
+    pos.setAttribute('aria-label', 'Stop ' + (index + 1) + ' position in percent');
+    var pct = document.createElement('span');
+    pct.textContent = '%';
+    row.appendChild(label);
+    row.appendChild(color);
+    row.appendChild(pos);
+    row.appendChild(pct);
+    color.addEventListener('input', update);
+    color.addEventListener('change', update);
+    pos.addEventListener('input', update);
+    pos.addEventListener('change', update);
+    stopsEl.appendChild(row);
+  }
+  function renumberStops(){
+    stopsEl.querySelectorAll('.stop-row').forEach(function(row, i){
+      row.querySelector('label').textContent = 'Stop ' + (i + 1);
+      row.querySelector('.stop-color').setAttribute('aria-label', 'Stop ' + (i + 1) + ' color');
+      row.querySelector('.stop-pos').setAttribute('aria-label', 'Stop ' + (i + 1) + ' position in percent');
+    });
+  }
+  function currentAngle(){
+    var a = parseFloat(angleNumEl.value);
+    if (!isFinite(a)) a = parseFloat(angleEl.value);
+    if (!isFinite(a)) a = 90;
+    return Math.max(0, Math.min(360, Math.round(a)));
+  }
+  function updateDl(css){
+    var content = buildCssFile(css);
+    if (currentUrl) {
+      try { URL.revokeObjectURL(currentUrl); } catch (e) {}
+      currentUrl = null;
+    }
+    try {
+      var blob = new Blob([content], { type: 'text/css;charset=utf-8' });
+      currentUrl = URL.createObjectURL(blob);
+      dl.href = currentUrl;
+    } catch (e) {
+      dl.href = 'data:text/css;charset=utf-8,' + encodeURIComponent(content);
+    }
+  }
+  function update(){
+    var type = typeEl.value;
+    var angle = currentAngle();
+    angleEl.value = String(angle);
+    angleNumEl.value = String(angle);
+    angleWrap.style.display = type === 'radial' ? 'none' : '';
+    document.querySelectorAll('.preset-row button').forEach(function(btn){
+      btn.setAttribute('aria-pressed', String(Number(btn.getAttribute('data-angle')) === angle && type === 'linear'));
+    });
+    var css = buildGradient({ type: type, angle: angle, stops: readStops() });
+    cssOut.textContent = css;
+    preview.style.background = gradientValue({ type: type, angle: angle, stops: readStops() });
+    updateDl(css);
+  }
+  typeEl.addEventListener('change', update);
+  angleEl.addEventListener('input', function(){ angleNumEl.value = angleEl.value; update(); });
+  angleNumEl.addEventListener('input', update);
+  angleNumEl.addEventListener('change', update);
+  document.querySelectorAll('.preset-row button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      angleEl.value = btn.getAttribute('data-angle');
+      angleNumEl.value = btn.getAttribute('data-angle');
+      update();
+    });
+  });
+  document.getElementById('add-stop').addEventListener('click', function(){
+    var count = stopsEl.querySelectorAll('.stop-row').length;
+    if (count >= 5) { showMsg('You can add up to 5 color stops.', 'err'); return; }
+    var pos = Math.round(100 * count / (count + 1));
+    var newColor = ['#FFD93D', '#4D96FF', '#9B5DE5'][count - 2] || '#9B5DE5';
+    addStopRow({ color: newColor, position: pos }, count);
+    renumberStops();
+    update();
+    showMsg('Added color stop ' + (count + 1) + ' — now ' + (count + 1) + ' stops.', 'ok');
+  });
+  document.getElementById('remove-stop').addEventListener('click', function(){
+    var rows = stopsEl.querySelectorAll('.stop-row');
+    if (rows.length <= 2) { showMsg('A gradient needs at least 2 color stops.', 'err'); return; }
+    stopsEl.removeChild(rows[rows.length - 1]);
+    renumberStops();
+    update();
+    showMsg('Removed the last color stop — now ' + (rows.length - 1) + ' stops.', 'ok');
+  });
+  document.getElementById('copy').addEventListener('click', function(){
+    var css = cssOut.textContent;
+    var done = function(){ showMsg('CSS copied to clipboard.', 'ok'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(css).then(done, done);
+    } else {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = css;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+      done();
+    }
+  });
+  document.getElementById('download').addEventListener('click', function(){
+    if (dl.href === '#' || dl.getAttribute('href') === '#') {
+      showMsg('Nothing to download yet — pick your colors first.', 'err');
+      return;
+    }
+    dl.click();
+    showMsg('Downloaded gradient.css.', 'ok');
+  });
+
+  // Initial state: default gradient, download ready from page load.
+  defaultStops().forEach(function(stop, i){ addStopRow(stop, i); });
+  update();
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Choose Linear or Radial, then set the angle for a linear gradient — drag the slider, type a number, or pick a preset direction like "To right" or 45°.</li>
+    <li>Add up to 5 color stops, pick each color and its position, and watch the live preview update as you change anything.</li>
+    <li>Press "Copy CSS" to copy the code, or "Download .css" to save a ready-to-use stylesheet file with a .my-gradient class.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>What is a CSS gradient generator?</summary><p>A CSS gradient generator lets you design a smooth blend between two or more colors and gives you the ready-to-use CSS code. Pick your colors, set the angle or shape, and copy the code straight into your stylesheet.</p></details>
+  <details><summary>Can I use the generated CSS on my website?</summary><p>Yes. The CSS is standard, works in all modern browsers, and you can use it for backgrounds on any element — buttons, hero sections, cards and more. The downloaded .css file contains a ready-to-use class you can drop into your project.</p></details>
+  <details><summary>Is my data sent anywhere?</summary><p>No. Everything runs in your browser — your colors and settings never leave your device.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../color-converter/">Color Converter</a></li>
+        <li><a href="../fancy-text-generator/">Fancy Text Generator</a></li>
+        <li><a href="../image-compressor/">Image Compressor</a></li>
+        <li><a href="../random-number-generator/">Random Number Generator</a></li>
+        <li><a href="../username-generator/">Username Generator</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded or saved anywhere.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>83 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
