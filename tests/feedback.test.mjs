@@ -45,7 +45,7 @@ console.log('FEEDBACK STATIC');
   ok([...html.matchAll(/src="(https?:\/\/[^"]+)"/g)].every((m) => m[1] === 'https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4'), 'feedback: no external resource loads except the GA4 tag');
   ok(html.includes('G-KX85CZXTR4'), 'feedback: GA4 tag present');
   ok(!html.includes('No. '), 'feedback: no tool number anywhere (it is a page, not a tool)');
-  ok(html.includes('83 tools'), 'feedback: footer still says "83 tools"');
+  ok(html.includes('88 tools'), 'feedback: footer still says "88 tools"');
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   let data = null;
   try { data = JSON.parse(blocks[0]); } catch { /* handled below */ }
@@ -71,9 +71,9 @@ console.log('FEEDBACK STATIC');
   ok(html.includes('class="hp"'), 'feedback: honeypot wrapper is visually hidden');
   const datalist = html.match(/<datalist id="tool-list">([\s\S]*?)<\/datalist>/)[1];
   const options = [...datalist.matchAll(/<option value="([^"]+)"><\/option>/g)].map((m) => unescapeHtml(m[1]));
-  ok(options.length === 83, 'feedback: datalist has exactly 83 tool options');
+  ok(options.length === 88, 'feedback: datalist has exactly 88 tool options');
   ok(options.includes('Compress PDF') && options.includes('QR Code Generator') && options.includes('Dice Roller & Coin Flip'), 'feedback: datalist includes real tool names incl. an &-name');
-  ok(new Set(options).size === 83, 'feedback: datalist options are unique');
+  ok(new Set(options).size === 88, 'feedback: datalist options are unique');
   ok(html.includes('<iframe name="fb-target" id="fb-target"'), 'feedback: hidden iframe named fb-target present');
   ok(html.includes('Your email is only used to reply to you. We never share it.'), 'feedback: privacy line present');
   ok(html.includes('Prefer email? Write to us via the form above — it lands in our inbox.'), 'feedback: fallback line present');
@@ -81,10 +81,10 @@ console.log('FEEDBACK STATIC');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   ok((nav.match(/<li>/g) || []).length === 5, 'feedback: More-tools nav has 5 links');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 85, 'sitemap.xml has 85 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 90, 'sitemap.xml has 90 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/feedback/'), 'sitemap includes feedback');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 83, 'home still has exactly 83 tool cards (feedback is not a card)');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 88, 'home still has exactly 88 tool cards (feedback is not a card)');
   ok(!home.includes('/feedback/" class="tool-card'), 'home has no feedback tool card');
   // Footer Feedback link: homepage + 3 sample tool pages + the feedback page itself.
   ok(home.includes('<a href="/feedback/">Feedback</a>'), 'feedback: homepage footer links to /feedback/');
@@ -103,7 +103,7 @@ console.log('FEEDBACK STATIC');
       pages.push({ file: path.join(SITE, d.name, 'index.html'), label: d.name });
     }
   }
-  ok(pages.length === 85, `feedback: header-link check covers all 85 pages (got ${pages.length})`);
+  ok(pages.length === 90, `feedback: header-link check covers all 90 pages (got ${pages.length})`);
   for (const { file, label } of pages) {
     const html = fs.readFileSync(file, 'utf8');
     ok(html.includes('<a class="nav-feedback" href="/feedback/">Feedback</a>'), `feedback: header Feedback link on ${label}`);

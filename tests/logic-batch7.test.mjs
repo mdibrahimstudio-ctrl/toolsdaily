@@ -22,53 +22,53 @@ const TOOLS = [
 console.log('BATCH7 STATIC');
 {
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 85, 'sitemap.xml has 85 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 90, 'sitemap.xml has 90 URLs');
   for (const t of TOOLS) ok(sitemap.includes(`https://toolsdaily.vercel.app/${t.slug}/`), `sitemap includes ${t.slug}`);
 
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 83, 'home has exactly 83 tool cards');
-  ok(home.includes('83 free tools'), 'home eyebrow says 83 free tools');
-  ok(home.includes('Eighty-three handy tools'), 'home lead says Eighty-three tools');
-  ok(home.includes('Search 83 tools'), 'home search placeholder says 83 tools');
-  ok(home.includes('All <span class="n">83</span>'), 'home All chip says 83');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 88, 'home has exactly 88 tool cards');
+  ok(home.includes('88 free tools'), 'home eyebrow says 88 free tools');
+  ok(home.includes('Eighty-eight handy tools'), 'home lead says Eighty-eight tools');
+  ok(home.includes('Search 88 tools'), 'home search placeholder says 88 tools');
+  ok(home.includes('All <span class="n">88</span>'), 'home All chip says 88');
   ok(home.includes('Calculators <span class="n">22</span>'), 'home Calculators chip says 22');
   ok(home.includes('Converters <span class="n">16</span>'), 'home Converters chip says 16');
   const calcSec = home.match(/<section class="cat" id="calculators"[\s\S]*?<\/section>/)[0];
   ok(calcSec.includes('<span class="cat-n">22 tools</span>'), 'home Calculators section says 22 tools');
   const convSec = home.match(/<section class="cat" id="converters"[\s\S]*?<\/section>/)[0];
   ok(convSec.includes('<span class="cat-n">16 tools</span>'), 'home Converters section says 16 tools');
-  ok(home.includes('83 tools · New tools added regularly.'), 'home footer says 83 tools');
+  ok(home.includes('88 tools · New tools added regularly.'), 'home footer says 88 tools');
   for (const t of TOOLS) {
     ok(home.includes(`/${t.slug}/`), `home includes ${t.slug}`);
     ok(home.includes(`<span class="card-no">${t.cardNo}</span>`), `home card number ${t.cardNo} for ${t.slug}`);
     ok(home.includes(`<h3>${t.name.replace(/&/g, '&amp;')}</h3>`), `home card title is ${t.name}`);
   }
   const nums = [...home.matchAll(/<span class="card-no">(\d+)<\/span>/g)].map((m) => m[1]);
-  ok(nums.length === 83 && new Set(nums).size === 83, 'home card numbers are 83 unique values');
-  ok(JSON.stringify([...nums].sort()) === JSON.stringify(Array.from({ length: 83 }, (_, i) => String(i + 1).padStart(2, '0'))), 'home card numbers run 01..83 with no gaps');
+  ok(nums.length === 88 && new Set(nums).size === 88, 'home card numbers are 88 unique values');
+  ok(JSON.stringify([...nums].sort()) === JSON.stringify(Array.from({ length: 88 }, (_, i) => String(i + 1).padStart(2, '0'))), 'home card numbers run 01..83 with no gaps');
 
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
-  ok(llms.includes('browse all 83 free tools'), 'llms.txt says 83 tools');
+  ok(llms.includes('browse all 88 free tools'), 'llms.txt says 88 tools');
   for (const t of TOOLS) ok(llms.includes(`https://toolsdaily.vercel.app/${t.slug}/`), `llms.txt lists ${t.slug}`);
 
   const fb = fs.readFileSync(path.join(SITE, 'feedback', 'index.html'), 'utf8');
   const datalist = fb.match(/<datalist id="tool-list">([\s\S]*?)<\/datalist>/)[1];
   const options = [...datalist.matchAll(/<option value="([^"]+)"><\/option>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
-  ok(options.length === 83, 'feedback datalist has exactly 83 tool options');
+  ok(options.length === 88, 'feedback datalist has exactly 88 tool options');
   for (const t of TOOLS) ok(options.includes(t.name), `feedback datalist includes ${t.name}`);
-  ok(new Set(options).size === 83, 'feedback datalist options are unique');
-  ok(fb.includes('83 tools'), 'feedback footer says 83 tools');
+  ok(new Set(options).size === 88, 'feedback datalist options are unique');
+  ok(fb.includes('88 tools'), 'feedback footer says 88 tools');
 
-  // Every tool page footer says 83 tools (83 tool pages + feedback = 74 dirs).
+  // Every tool page footer says 88 tools (88 tool pages + feedback = 74 dirs).
   const dirs = fs.readdirSync(SITE, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !d.name.startsWith('.') && d.name !== 'assets' && d.name !== 'tests')
     .map((d) => d.name);
   let footerBad = [];
   for (const d of dirs) {
     const html = fs.readFileSync(path.join(SITE, d, 'index.html'), 'utf8');
-    if (!html.includes('83 tools · New tools added regularly.')) footerBad.push(d);
+    if (!html.includes('88 tools · New tools added regularly.')) footerBad.push(d);
   }
-  ok(footerBad.length === 0, `all ${dirs.length} subdir pages footer says 83 tools${footerBad.length ? ' — bad: ' + footerBad.join(', ') : ''}`);
+  ok(footerBad.length === 0, `all ${dirs.length} subdir pages footer says 88 tools${footerBad.length ? ' — bad: ' + footerBad.join(', ') : ''}`);
 
   // Each new page: eyebrow number matches its card number, GA4 + canonical + JSON-LD.
   for (const t of TOOLS) {
@@ -76,7 +76,7 @@ console.log('BATCH7 STATIC');
     ok(html.includes(`<p class="eyebrow">${t.cat} · No. ${t.cardNo}</p>`), `${t.slug}: eyebrow is ${t.cat} · No. ${t.cardNo}`);
     ok(html.includes('G-KX85CZXTR4'), `${t.slug}: GA4 present`);
     ok(html.includes(`<link rel="canonical" href="https://toolsdaily.vercel.app/${t.slug}/">`), `${t.slug}: canonical present`);
-    ok(html.includes('83 tools · New tools added regularly.'), `${t.slug}: footer says 83 tools`);
+    ok(html.includes('88 tools · New tools added regularly.'), `${t.slug}: footer says 88 tools`);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
     let data = null;
     try { data = JSON.parse(blocks[0]); } catch { /* handled below */ }
