@@ -66,17 +66,17 @@ console.log('USERNAME STATIC');
   const related = ['password-generator', 'fancy-text-generator', 'random-number-generator', 'uuid-generator', 'lorem-ipsum-generator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'username: More-tools nav links exactly its 5 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 85, 'sitemap.xml has 85 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 90, 'sitemap.xml has 90 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/username-generator/'), 'sitemap includes username-generator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 83, 'home has exactly 83 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 88, 'home has exactly 88 tool cards');
   ok(home.includes('/username-generator/'), 'home cards + nav include username-generator');
-  ok(home.includes('Eighty-three handy tools'), 'home lead says Eighty-three tools');
+  ok(home.includes('Eighty-eight handy tools'), 'home lead says Eighty-eight tools');
   ok(home.includes('Generators <span class="n">10</span>'), 'home Generators chip says 10');
   const genSec = home.match(/<section class="cat" id="generators"[\s\S]*?<\/section>/)[0];
   ok(genSec.includes('<span class="cat-n">10 tools</span>'), 'home Generators section says 10 tools');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
-  ok(llms.includes('browse all 83 free tools'), 'llms.txt says 83 tools');
+  ok(llms.includes('browse all 88 free tools'), 'llms.txt says 88 tools');
   ok(llms.includes('https://toolsdaily.vercel.app/username-generator/'), 'llms.txt lists username-generator');
 }
 
