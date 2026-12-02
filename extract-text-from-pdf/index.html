@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extract Text from PDF — Free PDF Text Extractor — ToolsDaily</title>
+<meta name="description" content="Extract all the text from a PDF in your browser — free, no sign-up, no uploads. Copy the text or download it as a .txt file.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<style>
+#file-name{font-family:var(--font-mono);font-size:.9rem;color:var(--muted);margin:.6rem 0 0;min-height:1.2em}
+#file-name:empty{display:none}
+.btn-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+.opt-row{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;margin-top:.9rem}
+.opt-row>div{flex:1;min-width:220px}
+.check{display:flex;gap:.5rem;align-items:center;font-size:.95rem;cursor:pointer;padding-bottom:.4rem}
+.check input{width:18px;height:18px;accent-color:var(--brand)}
+#progress{font-family:var(--font-mono);font-size:.9rem;color:var(--muted);margin:.6rem 0 0;min-height:1.2em}
+#progress:empty{display:none}
+#output{font-family:var(--font-mono);font-size:.9rem;line-height:1.6;margin-top:.6rem}
+.dl-note{font-size:.9rem;color:var(--muted);margin:.5rem 0 0}
+</style>
+<link rel="canonical" href="https://toolsdaily.vercel.app/extract-text-from-pdf/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Extract Text from PDF — Free PDF Text Extractor — ToolsDaily">
+<meta property="og:description" content="Extract all the text from a PDF in your browser — free, no sign-up, no uploads. Copy the text or download it as a .txt file.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/extract-text-from-pdf/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Extract Text from PDF — Free PDF Text Extractor — ToolsDaily">
+<meta name="twitter:description" content="Extract all the text from a PDF in your browser — free, no sign-up, no uploads. Copy the text or download it as a .txt file.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Extract Text from PDF",
+    "url": "https://toolsdaily.vercel.app/extract-text-from-pdf/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Extract all the text from a PDF in your browser — free, no sign-up, no uploads. Copy the text or download it as a .txt file."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my PDF uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The text is extracted entirely in your browser — your PDF never leaves your device, and nothing is uploaded or saved anywhere."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my PDF's text empty or missing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Scanned or image-only PDFs have no embedded text to extract, so this tool returns nothing for them. Use the OCR PDF tool instead — it reads the text from the scanned image of each page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What can I do with the extracted text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Copy it to your clipboard or download it as a plain .txt file — handy for quoting, searching, or pasting into a document. The file keeps one section per page, in the same order as the PDF."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">PDF Tools · No. 88</p></div>
+<h1 class="rise rise-1">Extract Text from PDF</h1>
+<p class="lead rise rise-2">Pull all the text out of a PDF in seconds — free, in your browser, no uploads. Copy it or download it as a .txt file.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div class="drop" id="drop"><p>Drop a PDF here, or</p><input type="file" id="file" accept="application/pdf,.pdf"></div>
+  <p id="file-name"></p>
+  <div class="opt-row">
+    <div>
+      <label for="page-break">Page separator</label>
+      <select id="page-break">
+        <option value="blank" selected>Blank line between pages</option>
+        <option value="single">Single newline between pages</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="page-headers"> Include page numbers as “— Page N —” headers</label>
+  </div>
+  <p class="btn-row">
+    <button id="extract" type="button" disabled>Extract text</button>
+    <button id="clear" type="button" class="secondary">Clear</button>
+    <button id="copy" type="button" class="secondary">Copy text</button>
+    <button id="download" type="button" class="secondary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download .txt</button>
+  </p>
+  <div class="bar hidden" id="bar-wrap"><div id="bar"></div></div>
+  <p id="progress" aria-live="polite"></p>
+  <p class="msg" id="msg"></p>
+  <div class="stats hidden" id="stats">
+    <div class="stat"><b id="st-pages">0</b><span>Pages</span></div>
+    <div class="stat"><b id="st-words">0</b><span>Words</span></div>
+    <div class="stat"><b id="st-chars">0</b><span>Characters</span></div>
+  </div>
+  <div>
+    <label for="output">Extracted text</label>
+    <textarea id="output" readonly placeholder="The extracted text will appear here."></textarea>
+  </div>
+  <p class="dl-note">Text is read from the PDF's embedded text layer, page by page, in order. Scanned or image-only PDFs have no text layer — use the <a href="../ocr-pdf/">OCR PDF tool</a> for those.</p>
+  <p class="hidden"><a class="btn hidden" id="dl" href="#" download="extracted-text.txt">Download</a></p>
+</div>
+<script src="../assets/vendor/pdf.min.js"></script>
+<script>
+(function(){
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/vendor/pdf.worker.min.js';
+
+  /* ---------- Pure logic (exposed on window.TD_pdftext for tests) ---------- */
+  function joinPageTexts(pages, opts){
+    var list = Array.isArray(pages) ? pages : [];
+    opts = opts || {};
+    var sep = opts.pageBreak === 'single' ? '\n' : '\n\n';
+    var headers = !!opts.pageHeaders;
+    var parts = list.map(function(p, i){
+      var t = String(p == null ? '' : p);
+      return headers ? '— Page ' + (i + 1) + ' —\n' + t : t;
+    });
+    return parts.join(sep);
+  }
+  // words = whitespace-separated tokens of the trimmed text; chars = every
+  // character including newlines and spaces; lines = newline-separated rows
+  // (0 for empty text).
+  function countStats(text){
+    var t = String(text == null ? '' : text);
+    var trimmed = t.trim();
+    var words = trimmed ? trimmed.split(/\s+/).length : 0;
+    return { words: words, chars: t.length, lines: t ? t.split('\n').length : 0 };
+  }
+  /* Pure core: pdfBytes (Uint8Array/ArrayBuffer) -> the PDF's embedded text.
+     onProgress receives {page, total} before each page is read. opts is the
+     same {pageBreak, pageHeaders} object joinPageTexts takes.
+     Returns {text, pages, pageTexts} — pages is the page count, pageTexts the
+     per-page strings (kept so the UI can re-join when an option changes).
+     Throws: pdf.js PasswordException for protected PDFs,
+     InvalidPDFException for corrupt/non-PDF data, Error('NO_PAGES') for a
+     PDF with no pages. */
+  async function extractAllText(pdfjsLib, bytes, onProgress, opts){
+    onProgress = onProgress || function(){};
+    var doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+    if (!doc.numPages) throw new Error('NO_PAGES');
+    var pageTexts = [];
+    for (var i = 1; i <= doc.numPages; i++) {
+      onProgress({ page: i, total: doc.numPages });
+      var page = await doc.getPage(i);
+      var tc = await page.getTextContent();
+      var chunks = [];
+      (tc.items || []).forEach(function(it){
+        if (!it || typeof it.str !== 'string' || !it.str) return;
+        chunks.push(it.str);
+        chunks.push(it.hasEOL ? '\n' : ' ');
+      });
+      var pageText = chunks.join('').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+      pageTexts.push(pageText);
+    }
+    return { text: joinPageTexts(pageTexts, opts), pages: doc.numPages, pageTexts: pageTexts };
+  }
+  window.TD_pdftext = {
+    joinPageTexts: joinPageTexts,
+    countStats: countStats,
+    extractAllText: extractAllText
+  };
+
+  /* ---------- UI ---------- */
+  function friendlyError(e){
+    if (e && e.name === 'PasswordException') return 'This PDF is password-protected. Remove the password and try again.';
+    if (e && (e.name === 'InvalidPDFException' || /invalid pdf/i.test(e.message || ''))) return 'That file does not look like a valid PDF. Please choose a different file.';
+    if (e && e.message === 'NO_PAGES') return 'This PDF has no pages to read. Please choose a different file.';
+    return 'Could not read this PDF. It may be damaged or password-protected — please try another file.';
+  }
+  function formatBytes(b){ if(b===0) return '0 B'; var u=['B','KB','MB','GB'], i=Math.floor(Math.log(b)/Math.log(1024)); return (b/Math.pow(1024,i)).toFixed(i?2:0)+' '+u[i]; }
+
+  var fileInput = document.getElementById('file'), drop = document.getElementById('drop'),
+      fileName = document.getElementById('file-name'), extractBtn = document.getElementById('extract'),
+      clearBtn = document.getElementById('clear'), copyBtn = document.getElementById('copy'),
+      downloadBtn = document.getElementById('download'), dl = document.getElementById('dl'),
+      output = document.getElementById('output'), msg = document.getElementById('msg'),
+      progressEl = document.getElementById('progress'), barWrap = document.getElementById('bar-wrap'),
+      bar = document.getElementById('bar'), statsEl = document.getElementById('stats'),
+      pageBreakEl = document.getElementById('page-break'), pageHeadersEl = document.getElementById('page-headers'),
+      file = null, outUrl = null, running = false, pageTexts = null, outText = '';
+
+  function showMsg(t, ok){ msg.textContent = t; msg.className = 'msg ' + (t ? (ok ? 'ok' : 'err') : ''); }
+  function setProgress(t){ progressEl.textContent = t; }
+  function setBar(p){
+    barWrap.classList.remove('hidden');
+    barWrap.classList.remove('indet');
+    bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)) + ')';
+  }
+  function hideBar(){ barWrap.classList.add('hidden'); bar.style.transform = 'scaleX(0)'; }
+  function isPdf(f){ return f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''); }
+  function readOpts(){ return { pageBreak: pageBreakEl.value, pageHeaders: pageHeadersEl.checked }; }
+  function resetOutput(){
+    if (outUrl) { try { URL.revokeObjectURL(outUrl); } catch (e) {} outUrl = null; }
+    outText = '';
+    pageTexts = null;
+    output.value = '';
+    statsEl.classList.add('hidden');
+    dl.setAttribute('href', '#');
+    dl.setAttribute('download', 'extracted-text.txt');
+    setProgress('');
+    hideBar();
+  }
+  function renderOutput(){
+    if (!pageTexts) return;
+    outText = joinPageTexts(pageTexts, readOpts());
+    output.value = outText;
+    var s = countStats(outText);
+    document.getElementById('st-pages').textContent = String(pageTexts.length);
+    document.getElementById('st-words').textContent = String(s.words);
+    document.getElementById('st-chars').textContent = String(s.chars);
+    statsEl.classList.remove('hidden');
+    if (outUrl) { try { URL.revokeObjectURL(outUrl); } catch (e) {} outUrl = null; }
+    try {
+      outUrl = URL.createObjectURL(new Blob([outText], { type: 'text/plain;charset=utf-8' }));
+      dl.href = outUrl;
+    } catch (e) {
+      dl.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(outText);
+    }
+  }
+  function setFile(f){
+    if (!isPdf(f)) { showMsg('That is not a PDF file — please choose a file ending in .pdf.'); return; }
+    resetOutput();
+    file = f;
+    fileName.textContent = f.name + ' (' + formatBytes(f.size) + ')';
+    extractBtn.disabled = false;
+    showMsg('Ready — press “Extract text” to pull the text out of this PDF.', true);
+  }
+  fileInput.addEventListener('change', function(){ if (fileInput.files.length) setFile(fileInput.files[0]); fileInput.value = ''; });
+  ['dragover', 'dragenter'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function(e){ if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]); });
+  pageBreakEl.addEventListener('change', renderOutput);
+  pageHeadersEl.addEventListener('change', renderOutput);
+  clearBtn.addEventListener('click', function(){
+    if (running) return;
+    file = null; fileName.textContent = ''; extractBtn.disabled = true;
+    resetOutput(); showMsg('');
+  });
+  copyBtn.addEventListener('click', function(){
+    if (!outText) { showMsg('Nothing to copy yet — extract text from a PDF first.'); return; }
+    var done = function(){ showMsg('Extracted text copied to clipboard.', true); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outText).then(done, done);
+    } else {
+      try {
+        output.select();
+        document.execCommand('copy');
+      } catch (e) {}
+      done();
+    }
+  });
+  /* Visible download (gradient/ocr pattern): always in the card; an early
+     click hints instead of downloading. The .txt file only exists once a
+     successful extraction has set the download link's href to a blob URL. */
+  downloadBtn.addEventListener('click', function(){
+    if (dl.getAttribute('href') === '#') { showMsg('Extract text from a PDF first'); return; }
+    dl.click();
+    showMsg('Downloaded extracted-text.txt.', true);
+  });
+  extractBtn.addEventListener('click', async function(){
+    if (!file || running) { if (!file) showMsg('Please choose a PDF file first.'); return; }
+    running = true;
+    extractBtn.disabled = true;
+    clearBtn.disabled = true;
+    resetOutput();
+    showMsg('');
+    setProgress('Opening the PDF…');
+    var pageCount = 0;
+    try {
+      var bytes = new Uint8Array(await file.arrayBuffer());
+      var result = await extractAllText(window.pdfjsLib, bytes, function(p){
+        pageCount = p.total;
+        setProgress('Extracting page ' + p.page + ' of ' + p.total + '…');
+        setBar(p.page / p.total);
+      }, readOpts());
+      pageTexts = result.pageTexts;
+      renderOutput();
+      hideBar();
+      setProgress('Done — extracted ' + pageCount + ' page' + (pageCount === 1 ? '' : 's') + '.');
+      if (outText.trim()) {
+        showMsg('Done! Extracted the text from ' + pageCount + ' page' + (pageCount === 1 ? '' : 's') + ' — copy it or download it as a .txt file.', true);
+      } else {
+        showMsg('No text found in this PDF — it may be scanned or image-only. Try the OCR PDF tool instead.');
+      }
+    } catch (e) {
+      hideBar();
+      setProgress('');
+      showMsg(friendlyError(e));
+    }
+    running = false;
+    extractBtn.disabled = !file;
+    clearBtn.disabled = false;
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Drop a PDF onto the box (or click it to choose one). One file at a time.</li>
+    <li>Choose how pages are separated — a blank line or a single newline — and tick the box if you want “— Page N —” headers. Then click “Extract text” and watch each page being read in turn.</li>
+    <li>Read the extracted text below, copy it, or download it as a .txt file. If nothing comes out, the PDF is probably scanned or image-only — try the <a href="../ocr-pdf/">OCR PDF tool</a> instead.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>Is my PDF uploaded to a server?</summary><p>No. The text is extracted entirely in your browser — your PDF never leaves your device, and nothing is uploaded or saved anywhere.</p></details>
+  <details><summary>Why is my PDF's text empty or missing?</summary><p>Scanned or image-only PDFs have no embedded text to extract, so this tool returns nothing for them. Use the OCR PDF tool instead — it reads the text from the scanned image of each page.</p></details>
+  <details><summary>What can I do with the extracted text?</summary><p>Copy it to your clipboard or download it as a plain .txt file — handy for quoting, searching, or pasting into a document. The file keeps one section per page, in the same order as the PDF.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../ocr-pdf/">OCR PDF</a></li>
+        <li><a href="../pdf-to-word/">PDF to Word</a></li>
+        <li><a href="../pdf-merge/">PDF Merge</a></li>
+        <li><a href="../pdf-split/">PDF Split</a></li>
+        <li><a href="../pdf-to-image/">PDF to JPG/PNG</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+      <a href="../feedback/">Feedback</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>88 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
