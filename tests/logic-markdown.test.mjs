@@ -90,7 +90,7 @@ console.log('MD STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'md: More-tools nav links the 5 related tools');
   ok(nav.indexOf('text-case-converter') < nav.indexOf('word-counter') && nav.indexOf('word-counter') < nav.indexOf('lorem-ipsum-generator') && nav.indexOf('lorem-ipsum-generator') < nav.indexOf('fancy-text-generator') && nav.indexOf('fancy-text-generator') < nav.indexOf('json-formatter'), 'md: More-tools nav links are in the required order');
   ok(nav.includes('>Text Case Converter<') && nav.includes('>Word Counter<') && nav.includes('>Lorem Ipsum Generator<') && nav.includes('>Fancy Text Generator<') && nav.includes('>JSON Formatter<'), 'md: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>83 tools · New tools added regularly.</p>'), 'md: footer says 83 tools');
+  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'md: footer says 88 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'md: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));

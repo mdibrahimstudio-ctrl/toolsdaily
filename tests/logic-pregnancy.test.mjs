@@ -78,7 +78,7 @@ console.log('PREGNANCY STATIC');
   const navHrefs = [...nav.matchAll(/href="\.\.\/([^/]+)\/"/g)].map((m) => m[1]);
   ok(JSON.stringify(navHrefs) === JSON.stringify(related), 'pregnancy: nav.more has exactly the 5 related links in order');
   ok(nav.includes('Age Calculator') && nav.includes('Date Difference Calculator') && nav.includes('BMI Calculator') && nav.includes('Calorie &amp; TDEE Calculator') && nav.includes('Tip Calculator'), 'pregnancy: nav.more display names correct');
-  ok(html.includes('<p>83 tools · New tools added regularly.</p>'), 'pregnancy: footer says 83 tools');
+  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'pregnancy: footer says 88 tools');
   ok(html.includes('Estimate only'), 'pregnancy: estimate-only note present');
 }
 
