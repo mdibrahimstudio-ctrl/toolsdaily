@@ -29,7 +29,9 @@
 - [Dice Roller & Coin Flip](https://toolsdaily.vercel.app/dice-roller-coin-flip/): Free dice roller and coin flip: roll d4, d6, d8, d10, d12 or d20 dice, up to 10 at once, with roll history — plus a coin flip with heads and tails totals.
 - [Discount Calculator](https://toolsdaily.vercel.app/discount-calculator/): Free discount calculator: work out the final price and your savings from any price, percent off and quantity.
 - [EMI Calculator](https://toolsdaily.vercel.app/emi-calculator/): Free EMI calculator: work out the monthly payment on any loan from the amount, interest rate and tenure, plus the total interest you'll pay back.
+- [Extract Text from PDF](https://toolsdaily.vercel.app/extract-text-from-pdf/): Free PDF text extractor: pull all the embedded text out of a PDF in your browser, then copy it or download it as a .txt file.
 - [Fake Data Generator](https://toolsdaily.vercel.app/fake-data-generator/): Free fake data generator: generate realistic names, emails, addresses, phone numbers and company details for testing, in bulk up to 100 rows.
+- [Favicon Generator](https://toolsdaily.vercel.app/favicon-generator/): Free favicon generator: turn any image into a favicon set — 16, 32, 48 and 180px PNGs plus a real .ico file, all in your browser.
 - [Fancy Text Generator](https://toolsdaily.vercel.app/fancy-text-generator/): Free fancy text generator: turn plain text into bold, italic, script, fraktur, circled, fullwidth and 12 more stylish Unicode fonts for Instagram, TikTok and gaming bios — copy any style in one click.
 - [GPA Calculator](https://toolsdaily.vercel.app/gpa-calculator/): Free GPA calculator: work out your GPA on a 4.0 scale from course grades and credit hours, and find the GPA you need to hit your target.
 - [Fraction Calculator](https://toolsdaily.vercel.app/fraction-calculator/): Free fraction calculator: add, subtract, multiply and divide fractions — auto-simplified with decimal output and step-by-step working.
@@ -39,6 +41,7 @@
 - [Image Converter](https://toolsdaily.vercel.app/image-converter/): Free image converter: change images between PNG, JPEG and WebP formats online.
 - [Image Cropper](https://toolsdaily.vercel.app/image-cropper/): Free image cropper: drag to crop any photo, lock it to an aspect ratio like 1:1 or 16:9, or type exact pixel coordinates.
 - [Image Resizer](https://toolsdaily.vercel.app/image-resizer/): Free image resizer: resize images by width, height, exact size or percentage, keeping the aspect ratio.
+- [Image Rotator & Flipper](https://toolsdaily.vercel.app/image-rotator-flipper/): Free image rotator and flipper: rotate any image 90°, 180° or 270° and flip it horizontally or vertically, then download it as PNG or JPG.
 - [Image SynthID Remover](https://toolsdaily.vercel.app/image-synthid-remover/): Free Image SynthID Remover: see the hidden data your photo carries — EXIF, GPS, XMP and C2PA — and download a clean copy with it stripped.
 - [Image to PDF](https://toolsdaily.vercel.app/image-to-pdf/): Free image to PDF converter: turn one or more JPG and PNG images into a single PDF, one image per page.
 - [JSON Formatter](https://toolsdaily.vercel.app/json-formatter/): Free JSON formatter and validator: pretty-print, minify and check JSON with clear error messages.
@@ -48,6 +51,7 @@
 - [Land Area Converter](https://toolsdaily.vercel.app/land-area-converter/): Free land area converter: convert between decimal, katha, bigha, acre, hectare, square feet, square metres, marla and kanal.
 - [Loan Calculator](https://toolsdaily.vercel.app/loan-calculator/): Free loan calculator: work out the monthly payment, total interest and payoff time, with a full amortization schedule and CSV download.
 - [Markup & Margin Calculator](https://toolsdaily.vercel.app/markup-margin-calculator/): Free markup and margin calculator: work out markup, margin and profit from cost and price — or the price you need for a target margin.
+- [Meme Generator](https://toolsdaily.vercel.app/meme-generator/): Free meme generator: add classic top and bottom captions to any image, or start from a blank canvas, and download the meme as a PNG.
 - [Morse Code Translator](https://toolsdaily.vercel.app/morse-code-translator/): Free Morse code translator: convert text to Morse code and decode Morse code back to text, with audio playback at any speed.
 - [Mortgage Calculator](https://toolsdaily.vercel.app/mortgage-calculator/): Free mortgage calculator: work out the monthly payment on a home loan — principal and interest plus tax, insurance and PMI — with a full amortization schedule and CSV download.
 - [Number to Words Converter](https://toolsdaily.vercel.app/number-to-words-converter/): Free number to words converter: turn numbers into English words — plain, cheque-style or currency mode.
@@ -60,6 +64,7 @@
 - [PDF to JPG/PNG](https://toolsdaily.vercel.app/pdf-to-image/): Free PDF to image converter: export every PDF page as a JPG or PNG at 72–300 DPI, as a ZIP for multi-page files.
 - [PDF to Word](https://toolsdaily.vercel.app/pdf-to-word/): Free PDF to Word converter: turn a PDF into an editable Word document, keeping text, paragraphs and headings.
 - [Percentage Calculator](https://toolsdaily.vercel.app/percentage-calculator/): Free percentage calculator with three quick tools: find a percentage, what percentage one number is of another, and the percentage change between two numbers.
+- [Photo Filters Editor](https://toolsdaily.vercel.app/photo-filters-editor/): Free photo filters editor: adjust brightness, contrast, saturation, blur, grayscale, sepia and hue on any photo in your browser, then download it as PNG or JPG.
 - [Pregnancy Due Date Calculator](https://toolsdaily.vercel.app/pregnancy-due-date-calculator/): Free pregnancy due date calculator: find your estimated due date, trimester dates and weeks pregnant from your last period.
 - [Protect PDF](https://toolsdaily.vercel.app/protect-pdf/): Free PDF password protection: lock a PDF with AES-256 encryption, entirely in your browser.
 - [QR Code Generator](https://toolsdaily.vercel.app/qr-generator/): Free QR code generator: turn any text or URL into a QR code and download it as a PNG.
@@ -95,5 +100,5 @@
 
 ## Site
 
-- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 83 free tools by category, with live search.
+- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 88 free tools by category, with live search.
 - [Feedback](https://toolsdaily.vercel.app/feedback/): suggest a new tool or report a problem with one — we read every message.
