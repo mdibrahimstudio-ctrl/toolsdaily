@@ -96,7 +96,7 @@ console.log('SLUG STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'slug: More-tools nav links the 5 related tools');
   ok(nav.indexOf('word-counter') < nav.indexOf('text-case-converter') && nav.indexOf('text-case-converter') < nav.indexOf('url-encoder-decoder') && nav.indexOf('url-encoder-decoder') < nav.indexOf('lorem-ipsum-generator') && nav.indexOf('lorem-ipsum-generator') < nav.indexOf('remove-duplicate-lines'), 'slug: More-tools nav links are in the required order');
   ok(nav.includes('>Word Counter<') && nav.includes('>Text Case Converter<') && nav.includes('>URL Encoder / Decoder<') && nav.includes('>Lorem Ipsum Generator<') && nav.includes('>Remove Duplicate Lines<'), 'slug: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>83 tools · New tools added regularly.</p>'), 'slug: footer says 83 tools');
+  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'slug: footer says 88 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'slug: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
@@ -108,7 +108,7 @@ console.log('SLUG STATIC');
     ok(html.includes(`id="${id}"`), `slug: element #${id} present`);
   }
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 83, 'home has exactly 83 tool cards (current count; coordinator bumps it later)');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 88, 'home has exactly 88 tool cards (current count; coordinator bumps it later)');
 }
 
 console.log('SLUG CORE');
