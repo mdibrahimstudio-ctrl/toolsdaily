@@ -73,6 +73,11 @@ const PAGES = [
   { path: 'pregnancy-due-date-calculator/', name: 'pregnancy-due-date-calculator', selectors: ['#lmp', '#cycle', '#calc', '#r-due', '#r-weeks', '#r-conception', '#r-tri1', '#r-tri2', '#r-tri3', '#download', '#dl', '#msg'] },
   { path: 'gold-weight-converter/', name: 'gold-weight-converter', selectors: ['#val', '#from', '#convert', '#r-tola', '#r-masha', '#r-ratti', '#r-bhori', '#r-gram', '#r-kg', '#r-troyoz', '#msg'] },
   { path: 'land-area-converter/', name: 'land-area-converter', selectors: ['#val', '#from', '#convert', '#r-decimal', '#r-katha', '#r-bigha', '#r-acre', '#r-hectare', '#r-sqft', '#r-sqm', '#r-marla', '#r-kanal', '#msg'] },
+  { path: 'average-calculator/', name: 'average-calculator', selectors: ['#numbers', '#strict', '#calc', '#sample', '#clear', '#results', '#r-mean', '#r-median', '#r-mode', '#r-stddev', '#msg'] },
+  { path: 'grade-calculator/', name: 'grade-calculator', selectors: ['#rows', '#add-row', '#r-average', '#r-letter', '#cur-grade', '#final-weight', '#desired-grade', '#calc-final', '#r-needed', '#download', '#dl', '#msg'] },
+  { path: 'savings-goal-calculator/', name: 'savings-goal-calculator', selectors: ['#goal', '#current', '#deposit', '#rate', '#calc', '#r-months', '#r-date', '#r-deposits', '#r-interest', '#r-balance', '#year-table', '#download', '#dl', '#msg'] },
+  { path: 'sleep-calculator/', name: 'sleep-calculator', selectors: ['#wake-time', '#bed-time', '#fall-asleep', '#calc', '#now-btn', '#results', '#download', '#dl', '#msg'] },
+  { path: 'working-days-calculator/', name: 'working-days-calculator', selectors: ['#start', '#end', '#inclusive', '#holidays', '#days', '#direction', '#calc', '#r-working', '#r-weekends', '#r-holidays', '#r-total', '#download', '#dl', '#msg'] },
   { path: 'feedback/', name: 'feedback', selectors: ['#feedback-form', '#fb-tool', '#fb-message', '#fb-name', '#fb-email', '#fb-submit', '#fb-target', '#fb-msg'] },
 ];
 

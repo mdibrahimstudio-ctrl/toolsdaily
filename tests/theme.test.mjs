@@ -17,7 +17,7 @@ const ok=(c,n)=>{ if(c){pass++;console.log('  PASS',n);} else {fail++;console.lo
   d.getElementById('theme-toggle').click();
   ok(d.documentElement.getAttribute('data-theme') === 'dark', 'home: click switches to dark');
   ok(dom.window.localStorage.getItem('td-theme') === 'dark', 'home: dark choice saved');
-  ok(d.getElementById('theme-toggle').textContent.includes('☀'), 'home: toggle icon becomes sun in dark');
+  ok(!!d.querySelector('#theme-toggle .ic-sun') && !!d.querySelector('#theme-toggle .ic-moon'), 'home: toggle carries sun + moon SVG icons');
   d.getElementById('theme-toggle').click();
   ok(d.documentElement.getAttribute('data-theme') === 'light', 'home: second click back to light');
   ok(dom.window.localStorage.getItem('td-theme') === 'light', 'home: light choice saved');
@@ -29,7 +29,7 @@ const ok=(c,n)=>{ if(c){pass++;console.log('  PASS',n);} else {fail++;console.lo
     beforeParse(window){ try{ window.localStorage.setItem('td-theme','dark'); }catch(e){} } });
   await new Promise(r=>{ if(dom.window.document.readyState==='complete') r(); else dom.window.addEventListener('load', r); });
   ok(dom.window.document.documentElement.getAttribute('data-theme') === 'dark', 'qr page: saved dark applied on load');
-  ok(dom.window.document.getElementById('theme-toggle').textContent.includes('☀'), 'qr page: toggle shows sun when dark');
+  ok(!!dom.window.document.querySelector('#theme-toggle .ic-sun') && !!dom.window.document.querySelector('#theme-toggle .ic-moon'), 'qr page: toggle carries sun + moon SVG icons');
   dom.window.close();
 }
 console.log(`THEME TOTAL: ${pass} passed, ${fail} failed`);
