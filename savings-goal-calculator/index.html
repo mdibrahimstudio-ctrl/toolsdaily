@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings Goal Calculator — Reach Your Savings Goal — ToolsDaily</title>
+<meta name="description" content="Free savings goal calculator: enter your goal, current savings, monthly deposit and interest rate to find out how many months until you reach your goal — with a year-by-year plan you can download as CSV.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<style>
+.year-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
+.year-table th,.year-table td{padding:.45rem .5rem;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.year-table th{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.year-table th:first-child,.year-table td:first-child{text-align:left}
+.year-table td{font-family:var(--font-mono);font-size:.85rem}
+.table-wrap{overflow-x:auto}
+.target-info{margin-top:.5rem}
+</style>
+<link rel="canonical" href="https://toolsdaily.vercel.app/savings-goal-calculator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Savings Goal Calculator — Reach Your Savings Goal — ToolsDaily">
+<meta property="og:description" content="Free savings goal calculator: enter your goal, current savings, monthly deposit and interest rate to find out how many months until you reach your goal — with a year-by-year plan you can download as CSV.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/savings-goal-calculator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Savings Goal Calculator — Reach Your Savings Goal — ToolsDaily">
+<meta name="twitter:description" content="Free savings goal calculator: enter your goal, current savings, monthly deposit and interest rate to find out how many months until you reach your goal — with a year-by-year plan you can download as CSV.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Savings Goal Calculator",
+    "url": "https://toolsdaily.vercel.app/savings-goal-calculator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free savings goal calculator: enter your goal, current savings, monthly deposit and interest rate to find out how many months until you reach your goal — with a year-by-year plan you can download as CSV. Runs entirely in your browser."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the savings goal calculator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It simulates your savings month by month: each month your balance earns interest at one twelfth of the annual rate, then your monthly deposit is added. It counts the months until the balance reaches your goal, and builds a year-by-year table of deposits, interest and balance along the way."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I never reach my goal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your monthly deposit is $0 and your interest rate is 0%, your balance never grows, so the goal is never reached. The calculator says so plainly and shows a 50-year projection instead. Raise your monthly deposit, find a higher interest rate, or lower your goal to reach it sooner."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The calculation happens entirely in your browser — your amounts never leave your device and nothing is stored or sent to a server."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Calculators · No. 91</p></div>
+<h1 class="rise rise-1">Savings Goal Calculator</h1>
+<p class="lead rise rise-2">Set a savings goal and find out exactly when you will reach it — how many months, what you will have deposited, and how much interest you will earn along the way.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div class="row">
+    <div><label for="goal">Savings goal ($)</label><input type="number" id="goal" min="0" step="any" value="10000"></div>
+    <div><label for="current">Current savings ($)</label><input type="number" id="current" min="0" step="any" value="2000"></div>
+  </div>
+  <div class="row">
+    <div><label for="deposit">Monthly deposit ($)</label><input type="number" id="deposit" min="0" step="any" value="500"></div>
+    <div><label for="rate">Annual interest rate (%)</label><input type="number" id="rate" min="0" max="100" step="any" value="6"></div>
+    <div><label for="target-date">Target date (optional)</label><input type="date" id="target-date"></div>
+  </div>
+  <p><button id="calc" type="button">Calculate</button></p>
+  <p class="msg" id="msg"></p>
+  <p class="msg target-info" id="target-info" aria-live="polite"></p>
+  <div class="stats" id="results">
+    <div class="stat"><b id="r-months">–</b><span>Months to goal</span></div>
+    <div class="stat"><b id="r-date">–</b><span>Projected finish date</span></div>
+    <div class="stat"><b id="r-deposits">–</b><span>Total deposits</span></div>
+    <div class="stat"><b id="r-interest">–</b><span>Interest earned</span></div>
+    <div class="stat"><b id="r-balance">–</b><span>Final balance</span></div>
+  </div>
+  <h3>Year-by-year plan</h3>
+  <div class="table-wrap">
+  <table id="year-table" class="year-table">
+    <thead><tr><th>Year</th><th>Months</th><th>Deposits</th><th>Interest</th><th>Balance</th></tr></thead>
+    <tbody id="year-body"></tbody>
+  </table>
+  </div>
+  <p><button id="download" type="button" class="secondary">Download plan (.csv)</button></p>
+  <a id="dl" class="hidden" href="#" download="savings-plan.csv">Download</a>
+</div>
+<script>
+(function(){
+  var MAX_MONTHS = 600; // 50-year cap: the simulation never loops forever.
+  function round2(x){ return Math.round(x * 100) / 100; }
+  function fmt(x){ return '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function isoDate(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function fmtDate(iso){
+    if (!iso) return '–';
+    var p = iso.split('-');
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return Number(p[2]) + ' ' + months[Number(p[1]) - 1] + ' ' + p[0];
+  }
+  function parseDate(str){
+    if (!str) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (d.getFullYear() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[3])) return null;
+    return d;
+  }
+  // Whole calendar months from `from` to `to` (a partial final month does not count).
+  function monthsBetween(from, to){
+    var n = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+    if (to.getDate() < from.getDate()) n -= 1;
+    return n;
+  }
+  // Simulate month by month: B(n+1) = B(n) * (1 + annualRate/1200) + deposit.
+  // Balances are rounded to cents only when recorded (year ends / final), so the
+  // result matches the formula exactly instead of drifting a cent per month.
+  function simulate(current, deposit, monthlyRate, months){
+    var balance = current;
+    for (var i = 0; i < months; i++) balance = balance * (1 + monthlyRate) + deposit;
+    return balance;
+  }
+  function calc(opts){
+    opts = opts || {};
+    var goal = Number(opts.goal), current = Number(opts.current),
+        deposit = Number(opts.deposit), annualRate = Number(opts.annualRate);
+    if (!isFinite(goal) || goal <= 0) return { error: 'Savings goal must be more than $0.' };
+    if (!isFinite(current) || current < 0) return { error: 'Current savings must be $0 or more.' };
+    if (!isFinite(deposit) || deposit < 0) return { error: 'Monthly deposit must be $0 or more.' };
+    if (!isFinite(annualRate) || annualRate < 0 || annualRate > 100) return { error: 'Annual interest rate must be between 0% and 100%.' };
+    var today = opts.today ? parseDate(opts.today) : new Date();
+    if (opts.today && !today) return { error: 'Today is not a valid date.' };
+    today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var target = null, monthsToTarget = null;
+    if (opts.targetDate) {
+      target = parseDate(opts.targetDate);
+      if (!target) return { error: 'Target date is not a valid date.' };
+      if (target < today) return { error: 'Target date must be today or in the future.' };
+      monthsToTarget = monthsBetween(today, target);
+    }
+    var monthlyRate = annualRate / 100 / 12;
+    // Already at the goal: 0 months, nothing more to deposit.
+    if (current >= goal) {
+      var done = { reached: true, months: 0, finishDate: isoDate(today),
+        totalDeposits: 0, interest: 0, finalBalance: round2(current), yearly: [] };
+      if (target) done.target = { monthsToTarget: monthsToTarget, balanceAtTarget: round2(current), onTrack: true, shortfall: 0 };
+      return done;
+    }
+    var balance = current, months = 0, yearly = [];
+    var yearStart = current, yearDeposits = 0;
+    while (balance < goal && months < MAX_MONTHS) {
+      months++;
+      balance = balance * (1 + monthlyRate) + deposit;
+      yearDeposits += deposit;
+      if (months % 12 === 0 || balance >= goal) {
+        var end = round2(balance);
+        yearly.push({ year: Math.ceil(months / 12), months: months % 12 === 0 ? 12 : months % 12,
+          deposits: round2(yearDeposits), interest: round2(end - yearStart - yearDeposits), balance: end });
+        yearStart = end;
+        yearDeposits = 0;
+      }
+    }
+    var reached = balance >= goal;
+    var finalBalance = round2(balance);
+    var totalDeposits = round2(deposit * months);
+    var result = {
+      reached: reached,
+      months: reached ? months : null,
+      finishDate: reached ? isoDate(new Date(today.getFullYear(), today.getMonth() + months, today.getDate())) : null,
+      totalDeposits: totalDeposits,
+      interest: round2(finalBalance - current - totalDeposits),
+      finalBalance: finalBalance,
+      yearly: yearly
+    };
+    if (target) {
+      var atTarget = round2(simulate(current, deposit, monthlyRate, monthsToTarget));
+      result.target = { monthsToTarget: monthsToTarget, balanceAtTarget: atTarget,
+        onTrack: atTarget >= goal, shortfall: round2(Math.max(0, goal - atTarget)) };
+    }
+    return result;
+  }
+  function buildCSV(result){
+    var lines = ['Year,Months,Deposits,Interest,Balance'];
+    result.yearly.forEach(function(row){
+      lines.push(row.year + ',' + row.months + ',' + row.deposits.toFixed(2) + ',' + row.interest.toFixed(2) + ',' + row.balance.toFixed(2));
+    });
+    return lines.join('\n');
+  }
+  window.TD_savings = { calc: calc, buildCSV: buildCSV, fmt: fmt, round2: round2,
+    monthsBetween: monthsBetween, fmtDate: fmtDate, isoDate: isoDate, parseDate: parseDate, MAX_MONTHS: MAX_MONTHS };
+  var msgEl = document.getElementById('msg');
+  var targetEl = document.getElementById('target-info');
+  function showMsg(text, kind){ msgEl.textContent = text; msgEl.className = 'msg ' + (kind || ''); }
+  function clearResults(){
+    document.getElementById('r-months').textContent = '–';
+    document.getElementById('r-date').textContent = '–';
+    document.getElementById('r-deposits').textContent = '–';
+    document.getElementById('r-interest').textContent = '–';
+    document.getElementById('r-balance').textContent = '–';
+    document.getElementById('year-body').innerHTML = '';
+    targetEl.textContent = '';
+  }
+  function readInputs(){
+    return {
+      goal: document.getElementById('goal').value === '' ? NaN : parseFloat(document.getElementById('goal').value),
+      current: document.getElementById('current').value === '' ? NaN : parseFloat(document.getElementById('current').value),
+      deposit: document.getElementById('deposit').value === '' ? NaN : parseFloat(document.getElementById('deposit').value),
+      annualRate: document.getElementById('rate').value === '' ? NaN : parseFloat(document.getElementById('rate').value),
+      targetDate: document.getElementById('target-date').value
+    };
+  }
+  function currentResult(){
+    return calc(readInputs());
+  }
+  function render(){
+    var r = currentResult();
+    if (r.error) {
+      clearResults();
+      showMsg(r.error, 'err');
+      return null;
+    }
+    if (!r.reached) {
+      document.getElementById('r-months').textContent = 'Not reached in 50 years';
+      document.getElementById('r-date').textContent = '–';
+      document.getElementById('r-deposits').textContent = fmt(r.totalDeposits);
+      document.getElementById('r-interest').textContent = fmt(r.interest);
+      document.getElementById('r-balance').textContent = fmt(r.finalBalance);
+      showMsg('With these settings you will not reach your goal within 50 years — the table below shows the 50-year projection. Raise your monthly deposit or interest rate, or lower your goal.', 'err');
+    } else if (r.months === 0) {
+      document.getElementById('r-months').textContent = '0 months — already there';
+      document.getElementById('r-date').textContent = fmtDate(r.finishDate);
+      document.getElementById('r-deposits').textContent = fmt(0);
+      document.getElementById('r-interest').textContent = fmt(0);
+      document.getElementById('r-balance').textContent = fmt(r.finalBalance);
+      showMsg('You have already reached your goal.', 'ok');
+    } else {
+      document.getElementById('r-months').textContent = r.months + (r.months === 1 ? ' month' : ' months');
+      document.getElementById('r-date').textContent = fmtDate(r.finishDate);
+      document.getElementById('r-deposits').textContent = fmt(r.totalDeposits);
+      document.getElementById('r-interest').textContent = fmt(r.interest);
+      document.getElementById('r-balance').textContent = fmt(r.finalBalance);
+      showMsg('', '');
+    }
+    if (r.target) {
+      var t = r.target;
+      var label = 'By ' + fmtDate(readInputs().targetDate) + ' (' + t.monthsToTarget + (t.monthsToTarget === 1 ? ' month' : ' months') + ') your balance would be ' + fmt(t.balanceAtTarget) + ' — ';
+      label += t.onTrack ? 'on track to reach your goal.' : 'short by ' + fmt(t.shortfall) + '.';
+      targetEl.textContent = label;
+    } else {
+      targetEl.textContent = '';
+    }
+    var body = document.getElementById('year-body');
+    body.innerHTML = '';
+    r.yearly.forEach(function(row){
+      var tr = document.createElement('tr');
+      [String(row.year), String(row.months), fmt(row.deposits), fmt(row.interest), fmt(row.balance)].forEach(function(v){
+        var td = document.createElement('td');
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    return r;
+  }
+  ['goal', 'current', 'deposit', 'rate', 'target-date'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', render);
+    document.getElementById(id).addEventListener('change', render);
+  });
+  document.getElementById('calc').addEventListener('click', render);
+  document.getElementById('download').addEventListener('click', function(){
+    var r = currentResult();
+    if (r.error) { showMsg('Nothing to download yet — ' + r.error, 'err'); return; }
+    if (!r.yearly.length) { showMsg('Nothing to download yet — you have already reached your goal, so there is no plan to save.', 'err'); return; }
+    var blob = new Blob([buildCSV(r)], { type: 'text/csv;charset=utf-8' });
+    var dl = document.getElementById('dl');
+    dl.href = URL.createObjectURL(blob);
+    dl.download = 'savings-plan.csv';
+    dl.click();
+    showMsg('Downloaded savings-plan.csv.', 'ok');
+  });
+  render();
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Enter your savings goal, how much you have saved so far, how much you will add each month, and the annual interest rate your savings earn.</li>
+    <li>Optionally pick a target date to check whether you will reach your goal by then — and by how much you would be short if not.</li>
+    <li>Your months to goal, finish date, total deposits and interest earned update instantly. Download the full year-by-year plan as a .csv file.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>How does the savings goal calculator work?</summary><p>It simulates your savings month by month: each month your balance earns interest at one twelfth of the annual rate, then your monthly deposit is added. It counts the months until the balance reaches your goal, and builds a year-by-year table of deposits, interest and balance along the way.</p></details>
+  <details><summary>What if I never reach my goal?</summary><p>If your monthly deposit is $0 and your interest rate is 0%, your balance never grows, so the goal is never reached. The calculator says so plainly and shows a 50-year projection instead. Raise your monthly deposit, find a higher interest rate, or lower your goal to reach it sooner.</p></details>
+  <details><summary>Is my data sent anywhere?</summary><p>No. The calculation happens entirely in your browser — your amounts never leave your device and nothing is stored or sent to a server.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../compound-interest-calculator/">Compound Interest Calculator</a></li>
+        <li><a href="../emi-calculator/">EMI Calculator</a></li>
+        <li><a href="../loan-calculator/">Loan Calculator</a></li>
+        <li><a href="../mortgage-calculator/">Mortgage Calculator</a></li>
+        <li><a href="../percentage-calculator/">% Percentage Calculator</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+      <a href="../feedback/">Feedback</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>93 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
