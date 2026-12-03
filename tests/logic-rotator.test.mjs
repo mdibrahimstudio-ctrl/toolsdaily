@@ -96,7 +96,7 @@ console.log('ROTATOR STATIC');
   const related = ['image-cropper', 'image-resizer', 'image-compressor', 'image-converter', 'image-synthid-remover'];
   ok((nav.match(/<li>/g) || []).length === related.length, 'rotator: More-tools nav has exactly 5 links');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'rotator: More-tools nav links the 5 related tools');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'rotator: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'rotator: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'rotator: no emoji anywhere on the page');
   // Both download buttons visible from page load, with their hidden anchors.
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]

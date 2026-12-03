@@ -79,7 +79,7 @@ console.log('TEXTDIFF STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'textdiff: More-tools nav links the 5 related tools');
   ok(nav.indexOf('word-counter') < nav.indexOf('remove-duplicate-lines') && nav.indexOf('remove-duplicate-lines') < nav.indexOf('text-case-converter') && nav.indexOf('text-case-converter') < nav.indexOf('word-frequency-counter') && nav.indexOf('word-frequency-counter') < nav.indexOf('json-formatter'), 'textdiff: More-tools nav links are in the required order');
   ok(nav.includes('>Word Counter<') && nav.includes('>Remove Duplicate Lines<') && nav.includes('>Text Case Converter<') && nav.includes('>Word Frequency Counter<') && nav.includes('>JSON Formatter<'), 'textdiff: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'textdiff: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'textdiff: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'textdiff: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
