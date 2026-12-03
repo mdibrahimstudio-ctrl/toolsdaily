@@ -91,7 +91,7 @@ console.log('PALETTE STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'palette: More-tools nav links the 5 related tools');
   ok(related.every((s, i) => i === 0 || nav.indexOf(related[i - 1]) < nav.indexOf(s)), 'palette: More-tools nav links are in the required order');
   ok(nav.includes('>Color Converter<') && nav.includes('>Fancy Text Generator<') && nav.includes('>Image Compressor<') && nav.includes('>Random Number Generator<') && nav.includes('>Username Generator<'), 'palette: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'palette: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'palette: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'palette: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
@@ -234,7 +234,7 @@ console.log('HOME CARD COUNT');
 {
   const { dom } = await loadPage('');
   const cards = dom.window.document.querySelectorAll('.tool-card');
-  ok(cards.length === 88, `home: homepage has exactly 88 tool cards (${cards.length})`);
+  ok(cards.length === 93, `home: homepage has exactly 93 tool cards (${cards.length})`);
   dom.window.close();
 }
 

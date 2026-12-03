@@ -122,7 +122,7 @@ console.log('MEME STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'meme: More-tools nav links the 5 related tools');
   ok(nav.indexOf('image-resizer') < nav.indexOf('image-compressor') && nav.indexOf('image-compressor') < nav.indexOf('image-converter') && nav.indexOf('image-converter') < nav.indexOf('image-synthid-remover') && nav.indexOf('image-synthid-remover') < nav.indexOf('background-remover'), 'meme: More-tools nav links are in the required order');
   ok(nav.includes('>Image Resizer<') && nav.includes('>Image Compressor<') && nav.includes('>Image Converter<') && nav.includes('>Image SynthID Remover<') && nav.includes('>AI Background Remover<'), 'meme: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'meme: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'meme: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'meme: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
