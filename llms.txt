@@ -11,6 +11,7 @@
 
 - [Add Page Numbers](https://toolsdaily.vercel.app/add-page-numbers/): Free page number adder: stamp "Page N of M" on every page of a PDF, with your choice of format, position and start page.
 - [Age Calculator](https://toolsdaily.vercel.app/age-calculator/): Free age calculator: find your exact age in years, months and days, total days and weeks lived, and days until your next birthday.
+- [Average Calculator](https://toolsdaily.vercel.app/average-calculator/): Free average calculator: paste a list of numbers and instantly get the mean, median, mode, range and sample standard deviation.
 - [AI Audio Transcriber](https://toolsdaily.vercel.app/audio-transcriber/): Free AI audio transcriber: turn voice memos, interviews and podcasts into text, then download .txt or .srt.
 - [AI Background Remover](https://toolsdaily.vercel.app/background-remover/): Free AI background remover: cut out any photo's background in seconds and download a transparent PNG.
 - [Base64 Encoder / Decoder](https://toolsdaily.vercel.app/base64-encoder-decoder/): Free Base64 encoder and decoder that runs in your browser: encode text or any file to Base64, or decode Base64 back to text or a downloadable file.
@@ -34,6 +35,7 @@
 - [Favicon Generator](https://toolsdaily.vercel.app/favicon-generator/): Free favicon generator: turn any image into a favicon set — 16, 32, 48 and 180px PNGs plus a real .ico file, all in your browser.
 - [Fancy Text Generator](https://toolsdaily.vercel.app/fancy-text-generator/): Free fancy text generator: turn plain text into bold, italic, script, fraktur, circled, fullwidth and 12 more stylish Unicode fonts for Instagram, TikTok and gaming bios — copy any style in one click.
 - [GPA Calculator](https://toolsdaily.vercel.app/gpa-calculator/): Free GPA calculator: work out your GPA on a 4.0 scale from course grades and credit hours, and find the GPA you need to hit your target.
+- [Grade Calculator](https://toolsdaily.vercel.app/grade-calculator/): Free grade calculator: work out your weighted average and letter grade from assignments, or find the minimum final exam score you need to reach your target grade.
 - [Fraction Calculator](https://toolsdaily.vercel.app/fraction-calculator/): Free fraction calculator: add, subtract, multiply and divide fractions — auto-simplified with decimal output and step-by-step working.
 - [Gold Weight Converter](https://toolsdaily.vercel.app/gold-weight-converter/): Free gold weight converter: convert between tola, bhori, masha, ratti, grams, kilograms and troy ounces.
 - [Hash Generator](https://toolsdaily.vercel.app/hash-generator/): Free hash generator: generate MD5, SHA-1, SHA-256 and SHA-512 hashes for text or an uploaded file, entirely in your browser.
@@ -75,9 +77,11 @@
 - [Remove Duplicate Lines](https://toolsdaily.vercel.app/remove-duplicate-lines/): Free duplicate line remover: paste text, remove duplicate lines while keeping the original order, with case-insensitive, trim and sort options.
 - [Roman Numeral Converter](https://toolsdaily.vercel.app/roman-numeral-converter/): Free Roman numeral converter: convert numbers to Roman numerals and back — 1 to 3999, with validation.
 - [Salary & Hourly Pay Calculator](https://toolsdaily.vercel.app/salary-pay-calculator/): Free salary and hourly pay calculator: convert pay between hourly, weekly, biweekly, monthly and annual, with time-and-a-half overtime.
+- [Savings Goal Calculator](https://toolsdaily.vercel.app/savings-goal-calculator/): Free savings goal calculator: enter your goal, current savings, monthly deposit and interest rate to find out how many months until you reach your goal, with a year-by-year plan you can download as CSV.
 - [Scientific Calculator](https://toolsdaily.vercel.app/scientific-calculator/): Free scientific calculator: trig, logs, powers, roots and pi/e — with a full keypad and calculation history.
 - [Sign PDF](https://toolsdaily.vercel.app/sign-pdf/): Free PDF signer: draw, type or upload a signature and stamp it onto any pages of a PDF.
 - [Slug Generator](https://toolsdaily.vercel.app/slug-generator/): Free slug generator: turn any title into a clean URL slug, with separator, lowercase and stop-word options and a bulk mode.
+- [Sleep Calculator](https://toolsdaily.vercel.app/sleep-calculator/): Free sleep calculator based on 90-minute sleep cycles: pick your wake-up time to get the best bedtimes, or enter your bedtime to get the best times to wake up.
 - [Stopwatch & Countdown Timer](https://toolsdaily.vercel.app/stopwatch-countdown-timer/): Free online stopwatch with lap times and a countdown timer with presets and an alarm, right in your browser.
 - [Text Case Converter](https://toolsdaily.vercel.app/text-case-converter/): Free text case converter: change text to UPPERCASE, lowercase, Title Case, Sentence case, alternating case, or reverse it.
 - [Text Diff Checker](https://toolsdaily.vercel.app/text-diff-checker/): Free text diff checker: compare two texts side by side — added and removed words and lines, highlighted, with a downloadable summary.
@@ -96,9 +100,10 @@
 - [Watermark PDF](https://toolsdaily.vercel.app/watermark-pdf/): Free PDF watermarker: stamp a text or image watermark on any pages of a PDF, with opacity and angle controls.
 - [Word Counter](https://toolsdaily.vercel.app/word-counter/): Free word counter: count words, characters, sentences and paragraphs, and estimate reading time.
 - [Word Frequency Counter](https://toolsdaily.vercel.app/word-frequency-counter/): Free word frequency counter: count how often each word appears in your text, with percentages, a top-N limit and a downloadable list.
+- [Working Days Calculator](https://toolsdaily.vercel.app/working-days-calculator/): Free working days calculator: count business days between two dates, excluding weekends and holidays, or add and subtract working days from a date.
 - [Zakat Calculator](https://toolsdaily.vercel.app/zakat-calculator/): Free zakat calculator: work out the 2.5% zakat on your cash, gold, silver and business assets, with a nisab check.
 
 ## Site
 
-- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 88 free tools by category, with live search.
+- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 93 free tools by category, with live search.
 - [Feedback](https://toolsdaily.vercel.app/feedback/): suggest a new tool or report a problem with one — we read every message.
