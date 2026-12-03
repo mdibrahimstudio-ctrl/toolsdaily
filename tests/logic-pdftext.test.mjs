@@ -119,7 +119,7 @@ console.log('PDFTEXT STATIC');
   ok((nav.match(/<li>/g) || []).length === related.length, 'pdftext: More-tools nav has exactly 5 links');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'pdftext: More-tools nav links the 5 related tools');
   ok(nav.includes('>OCR PDF<') && nav.includes('>PDF to Word<') && nav.includes('>PDF Merge<') && nav.includes('>PDF Split<') && nav.includes('>PDF to JPG/PNG<'), 'pdftext: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'pdftext: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'pdftext: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'pdftext: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));

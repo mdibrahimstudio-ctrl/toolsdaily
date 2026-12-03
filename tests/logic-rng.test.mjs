@@ -61,12 +61,12 @@ console.log('RNG STATIC');
   const related = ['password-generator', 'uuid-generator', 'qr-generator', 'lorem-ipsum-generator', 'dice-roller-coin-flip', 'username-generator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'rng: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 90, 'sitemap.xml has 90 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 95, 'sitemap.xml has 95 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/random-number-generator/'), 'sitemap includes random-number-generator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 88, 'home has exactly 88 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 93, 'home has exactly 93 tool cards');
   ok(home.includes('/random-number-generator/'), 'home cards + nav include random-number-generator');
-  ok(home.includes('Eighty-eight handy tools'), 'home lead says Eighty-eight tools');
+  ok(home.includes('Ninety-three handy tools'), 'home lead says Ninety-three tools');
 }
 
 console.log('RNG CORE');

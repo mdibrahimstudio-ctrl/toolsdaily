@@ -115,7 +115,7 @@ console.log('PHOTOFILTERS STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'photofilters: More-tools nav links the 5 related tools');
   ok(nav.indexOf('image-compressor') < nav.indexOf('image-resizer') && nav.indexOf('image-resizer') < nav.indexOf('image-cropper') && nav.indexOf('image-cropper') < nav.indexOf('image-converter') && nav.indexOf('image-converter') < nav.indexOf('image-synthid-remover'), 'photofilters: More-tools nav links are in the required order');
   ok(nav.includes('>Image Compressor<') && nav.includes('>Image Resizer<') && nav.includes('>Image Cropper<') && nav.includes('>Image Converter<') && nav.includes('>Image SynthID Remover<'), 'photofilters: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'photofilters: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'photofilters: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'photofilters: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download (PNG|JPG)/i.test(m[1]));

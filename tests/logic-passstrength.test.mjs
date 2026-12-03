@@ -79,7 +79,7 @@ console.log('PASSSTRENGTH STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'ps: More-tools nav links the 5 related tools');
   ok(nav.indexOf('password-generator') < nav.indexOf('uuid-generator') && nav.indexOf('uuid-generator') < nav.indexOf('hash-generator') && nav.indexOf('hash-generator') < nav.indexOf('username-generator') && nav.indexOf('username-generator') < nav.indexOf('random-number-generator'), 'ps: More-tools nav links are in the required order');
   ok(nav.includes('>Password Generator<') && nav.includes('>UUID Generator<') && nav.includes('>Hash Generator<') && nav.includes('>Username Generator<') && nav.includes('>Random Number Generator<'), 'ps: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'ps: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'ps: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html.replace(/✓/g, '').replace(/✗/g, '')), 'ps: no emoji anywhere on the page (typographic check/cross marks allowed)');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
