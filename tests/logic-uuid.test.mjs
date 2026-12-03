@@ -61,12 +61,12 @@ console.log('UUID STATIC');
   const related = ['password-generator', 'random-number-generator', 'qr-generator', 'json-formatter', 'dice-roller-coin-flip', 'username-generator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'uuid: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 90, 'sitemap.xml has 90 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 95, 'sitemap.xml has 95 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/uuid-generator/'), 'sitemap includes uuid-generator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 88, 'home has exactly 88 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 93, 'home has exactly 93 tool cards');
   ok(home.includes('/uuid-generator/'), 'home cards + nav include uuid-generator');
-  ok(home.includes('Eighty-eight handy tools'), 'home lead says Eighty-eight tools');
+  ok(home.includes('Ninety-three handy tools'), 'home lead says Ninety-three tools');
 }
 
 console.log('UUID CORE');
