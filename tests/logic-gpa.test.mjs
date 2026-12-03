@@ -61,17 +61,17 @@ console.log('GPA STATIC');
   const related = ['percentage-calculator', 'bmi-calculator', 'age-calculator', 'emi-calculator', 'date-difference-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'gpa: More-tools nav links exactly its 5 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 90, 'sitemap.xml has 90 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 95, 'sitemap.xml has 95 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/gpa-calculator/'), 'sitemap includes gpa-calculator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 88, 'home has exactly 88 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 93, 'home has exactly 93 tool cards');
   ok(home.includes('/gpa-calculator/'), 'home cards + nav include gpa-calculator');
-  ok(home.includes('Eighty-eight handy tools'), 'home lead says Eighty-eight tools');
-  ok(home.includes('Calculators <span class="n">22</span>'), 'home Calculators chip says 22');
+  ok(home.includes('Ninety-three handy tools'), 'home lead says Ninety-three tools');
+  ok(home.includes('Calculators <span class="n">27</span>'), 'home Calculators chip says 22');
   const calcSec = home.match(/<section class="cat" id="calculators"[\s\S]*?<\/section>/)[0];
-  ok(calcSec.includes('<span class="cat-n">22 tools</span>'), 'home Calculators section says 22 tools');
+  ok(calcSec.includes('<span class="cat-n">27 tools</span>'), 'home Calculators section says 22 tools');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
-  ok(llms.includes('browse all 88 free tools'), 'llms.txt says 88 tools');
+  ok(llms.includes('browse all 93 free tools'), 'llms.txt says 93 tools');
   ok(llms.includes('https://toolsdaily.vercel.app/gpa-calculator/'), 'llms.txt lists gpa-calculator');
 }
 

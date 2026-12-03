@@ -95,7 +95,7 @@ console.log('GRADIENT STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'gradient: More-tools nav links the 5 related tools');
   ok(nav.indexOf('color-converter') < nav.indexOf('fancy-text-generator') && nav.indexOf('fancy-text-generator') < nav.indexOf('image-compressor') && nav.indexOf('image-compressor') < nav.indexOf('random-number-generator') && nav.indexOf('random-number-generator') < nav.indexOf('username-generator'), 'gradient: More-tools nav links are in the required order');
   ok(nav.includes('>Color Converter<') && nav.includes('>Fancy Text Generator<') && nav.includes('>Image Compressor<') && nav.includes('>Random Number Generator<') && nav.includes('>Username Generator<'), 'gradient: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'gradient: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'gradient: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'gradient: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
@@ -118,7 +118,7 @@ console.log('GRADIENT STATIC');
   // Homepage still has its current card count (the coordinator bumps it later).
   // One .card-no element per tool card on the homepage.
   const homeHtml = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((homeHtml.match(/class="card-no"/g) || []).length === 88, 'gradient: homepage has exactly 88 tool cards (current count)');
+  ok((homeHtml.match(/class="card-no"/g) || []).length === 93, 'gradient: homepage has exactly 93 tool cards (current count)');
 }
 
 console.log('GRADIENT CORE');
