@@ -61,10 +61,10 @@ console.log('DATEDIFF STATIC');
   const related = ['age-calculator', 'stopwatch-countdown-timer', 'percentage-calculator', 'bmi-calculator', 'emi-calculator', 'gpa-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'datediff: More-tools nav links exactly its 6 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 90, 'sitemap.xml has 90 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 95, 'sitemap.xml has 95 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/date-difference-calculator/'), 'sitemap includes date-difference-calculator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 88, 'home has exactly 88 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 93, 'home has exactly 93 tool cards');
   ok(home.includes('/date-difference-calculator/'), 'home cards + nav include date-difference-calculator');
 }
 

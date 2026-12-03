@@ -110,7 +110,7 @@ console.log('FAKEDATA STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'fakedata: More-tools nav links the 5 related tools');
   ok(nav.indexOf('username-generator') < nav.indexOf('uuid-generator') && nav.indexOf('uuid-generator') < nav.indexOf('random-number-generator') && nav.indexOf('random-number-generator') < nav.indexOf('lorem-ipsum-generator') && nav.indexOf('lorem-ipsum-generator') < nav.indexOf('password-generator'), 'fakedata: More-tools nav links are in the required order');
   ok(nav.includes('>Username Generator<') && nav.includes('>UUID Generator<') && nav.includes('>Random Number Generator<') && nav.includes('>Lorem Ipsum Generator<') && nav.includes('>Password Generator<'), 'fakedata: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'fakedata: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'fakedata: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'fakedata: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
@@ -126,7 +126,7 @@ console.log('FAKEDATA STATIC');
   ok(html.includes('value="csv"') && html.includes('value="txt"'), 'fakedata: format select offers CSV and plain text');
   // Homepage still has its current card count (the coordinator bumps it later).
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card/g) || []).length === 88, 'home: homepage has exactly 88 tool cards (current count)');
+  ok((home.match(/class="tool-card/g) || []).length === 93, 'home: homepage has exactly 93 tool cards (current count)');
 }
 
 console.log('FAKEDATA CORE');

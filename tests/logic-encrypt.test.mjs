@@ -13,7 +13,7 @@ const nodeCrypto = require('node:crypto');
 const BASE = process.env.TD_BASE || 'http://127.0.0.1:8800/';
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Current homepage card count (the coordinator bumps this when the batch lands).
-const HOME_CARD_COUNT = 88;
+const HOME_CARD_COUNT = 93;
 let pass = 0, fail = 0;
 function ok(cond, name) { if (cond) { pass++; console.log('  PASS', name); } else { fail++; console.log('  FAIL', name); } }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -88,7 +88,7 @@ console.log('ENCRYPT STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'encrypt: More-tools nav links the 5 related tools');
   ok(nav.indexOf('hash-generator') < nav.indexOf('base64-encoder-decoder') && nav.indexOf('base64-encoder-decoder') < nav.indexOf('password-generator') && nav.indexOf('password-generator') < nav.indexOf('password-strength-checker') && nav.indexOf('password-strength-checker') < nav.indexOf('jwt-decoder'), 'encrypt: More-tools nav links are in the required order');
   ok(nav.includes('>Hash Generator<') && nav.includes('>Base64 Encoder / Decoder<') && nav.includes('>Password Generator<') && nav.includes('>Password Strength Checker<') && nav.includes('>JWT Decoder<'), 'encrypt: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'encrypt: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'encrypt: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'encrypt: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));

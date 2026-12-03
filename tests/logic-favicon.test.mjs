@@ -137,7 +137,7 @@ console.log('FAVICON STATIC');
   ok((nav.match(/<li>/g) || []).length === related.length, 'favicon: More-tools nav has exactly 5 links');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'favicon: More-tools nav links the 5 related image tools');
   ok(nav.indexOf('image-resizer') < nav.indexOf('image-compressor') && nav.indexOf('image-compressor') < nav.indexOf('image-converter') && nav.indexOf('image-converter') < nav.indexOf('image-cropper') && nav.indexOf('image-cropper') < nav.indexOf('background-remover'), 'favicon: More-tools nav links are in the required order');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'favicon: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'favicon: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'favicon: no emoji anywhere on the page');
   ok(html.includes('id="download-zip"') && html.includes('Download favicon set (.zip)'), 'favicon: ZIP download button present');
   ok(html.includes('id="download-ico"') && html.includes('Download .ico'), 'favicon: ICO download button present');
