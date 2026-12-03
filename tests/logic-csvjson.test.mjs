@@ -89,7 +89,7 @@ console.log('CSVJSON STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'csvjson: More-tools nav links the 5 related tools');
   ok(nav.indexOf('json-formatter') < nav.indexOf('base64-encoder-decoder') && nav.indexOf('base64-encoder-decoder') < nav.indexOf('binary-text-converter') && nav.indexOf('binary-text-converter') < nav.indexOf('unit-converter') && nav.indexOf('unit-converter') < nav.indexOf('roman-numeral-converter'), 'csvjson: More-tools nav links are in the required order');
   ok(nav.includes('>JSON Formatter<') && nav.includes('>Base64 Encoder / Decoder<') && nav.includes('>Binary / Text Converter<') && nav.includes('>Unit Converter<') && nav.includes('>Roman Numeral Converter<'), 'csvjson: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>88 tools · New tools added regularly.</p>'), 'csvjson: footer says 88 tools');
+  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'csvjson: footer says 93 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'csvjson: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
