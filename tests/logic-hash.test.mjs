@@ -89,7 +89,7 @@ console.log('HASH STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'hash: More-tools nav links the 5 related tools');
   ok(nav.indexOf('base64-encoder-decoder') < nav.indexOf('password-generator') && nav.indexOf('password-generator') < nav.indexOf('jwt-decoder') && nav.indexOf('jwt-decoder') < nav.indexOf('uuid-generator') && nav.indexOf('uuid-generator') < nav.indexOf('json-formatter'), 'hash: More-tools nav links are in the required order');
   ok(nav.includes('>Base64 Encoder / Decoder<') && nav.includes('>Password Generator<') && nav.includes('>JWT Decoder<') && nav.includes('>UUID Generator<') && nav.includes('>JSON Formatter<'), 'hash: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'hash: footer says 93 tools');
+  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'hash: footer says 98 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'hash: no emoji anywhere on the page');
   for (const id of ['#input', '#generate', '#clear', '#download', '#dl', '#msg', '#hash-md5', '#hash-sha1', '#hash-sha256', '#hash-sha512', '#copy-md5', '#copy-sha1', '#copy-sha256', '#copy-sha512', '#file']) {
     ok(html.includes(`id="${id.slice(1)}"`), `hash: element ${id} present`);
