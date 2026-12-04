@@ -44,7 +44,7 @@ console.log('WORKINGDAYS STATIC');
   ok(html.includes('<p class="eyebrow">Calculators · No. 93</p>'), 'workingdays: eyebrow is Calculators · No. 89');
   ok(html.includes('<h1 class="rise rise-1">Working Days Calculator</h1>'), 'workingdays: h1 present');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(html), 'workingdays: no emoji anywhere in the page');
-  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'workingdays: footer counts 93 tools');
+  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'workingdays: footer counts 98 tools');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   const related = ['date-difference-calculator', 'age-calculator', 'countdown-to-date', 'percentage-calculator', 'bmi-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'workingdays: More-tools nav links exactly its 5 related tools');
