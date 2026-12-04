@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel Cost Calculator — Trip Fuel Cost &amp; Cost per km — ToolsDaily</title>
+<meta name="description" content="Free fuel cost calculator: enter your trip distance, fuel consumption and fuel price to see the total trip cost, fuel needed and cost per kilometre or mile. All in your browser.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/fuel-cost-calculator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fuel Cost Calculator — Trip Fuel Cost &amp; Cost per km — ToolsDaily">
+<meta property="og:description" content="Free fuel cost calculator: enter your trip distance, fuel consumption and fuel price to see the total trip cost, fuel needed and cost per kilometre or mile. All in your browser.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/fuel-cost-calculator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fuel Cost Calculator — Trip Fuel Cost &amp; Cost per km — ToolsDaily">
+<meta name="twitter:description" content="Free fuel cost calculator: enter your trip distance, fuel consumption and fuel price to see the total trip cost, fuel needed and cost per kilometre or mile. All in your browser.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Fuel Cost Calculator",
+    "url": "https://toolsdaily.vercel.app/fuel-cost-calculator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free fuel cost calculator: enter your trip distance, fuel consumption and fuel price to see the total trip cost, fuel needed and cost per kilometre or mile. All in your browser."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is the fuel cost calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In metric units, fuel needed is distance in km times consumption in litres per 100 km, divided by 100; total cost is fuel needed times the price per litre. In imperial units, fuel needed is distance in miles divided by miles per gallon; total cost is fuel needed times the price per gallon."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this calculator with any currency?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Amounts are shown with a $ sign by default, but the numbers work the same in any currency — just read the result in your own currency, for example euros, pounds or taka."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What fuel consumption should I enter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Enter the figure for your vehicle: litres per 100 km in metric mode, or miles per gallon in imperial mode. You can find it in your vehicle manual, on the dashboard display, or by dividing a known trip distance by the fuel you used."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Calculators · No. 98</p></div>
+<h1 class="rise rise-1">Fuel Cost Calculator</h1>
+<p class="lead rise rise-2">Work out what a trip will cost in fuel — enter your distance, consumption and fuel price to see the fuel needed, the total cost and the cost per kilometre or mile.</p>
+
+<div class="card rise rise-3" id="tool">
+  <label for="units">Units</label>
+  <select id="units">
+    <option value="metric" selected>Metric — km, L/100 km, price per litre</option>
+    <option value="imperial">Imperial — miles, MPG, price per gallon</option>
+  </select>
+  <div class="row">
+    <div><label for="distance" id="dist-label">Trip distance (km)</label><input type="number" id="distance" step="any" min="0" placeholder="e.g. 300"></div>
+    <div><label for="consumption" id="cons-label">Fuel consumption (L/100 km)</label><input type="number" id="consumption" step="any" min="0" placeholder="e.g. 8"></div>
+    <div><label for="price" id="price-label">Fuel price (per litre)</label><input type="number" id="price" step="any" min="0" placeholder="e.g. 1.50"></div>
+  </div>
+  <p><button id="calc" type="button">Calculate</button></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="stats hidden" id="results">
+    <div class="stat"><b id="r-fuel">–</b><span>Fuel needed</span></div>
+    <div class="stat"><b id="r-cost">–</b><span>Total trip cost</span></div>
+    <div class="stat"><b id="r-perunit">–</b><span id="perunit-label">Cost per km</span></div>
+    <div class="stat"><b id="r-per100">–</b><span id="per100-label">Cost per 100 km</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  function isPositive(n){ return typeof n === 'number' && isFinite(n) && n > 0; }
+  function fuelCost(distance, consumption, price, units){
+    if(!isPositive(distance) || !isPositive(consumption) || !isPositive(price)){
+      return { error: 'Please enter positive numbers for distance, fuel consumption and fuel price.' };
+    }
+    var fuel, fuelUnit, distUnit;
+    if(units === 'imperial'){
+      fuel = distance / consumption;
+      fuelUnit = 'gal';
+      distUnit = 'mi';
+    } else {
+      fuel = distance * consumption / 100;
+      fuelUnit = 'L';
+      distUnit = 'km';
+    }
+    var cost = fuel * price;
+    return {
+      fuel: fuel, fuelUnit: fuelUnit,
+      cost: cost,
+      perUnit: cost / distance,
+      per100: cost / distance * 100,
+      distUnit: distUnit
+    };
+  }
+  function money(n){ return '$' + n.toFixed(2); }
+  window.TD_fuelCost = { fuelCost: fuelCost };
+
+  // ---- DOM wiring ----
+  var $ = function(id){ return document.getElementById(id); };
+  function isMetric(){ return $('units').value !== 'imperial'; }
+  function updateLabels(){
+    var metric = isMetric();
+    $('dist-label').textContent = metric ? 'Trip distance (km)' : 'Trip distance (miles)';
+    $('cons-label').textContent = metric ? 'Fuel consumption (L/100 km)' : 'Fuel economy (MPG)';
+    $('price-label').textContent = metric ? 'Fuel price (per litre)' : 'Fuel price (per gallon)';
+    $('perunit-label').textContent = metric ? 'Cost per km' : 'Cost per mile';
+    $('per100-label').textContent = metric ? 'Cost per 100 km' : 'Cost per 100 miles';
+  }
+  $('units').addEventListener('change', function(){
+    updateLabels();
+    $('results').classList.add('hidden');
+    var msg = $('msg');
+    msg.textContent = ''; msg.className = 'msg';
+  });
+  $('calc').addEventListener('click', function(){
+    var msg = $('msg');
+    var units = isMetric() ? 'metric' : 'imperial';
+    var r = fuelCost(parseFloat($('distance').value), parseFloat($('consumption').value), parseFloat($('price').value), units);
+    if(r.error){ msg.textContent = r.error; msg.className = 'msg err'; $('results').classList.add('hidden'); return; }
+    msg.textContent = ''; msg.className = 'msg';
+    updateLabels();
+    $('r-fuel').textContent = r.fuel.toFixed(2) + ' ' + r.fuelUnit;
+    $('r-cost').textContent = money(r.cost);
+    $('r-perunit').textContent = money(r.perUnit) + '/' + r.distUnit;
+    $('r-per100').textContent = money(r.per100) + '/100 ' + r.distUnit;
+    $('results').classList.remove('hidden');
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Choose metric or imperial units, then enter your trip distance, fuel consumption and fuel price.</li>
+    <li>Press Calculate to see the fuel needed, the total trip cost and the cost per kilometre or mile.</li>
+    <li>Switch units any time to compare — the labels update to match the system you picked.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>How is the fuel cost calculated?</summary><p>In metric units, fuel needed is distance in km times consumption in litres per 100 km, divided by 100; total cost is fuel needed times the price per litre. In imperial units, fuel needed is distance in miles divided by miles per gallon; total cost is fuel needed times the price per gallon.</p></details>
+  <details><summary>Can I use this calculator with any currency?</summary><p>Yes. Amounts are shown with a $ sign by default, but the numbers work the same in any currency — just read the result in your own currency, for example euros, pounds or taka.</p></details>
+  <details><summary>What fuel consumption should I enter?</summary><p>Enter the figure for your vehicle: litres per 100 km in metric mode, or miles per gallon in imperial mode. You can find it in your vehicle manual, on the dashboard display, or by dividing a known trip distance by the fuel you used.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../emi-calculator/">EMI Calculator</a></li>
+        <li><a href="../loan-calculator/">Loan Calculator</a></li>
+        <li><a href="../percentage-calculator/">Percentage Calculator</a></li>
+        <li><a href="../unit-converter/">Unit Converter</a></li>
+        <li><a href="../discount-calculator/">Discount Calculator</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+      <a href="../feedback/">Feedback</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>98 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
