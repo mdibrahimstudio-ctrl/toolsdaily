@@ -61,7 +61,7 @@ console.log('GRADE STATIC');
     ok(JSON.stringify(visible) === JSON.stringify(schema), 'grade: FAQPage schema exactly matches the visible FAQs');
   }
   ok(html.includes('Calculators · No. 90'), 'grade: eyebrow Calculators No. 89');
-  ok(html.includes('93 tools'), 'grade: footer tool count 93');
+  ok(html.includes('98 tools'), 'grade: footer tool count 98');
   ok((html.match(/<h1/g) || []).length === 1, 'grade: exactly one h1');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(html), 'grade: no emoji anywhere');
   const ids = ['rows', 'add-row', 'mode-weighted', 'mode-final', 'cur-grade', 'final-weight', 'desired-grade', 'calc-final', 'results', 'r-average', 'r-letter', 'r-needed', 'download', 'msg'];
