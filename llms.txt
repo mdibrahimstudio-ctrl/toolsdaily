@@ -17,6 +17,7 @@
 - [Base64 Encoder / Decoder](https://toolsdaily.vercel.app/base64-encoder-decoder/): Free Base64 encoder and decoder that runs in your browser: encode text or any file to Base64, or decode Base64 back to text or a downloadable file.
 - [Binary / Text Converter](https://toolsdaily.vercel.app/binary-text-converter/): Free binary to text converter: turn text into binary code and decode binary back to text, with UTF-8 support, one-click copy and .txt download.
 - [BMI Calculator](https://toolsdaily.vercel.app/bmi-calculator/): Free BMI calculator: enter your height and weight to get your Body Mass Index, its category and the healthy weight range for your height.
+- [Body Fat Calculator](https://toolsdaily.vercel.app/body-fat-calculator/): Free body fat calculator using the US Navy method: enter your waist, neck, hip and height to get your body fat percentage, category and fat mass.
 - [Color Converter](https://toolsdaily.vercel.app/color-converter/): Free color converter: turn HEX colors into RGB, HSL and HSV values with one-click copy.
 - [Color Palette Generator](https://toolsdaily.vercel.app/color-palette-generator/): Free color palette generator: create harmonious color palettes in one click, lock the colors you love, copy HEX or RGB, and export as text.
 - [Compound Interest Calculator](https://toolsdaily.vercel.app/compound-interest-calculator/): Free compound interest calculator: see how savings grow with monthly contributions, a year-by-year table and a growth chart, plus a downloadable CSV schedule.
@@ -27,6 +28,7 @@
 - [Currency Converter](https://toolsdaily.vercel.app/currency-converter/): Free currency converter: convert between 150+ currencies with live exchange rates, with an offline fallback when you are not connected.
 - [Countdown to Date](https://toolsdaily.vercel.app/countdown-to-date/): Free countdown to date: count down the days, hours, minutes and seconds to any event date — with a live ticking display and a shareable link.
 - [Date Difference Calculator](https://toolsdaily.vercel.app/date-difference-calculator/): Free date difference calculator: find the days, weeks and calendar months between any two dates, including leap years, and add or subtract days from a date.
+- [Debt Payoff Calculator](https://toolsdaily.vercel.app/debt-payoff-calculator/): Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and a month-by-month payoff table, downloadable as CSV.
 - [Dice Roller & Coin Flip](https://toolsdaily.vercel.app/dice-roller-coin-flip/): Free dice roller and coin flip: roll d4, d6, d8, d10, d12 or d20 dice, up to 10 at once, with roll history — plus a coin flip with heads and tails totals.
 - [Discount Calculator](https://toolsdaily.vercel.app/discount-calculator/): Free discount calculator: work out the final price and your savings from any price, percent off and quantity.
 - [EMI Calculator](https://toolsdaily.vercel.app/emi-calculator/): Free EMI calculator: work out the monthly payment on any loan from the amount, interest rate and tenure, plus the total interest you'll pay back.
@@ -34,6 +36,7 @@
 - [Fake Data Generator](https://toolsdaily.vercel.app/fake-data-generator/): Free fake data generator: generate realistic names, emails, addresses, phone numbers and company details for testing, in bulk up to 100 rows.
 - [Favicon Generator](https://toolsdaily.vercel.app/favicon-generator/): Free favicon generator: turn any image into a favicon set — 16, 32, 48 and 180px PNGs plus a real .ico file, all in your browser.
 - [Fancy Text Generator](https://toolsdaily.vercel.app/fancy-text-generator/): Free fancy text generator: turn plain text into bold, italic, script, fraktur, circled, fullwidth and 12 more stylish Unicode fonts for Instagram, TikTok and gaming bios — copy any style in one click.
+- [Fuel Cost Calculator](https://toolsdaily.vercel.app/fuel-cost-calculator/): Free fuel cost calculator: enter your trip distance, fuel consumption and fuel price to see the total trip cost, fuel needed and cost per kilometre or mile.
 - [GPA Calculator](https://toolsdaily.vercel.app/gpa-calculator/): Free GPA calculator: work out your GPA on a 4.0 scale from course grades and credit hours, and find the GPA you need to hit your target.
 - [Grade Calculator](https://toolsdaily.vercel.app/grade-calculator/): Free grade calculator: work out your weighted average and letter grade from assignments, or find the minimum final exam score you need to reach your target grade.
 - [Fraction Calculator](https://toolsdaily.vercel.app/fraction-calculator/): Free fraction calculator: add, subtract, multiply and divide fractions — auto-simplified with decimal output and step-by-step working.
@@ -68,6 +71,7 @@
 - [Percentage Calculator](https://toolsdaily.vercel.app/percentage-calculator/): Free percentage calculator with three quick tools: find a percentage, what percentage one number is of another, and the percentage change between two numbers.
 - [Photo Filters Editor](https://toolsdaily.vercel.app/photo-filters-editor/): Free photo filters editor: adjust brightness, contrast, saturation, blur, grayscale, sepia and hue on any photo in your browser, then download it as PNG or JPG.
 - [Pregnancy Due Date Calculator](https://toolsdaily.vercel.app/pregnancy-due-date-calculator/): Free pregnancy due date calculator: find your estimated due date, trimester dates and weeks pregnant from your last period.
+- [Period & Ovulation Calculator](https://toolsdaily.vercel.app/period-ovulation-calculator/): Free period and ovulation calculator: find your next periods, fertile window and ovulation day from your last period and cycle length, with a monthly calendar view.
 - [Protect PDF](https://toolsdaily.vercel.app/protect-pdf/): Free PDF password protection: lock a PDF with AES-256 encryption, entirely in your browser.
 - [QR Code Generator](https://toolsdaily.vercel.app/qr-generator/): Free QR code generator: turn any text or URL into a QR code and download it as a PNG.
 - [QR Code Reader](https://toolsdaily.vercel.app/qr-reader/): Free QR code reader: upload a QR code image and decode its text or link instantly, right in your browser.
@@ -97,6 +101,7 @@
 - [Username Generator](https://toolsdaily.vercel.app/username-generator/): Free username generator: create unique usernames from a keyword and style — gamer, cool or professional — in bulk, with one-click copy and .txt download.
 - [UUID Generator](https://toolsdaily.vercel.app/uuid-generator/): Free UUID generator: create one or up to 1,000 unique IDs (UUID v4 random or v1 time-based) in any format, plus a UUID validator.
 - [VAT & Sales Tax Calculator](https://toolsdaily.vercel.app/vat-tax-calculator/): Free VAT and sales tax calculator: add tax to a net price or extract it from a gross price, with common rate presets.
+- [Water Intake Calculator](https://toolsdaily.vercel.app/water-intake-calculator/): Free water intake calculator: enter your weight, activity level and climate to find your daily water target in litres, glasses and fluid ounces.
 - [Watermark PDF](https://toolsdaily.vercel.app/watermark-pdf/): Free PDF watermarker: stamp a text or image watermark on any pages of a PDF, with opacity and angle controls.
 - [Word Counter](https://toolsdaily.vercel.app/word-counter/): Free word counter: count words, characters, sentences and paragraphs, and estimate reading time.
 - [Word Frequency Counter](https://toolsdaily.vercel.app/word-frequency-counter/): Free word frequency counter: count how often each word appears in your text, with percentages, a top-N limit and a downloadable list.
@@ -105,5 +110,5 @@
 
 ## Site
 
-- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 93 free tools by category, with live search.
+- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 98 free tools by category, with live search.
 - [Feedback](https://toolsdaily.vercel.app/feedback/): suggest a new tool or report a problem with one — we read every message.
