@@ -79,7 +79,7 @@ console.log('TIMEZONE STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'timezone: More-tools nav links the 5 related tools');
   ok(nav.indexOf('date-difference-calculator') < nav.indexOf('countdown-to-date') && nav.indexOf('countdown-to-date') < nav.indexOf('unix-timestamp-converter') && nav.indexOf('unix-timestamp-converter') < nav.indexOf('stopwatch-countdown-timer') && nav.indexOf('stopwatch-countdown-timer') < nav.indexOf('age-calculator'), 'timezone: More-tools nav links are in the required order');
   ok(nav.includes('>Date Difference Calculator<') && nav.includes('>Countdown to Date<') && nav.includes('>Unix Timestamp Converter<') && nav.includes('>Stopwatch &amp; Countdown Timer<') && nav.includes('>Age Calculator<'), 'timezone: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'timezone: footer says 93 tools');
+  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'timezone: footer says 98 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'timezone: no emoji anywhere on the page');
   for (const id of ['#tz-date', '#tz-time', '#tz-from', '#tz-to', '#convert', '#swap', '#reset', '#tz-result', '#tz-offsets', '#msg', '#world-clock']) {
     ok(html.includes(`id="${id.slice(1)}"`), `timezone: element ${id} present`);
