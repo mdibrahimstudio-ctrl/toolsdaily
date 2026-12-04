@@ -79,7 +79,7 @@ console.log('ROMAN STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'roman: More-tools nav links the 5 related tools');
   ok(nav.indexOf('unit-converter') < nav.indexOf('binary-text-converter') && nav.indexOf('binary-text-converter') < nav.indexOf('number-to-words-converter') && nav.indexOf('number-to-words-converter') < nav.indexOf('color-converter') && nav.indexOf('color-converter') < nav.indexOf('currency-converter'), 'roman: More-tools nav links are in the required order');
   ok(nav.includes('>Unit Converter<') && nav.includes('>Binary / Text Converter<') && nav.includes('>Number to Words Converter<') && nav.includes('>Color Converter<') && nav.includes('>Currency Converter<'), 'roman: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'roman: footer says 93 tools');
+  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'roman: footer says 98 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'roman: no emoji anywhere on the page');
   for (const id of ['#num', '#roman', '#to-roman', '#to-number', '#reset', '#copy', '#msg', '#r-result']) {
     ok(html.includes(`id="${id.slice(1)}"`), `roman: element ${id} present`);
