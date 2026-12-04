@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Payoff Calculator — Snowball &amp; Avalanche Debt Payoff Plan — ToolsDaily</title>
+<meta name="description" content="Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and a month-by-month payoff table. All in your browser.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/debt-payoff-calculator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Debt Payoff Calculator — Snowball &amp; Avalanche Debt Payoff Plan — ToolsDaily">
+<meta property="og:description" content="Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and a month-by-month payoff table. All in your browser.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/debt-payoff-calculator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Payoff Calculator — Snowball &amp; Avalanche Debt Payoff Plan — ToolsDaily">
+<meta name="twitter:description" content="Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and a month-by-month payoff table. All in your browser.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Debt Payoff Calculator",
+    "url": "https://toolsdaily.vercel.app/debt-payoff-calculator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and a month-by-month payoff table. All in your browser."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between snowball and avalanche?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Snowball pays off the smallest balance first, which clears debts quickly and keeps motivation high. Avalanche pays off the highest APR first, which usually costs less in total interest. This calculator shows both so you can compare."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does an extra monthly payment really help?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Even a small extra payment goes straight to the priority debt, so it cuts both the months to debt-free and the total interest. Try raising the extra payment and watch the payoff date move earlier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my debt information sent anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The calculator runs entirely in your browser. Your balances, interest rates and payments are never uploaded to a server."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Calculators · No. 94</p></div>
+<h1 class="rise rise-1">Debt Payoff Calculator</h1>
+<p class="lead rise rise-2">Compare snowball vs avalanche, see how many months until you are debt-free, and get a month-by-month payoff plan.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div id="debts">
+    <div class="row" id="debt-1">
+      <div><label for="name-1">Debt 1 — name</label><input type="text" id="name-1" value="Debt A"></div>
+      <div><label for="balance-1">Balance ($)</label><input type="number" id="balance-1" step="0.01" min="0" value="5000" placeholder="e.g. 5000"></div>
+      <div><label for="apr-1">APR (%)</label><input type="number" id="apr-1" step="0.01" min="0" value="20" placeholder="e.g. 20"></div>
+      <div><label for="min-1">Minimum monthly payment ($)</label><input type="number" id="min-1" step="0.01" min="0" value="100" placeholder="e.g. 100"></div>
+      <div><label aria-hidden="true">&nbsp;</label><button id="remove-1" type="button" class="secondary">Remove</button></div>
+    </div>
+    <div class="row" id="debt-2">
+      <div><label for="name-2">Debt 2 — name</label><input type="text" id="name-2" value="Debt B"></div>
+      <div><label for="balance-2">Balance ($)</label><input type="number" id="balance-2" step="0.01" min="0" value="2000" placeholder="e.g. 2000"></div>
+      <div><label for="apr-2">APR (%)</label><input type="number" id="apr-2" step="0.01" min="0" value="10" placeholder="e.g. 10"></div>
+      <div><label for="min-2">Minimum monthly payment ($)</label><input type="number" id="min-2" step="0.01" min="0" value="50" placeholder="e.g. 50"></div>
+      <div><label aria-hidden="true">&nbsp;</label><button id="remove-2" type="button" class="secondary">Remove</button></div>
+    </div>
+    <div class="row hidden" id="debt-3">
+      <div><label for="name-3">Debt 3 — name</label><input type="text" id="name-3" value="Debt C"></div>
+      <div><label for="balance-3">Balance ($)</label><input type="number" id="balance-3" step="0.01" min="0" value="1000" placeholder="e.g. 1000"></div>
+      <div><label for="apr-3">APR (%)</label><input type="number" id="apr-3" step="0.01" min="0" value="15" placeholder="e.g. 15"></div>
+      <div><label for="min-3">Minimum monthly payment ($)</label><input type="number" id="min-3" step="0.01" min="0" value="25" placeholder="e.g. 25"></div>
+      <div><label aria-hidden="true">&nbsp;</label><button id="remove-3" type="button" class="secondary">Remove</button></div>
+    </div>
+    <div class="row hidden" id="debt-4">
+      <div><label for="name-4">Debt 4 — name</label><input type="text" id="name-4" value="Debt D"></div>
+      <div><label for="balance-4">Balance ($)</label><input type="number" id="balance-4" step="0.01" min="0" value="1000" placeholder="e.g. 1000"></div>
+      <div><label for="apr-4">APR (%)</label><input type="number" id="apr-4" step="0.01" min="0" value="15" placeholder="e.g. 15"></div>
+      <div><label for="min-4">Minimum monthly payment ($)</label><input type="number" id="min-4" step="0.01" min="0" value="25" placeholder="e.g. 25"></div>
+      <div><label aria-hidden="true">&nbsp;</label><button id="remove-4" type="button" class="secondary">Remove</button></div>
+    </div>
+  </div>
+  <p><button id="add-debt" type="button" class="secondary">Add a debt</button></p>
+  <div class="row">
+    <div><label for="extra">Extra monthly payment ($)</label><input type="number" id="extra" step="0.01" min="0" value="200" placeholder="e.g. 200"></div>
+    <div><label for="method">Payoff method</label>
+      <select id="method">
+        <option value="snowball" selected>Snowball — smallest balance first</option>
+        <option value="avalanche">Avalanche — highest APR first</option>
+      </select>
+    </div>
+  </div>
+  <p><button id="calc" type="button">Calculate</button></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="stats hidden" id="results">
+    <div class="stat"><b id="r-months">–</b><span>Months to debt-free</span></div>
+    <div class="stat"><b id="r-interest">–</b><span>Total interest paid</span></div>
+    <div class="stat"><b id="r-total">–</b><span>Total paid</span></div>
+    <div class="stat"><b id="r-date">–</b><span>Debt-free date</span></div>
+  </div>
+  <div id="table-wrap" class="hidden">
+    <table>
+      <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Remaining balance</th></tr></thead>
+      <tbody id="payoff-body"></tbody>
+    </table>
+  </div>
+  <p><button id="download" type="button" class="secondary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download payoff plan (.csv)</button></p>
+  <a id="dl" class="hidden" href="#" download="debt-payoff-plan.csv">Download</a>
+</div>
+<script>
+(function(){
+  // All date math in UTC so the debt-free month never drifts with the visitor's timezone.
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function round2(n){ return Math.round(n * 100) / 100; }
+  function money(n){ return '$' + round2(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function debtFreeDateISO(months){
+    var now = new Date();
+    var total = now.getUTCFullYear() * 12 + now.getUTCMonth() + months;
+    var y = Math.floor(total / 12);
+    var m = total % 12;
+    return { iso: y + '-' + (m + 1 < 10 ? '0' : '') + (m + 1) + '-01', label: MONTHS[m] + ' ' + y };
+  }
+  function calculatePayoff(debts, extra, method){
+    debts = (debts || []).filter(function(d){ return d && isFinite(d.balance) && d.balance > 0; });
+    if(!debts.length) return { error: 'Please enter at least one debt with a balance above $0.' };
+    extra = isFinite(extra) && extra > 0 ? extra : 0;
+    method = method === 'avalanche' ? 'avalanche' : 'snowball';
+    var ds = debts.map(function(d){
+      return { name: d.name || '', balance: +d.balance, apr: isFinite(d.apr) && d.apr > 0 ? +d.apr : 0, min: isFinite(d.min) && d.min > 0 ? +d.min : 0 };
+    });
+    // Minimum payments alone must cover the monthly interest on every debt.
+    for(var i = 0; i < ds.length; i++){
+      if(ds[i].balance * ds[i].apr / 100 / 12 > ds[i].min){
+        return { error: 'Minimum payments do not cover the interest — increase the payment or add extra.' };
+      }
+    }
+    var totalInterest = 0, totalPaid = 0, schedule = [];
+    for(var m = 1; m <= 600; m++){
+      var interestMonth = 0;
+      ds.forEach(function(d){
+        if(d.balance > 0.005){
+          var intr = d.balance * d.apr / 100 / 12;
+          d.balance += intr;
+          interestMonth += intr;
+        }
+      });
+      totalInterest += interestMonth;
+      var payMonth = 0;
+      ds.forEach(function(d){
+        if(d.balance > 0.005){
+          var p = Math.min(d.min, d.balance);
+          d.balance -= p;
+          payMonth += p;
+        }
+      });
+      var rem = extra;
+      while(rem > 0.000001){
+        var open = ds.filter(function(d){ return d.balance > 0.005; });
+        if(!open.length) break;
+        var pri;
+        if(method === 'snowball'){
+          pri = open.slice().sort(function(a, b){ return a.balance - b.balance; })[0];
+        } else {
+          pri = open.slice().sort(function(a, b){ return (b.apr - a.apr) || (a.balance - b.balance); })[0];
+        }
+        var p2 = Math.min(rem, pri.balance);
+        pri.balance -= p2;
+        payMonth += p2;
+        rem -= p2;
+      }
+      var bal = ds.reduce(function(s, d){ return s + Math.max(0, d.balance); }, 0);
+      schedule.push({
+        month: m,
+        payment: round2(payMonth),
+        interest: round2(interestMonth),
+        principal: round2(payMonth - interestMonth),
+        balance: round2(Math.max(0, bal))
+      });
+      totalPaid += payMonth;
+      if(bal <= 0.005){
+        var df = debtFreeDateISO(m);
+        return {
+          months: m,
+          totalInterest: round2(totalInterest),
+          totalPaid: round2(totalPaid),
+          debtFreeDateISO: df.iso,
+          debtFreeDate: df.label,
+          schedule: schedule
+        };
+      }
+    }
+    return { error: 'Payoff would take over 50 years — increase the monthly payment.' };
+  }
+  function buildCSV(result){
+    var lines = ['Month,Payment,Interest,Principal,Balance'];
+    result.schedule.forEach(function(row){
+      lines.push(row.month + ',' + row.payment.toFixed(2) + ',' + row.interest.toFixed(2) + ',' + row.principal.toFixed(2) + ',' + row.balance.toFixed(2));
+    });
+    return lines.join('\n') + '\n';
+  }
+  window.TD_debtPayoff = {
+    calculatePayoff: calculatePayoff,
+    buildCSV: buildCSV,
+    debtFreeDateISO: debtFreeDateISO,
+    money: money,
+    round2: round2
+  };
+
+  // ---- DOM wiring ----
+  var lastResult = null;
+  var $ = function(id){ return document.getElementById(id); };
+  function visibleDebtCount(){
+    var n = 0;
+    for(var i = 1; i <= 4; i++){ if(!$('debt-' + i).classList.contains('hidden')) n++; }
+    return n;
+  }
+  function readDebts(){
+    var out = [];
+    for(var i = 1; i <= 4; i++){
+      if($('debt-' + i).classList.contains('hidden')) continue;
+      var bal = parseFloat($('balance-' + i).value);
+      var apr = parseFloat($('apr-' + i).value);
+      var mn = parseFloat($('min-' + i).value);
+      out.push({ name: $('name-' + i).value, balance: isNaN(bal) ? 0 : bal, apr: isNaN(apr) ? 0 : apr, min: isNaN(mn) ? 0 : mn });
+    }
+    return out;
+  }
+  $('add-debt').addEventListener('click', function(){
+    var msg = $('msg');
+    for(var i = 1; i <= 4; i++){
+      if($('debt-' + i).classList.contains('hidden')){
+        $('debt-' + i).classList.remove('hidden');
+        msg.textContent = ''; msg.className = 'msg';
+        return;
+      }
+    }
+    msg.textContent = 'Maximum 4 debts.'; msg.className = 'msg err';
+  });
+  function makeRemover(i){
+    return function(){
+      var msg = $('msg');
+      if(visibleDebtCount() <= 1){
+        msg.textContent = 'Keep at least one debt.'; msg.className = 'msg err';
+        return;
+      }
+      $('debt-' + i).classList.add('hidden');
+      msg.textContent = ''; msg.className = 'msg';
+    };
+  }
+  for(var k = 1; k <= 4; k++){ $('remove-' + k).addEventListener('click', makeRemover(k)); }
+  $('calc').addEventListener('click', function(){
+    var msg = $('msg');
+    var extra = parseFloat($('extra').value);
+    var r = calculatePayoff(readDebts(), isNaN(extra) ? 0 : extra, $('method').value);
+    if(r.error){
+      msg.textContent = r.error; msg.className = 'msg err';
+      $('results').classList.add('hidden');
+      $('table-wrap').classList.add('hidden');
+      lastResult = null;
+      $('dl').href = '#';
+      return;
+    }
+    msg.textContent = ''; msg.className = 'msg';
+    $('r-months').textContent = String(r.months);
+    $('r-interest').textContent = money(r.totalInterest);
+    $('r-total').textContent = money(r.totalPaid);
+    $('r-date').textContent = r.debtFreeDate;
+    $('results').classList.remove('hidden');
+    var rows = r.schedule.map(function(row){
+      return '<tr><td>' + row.month + '</td><td>' + money(row.payment) + '</td><td>' + money(row.interest) + '</td><td>' + money(row.principal) + '</td><td>' + money(row.balance) + '</td></tr>';
+    }).join('');
+    $('payoff-body').innerHTML = rows;
+    $('table-wrap').classList.remove('hidden');
+    lastResult = r;
+  });
+  $('download').addEventListener('click', function(){
+    var msg = $('msg');
+    if(!lastResult){
+      msg.textContent = 'Calculate first, then download the plan.';
+      msg.className = 'msg err';
+      return;
+    }
+    var blob = new Blob([buildCSV(lastResult)], { type: 'text/csv;charset=utf-8' });
+    var dl = $('dl');
+    if(dl.href && dl.href !== '#') URL.revokeObjectURL(dl.href);
+    dl.href = URL.createObjectURL(blob);
+    dl.click();
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Enter each debt — its name, balance, APR and minimum monthly payment — and add up to 4 debts.</li>
+    <li>Enter your extra monthly payment and pick Snowball or Avalanche, then press Calculate.</li>
+    <li>Compare the months to debt-free and total interest, read the month-by-month table, or download the payoff plan as a .csv file.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>What is the difference between snowball and avalanche?</summary><p>Snowball pays off the smallest balance first, which clears debts quickly and keeps motivation high. Avalanche pays off the highest APR first, which usually costs less in total interest. This calculator shows both so you can compare.</p></details>
+  <details><summary>Does an extra monthly payment really help?</summary><p>Yes. Even a small extra payment goes straight to the priority debt, so it cuts both the months to debt-free and the total interest. Try raising the extra payment and watch the payoff date move earlier.</p></details>
+  <details><summary>Is my debt information sent anywhere?</summary><p>No. The calculator runs entirely in your browser. Your balances, interest rates and payments are never uploaded to a server.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../loan-calculator/">Loan Calculator</a></li>
+        <li><a href="../mortgage-calculator/">Mortgage Calculator</a></li>
+        <li><a href="../compound-interest-calculator/">Compound Interest Calculator</a></li>
+        <li><a href="../savings-goal-calculator/">Savings Goal Calculator</a></li>
+        <li><a href="../emi-calculator/">EMI Calculator</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+      <a href="../feedback/">Feedback</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>98 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
