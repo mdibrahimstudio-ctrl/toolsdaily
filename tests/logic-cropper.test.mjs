@@ -86,19 +86,19 @@ console.log('CROPPER STATIC');
   const related = ['image-resizer', 'image-compressor', 'image-converter', 'image-synthid-remover', 'background-remover'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'cropper: More-tools nav links exactly its 5 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 95, 'sitemap.xml has 95 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 100, 'sitemap.xml has 100 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/image-cropper/'), 'sitemap includes image-cropper');
   ok(/image-cropper\/<\/loc>\s*<lastmod>2026-11-14<\/lastmod>/.test(sitemap), 'sitemap image-cropper lastmod is 2026-11-14');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 93, 'home has exactly 93 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 98, 'home has exactly 98 tool cards');
   ok(home.includes('/image-cropper/'), 'home cards + nav include image-cropper');
-  ok(home.includes('Ninety-three handy tools'), 'home lead says Ninety-three tools');
-  ok(home.includes('Search 93 tools'), 'home search placeholder says 93 tools');
+  ok(home.includes('Ninety-eight handy tools'), 'home lead says Ninety-eight tools');
+  ok(home.includes('Search 98 tools'), 'home search placeholder says 98 tools');
   ok(home.includes('Image Tools <span class="n">10</span>'), 'home Image Tools chip says 10');
-  ok(home.includes('All <span class="n">93</span>'), 'home All chip says 93');
+  ok(home.includes('All <span class="n">98</span>'), 'home All chip says 98');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
   ok(llms.includes('https://toolsdaily.vercel.app/image-cropper/'), 'llms.txt lists the new tool');
-  ok(llms.includes('browse all 93 free tools'), 'llms.txt says 93 tools');
+  ok(llms.includes('browse all 98 free tools'), 'llms.txt says 98 tools');
 }
 
 console.log('CROPPER CORE');
