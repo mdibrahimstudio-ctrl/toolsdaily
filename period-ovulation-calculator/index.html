@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Period &amp; Ovulation Calculator — Next Period, Fertile Window &amp; Ovulation — ToolsDaily</title>
+<meta name="description" content="Free period and ovulation calculator: find your next periods, fertile window and ovulation day from your last period and cycle length. All in your browser.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/period-ovulation-calculator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Period &amp; Ovulation Calculator — Next Period, Fertile Window &amp; Ovulation — ToolsDaily">
+<meta property="og:description" content="Free period and ovulation calculator: find your next periods, fertile window and ovulation day from your last period and cycle length. All in your browser.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/period-ovulation-calculator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Period &amp; Ovulation Calculator — Next Period, Fertile Window &amp; Ovulation — ToolsDaily">
+<meta name="twitter:description" content="Free period and ovulation calculator: find your next periods, fertile window and ovulation day from your last period and cycle length. All in your browser.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Period & Ovulation Calculator",
+    "url": "https://toolsdaily.vercel.app/period-ovulation-calculator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free period and ovulation calculator: find your next periods, fertile window and ovulation day from your last period and cycle length. All in your browser."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is the ovulation day calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ovulation is estimated as 14 days before your next period, based on your average cycle length. It is an estimate — the exact day varies from cycle to cycle."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the fertile window?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The fertile window is the 6 days ending on ovulation day: the 5 days before ovulation plus ovulation day itself. These are the days when conception is most likely."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How accurate is this calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is an estimate based on averages. Cycles vary in length, and stress or illness can shift ovulation. This tool is not medical advice — talk to a doctor if you have concerns about your cycle or fertility."
+        }
+      }
+    ]
+  }
+]
+</script>
+<style>
+.cal{border-collapse:collapse;width:100%;max-width:26rem;margin-top:.5rem}
+.cal th,.cal td{border:1px solid var(--border);text-align:center;padding:.35rem .2rem;font-size:.95rem}
+.cal td[data-kind="period"]{background:#f2c9d8;font-weight:600}
+.cal td[data-kind="fertile"]{background:#cfe8c9}
+.cal td[data-kind="ovulation"]{background:#e8b64c;font-weight:700}
+.cal td.empty{border-color:transparent;background:transparent}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;vertical-align:-1px;margin:0 .2rem 0 .8rem;border:1px solid var(--border)}
+.sw.period{background:#f2c9d8}
+.sw.fertile{background:#cfe8c9}
+.sw.ovulation{background:#e8b64c}
+</style>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Calculators · No. 97</p></div>
+<h1 class="rise rise-1">Period &amp; Ovulation Calculator</h1>
+<p class="lead rise rise-2">Find your next period, your fertile window and your ovulation day from the first day of your last period and your average cycle length.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div class="row">
+    <div><label for="lmp">First day of your last period</label><input type="date" id="lmp"></div>
+    <div><label for="cycle">Average cycle length (days)</label><input type="number" id="cycle" step="1" min="21" max="35" value="28" placeholder="e.g. 28"></div>
+    <div><label for="periodlen">Period length (days)</label><input type="number" id="periodlen" step="1" min="2" max="10" value="5" placeholder="e.g. 5"></div>
+  </div>
+  <p><button id="calc" type="button">Calculate</button></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="stats hidden" id="results">
+    <div class="stat"><b id="r-next">–</b><span>Next period</span></div>
+    <div class="stat"><b id="r-ovulation">–</b><span>Ovulation day</span></div>
+    <div class="stat"><b id="r-fertile">–</b><span>Fertile window</span></div>
+    <div class="stat"><b id="r-cycle-day">–</b><span>Current cycle day</span></div>
+  </div>
+  <div id="more-results" class="hidden">
+    <h3>Next 3 periods</h3>
+    <ul id="next-list"></ul>
+    <h3 id="calendar-title">Calendar</h3>
+    <div id="calendar"></div>
+    <p class="legend"><span class="sw period"></span>Period<span class="sw fertile"></span>Fertile window<span class="sw ovulation"></span>Ovulation day</p>
+  </div>
+  <p class="note">Estimates only — cycles vary; this is not medical advice.</p>
+  <p><button id="download" type="button" class="secondary"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg> Download summary (.txt)</button></p>
+  <a id="dl" class="hidden" href="#" download="period-ovulation-summary.txt">Download</a>
+</div>
+<script>
+(function(){
+  // All date math in UTC (Date.UTC / getUTCDay) so results never drift with the visitor's timezone.
+  var DAY = 86400000;
+  var WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function parseDate(s){
+    if(!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+    if(!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var ms = Date.UTC(y, mo - 1, d);
+    var dt = new Date(ms);
+    if(dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return ms;
+  }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtISO(ms){
+    var dt = new Date(ms);
+    return dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
+  }
+  function weekdayName(ms){ return WEEKDAYS[new Date(ms).getUTCDay()]; }
+  function todayUTC(){
+    var n = new Date();
+    return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+  }
+  // Predict next period, ovulation and fertile window from the first day of the last period.
+  // next period = LMP + cycle days; ovulation = LMP + cycle - 14 days;
+  // fertile window = ovulation - 5 days through ovulation day inclusive (6 days).
+  // nextPeriods = the next 3 period starts: LMP + cycle x 1, 2, 3.
+  function predict(lmpISO, cycleDays, periodDays, todayISO){
+    var lmp = parseDate(lmpISO);
+    if(lmp === null) return { error: 'Please enter a valid last period date.' };
+    cycleDays = Number(cycleDays);
+    periodDays = Number(periodDays);
+    if(!isFinite(cycleDays) || Math.trunc(cycleDays) !== cycleDays || cycleDays < 21 || cycleDays > 35)
+      return { error: 'Cycle length must be between 21 and 35 days.' };
+    if(!isFinite(periodDays) || Math.trunc(periodDays) !== periodDays || periodDays < 2 || periodDays > 10)
+      return { error: 'Period length must be between 2 and 10 days.' };
+    var nextPeriod = lmp + cycleDays * DAY;
+    var ovulation = lmp + (cycleDays - 14) * DAY;
+    var fertileStart = ovulation - 5 * DAY;
+    var fertileEnd = ovulation;
+    var nextPeriods = [1, 2, 3].map(function(k){ return fmtISO(lmp + k * cycleDays * DAY); });
+    var today = todayISO ? parseDate(todayISO) : todayUTC();
+    var cycleDayToday = null;
+    if(today !== null && today >= lmp && today < nextPeriod) cycleDayToday = Math.round((today - lmp) / DAY) + 1;
+    return {
+      lmp: fmtISO(lmp), cycleDays: cycleDays, periodDays: periodDays,
+      nextPeriod: fmtISO(nextPeriod), ovulation: fmtISO(ovulation),
+      fertileStart: fmtISO(fertileStart), fertileEnd: fmtISO(fertileEnd),
+      nextPeriods: nextPeriods, cycleDayToday: cycleDayToday
+    };
+  }
+  // Month grid for the month containing the next period.
+  // Each day cell carries data-kind="period|fertile|ovulation|plain".
+  function buildCalendar(lmpISO, cycleDays, periodDays){
+    var p = predict(lmpISO, cycleDays, periodDays);
+    if(p.error) return { error: p.error };
+    var np = new Date(parseDate(p.nextPeriod));
+    var year = np.getUTCFullYear(), month = np.getUTCMonth();
+    var kinds = {};
+    var fStart = parseDate(p.fertileStart), fEnd = parseDate(p.fertileEnd);
+    var ms;
+    for(ms = fStart; ms <= fEnd; ms += DAY) kinds[fmtISO(ms)] = 'fertile';
+    kinds[p.ovulation] = 'ovulation';
+    var pStart = parseDate(p.nextPeriod);
+    for(var i = 0; i < periodDays; i++) kinds[fmtISO(pStart + i * DAY)] = 'period';
+    var first = Date.UTC(year, month, 1);
+    var daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    var startDow = new Date(first).getUTCDay();
+    var weeks = [], week = [];
+    for(var b = 0; b < startDow; b++) week.push(null);
+    for(var d = 1; d <= daysInMonth; d++){
+      var iso = fmtISO(Date.UTC(year, month, d));
+      week.push({ date: iso, day: d, kind: kinds[iso] || 'plain' });
+      if(week.length === 7){ weeks.push(week); week = []; }
+    }
+    if(week.length){ while(week.length < 7) week.push(null); weeks.push(week); }
+    return { year: year, month: month, label: MONTHS[month] + ' ' + year, weeks: weeks };
+  }
+  function renderCalendar(cal){
+    var html = '<table class="cal"><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody>';
+    cal.weeks.forEach(function(week){
+      html += '<tr>';
+      week.forEach(function(cell){
+        if(!cell) html += '<td class="empty"></td>';
+        else html += '<td data-kind="' + cell.kind + '" data-date="' + cell.date + '">' + cell.day + '</td>';
+      });
+      html += '</tr>';
+    });
+    return html + '</tbody></table>';
+  }
+  function buildSummary(d){
+    var lines = ['Period & Ovulation Calculator — ToolsDaily'];
+    lines.push('Last period started: ' + d.lmp + ' (' + weekdayName(parseDate(d.lmp)) + ')');
+    lines.push('Average cycle length: ' + d.cycleDays + ' days');
+    lines.push('Period length: ' + d.periodDays + ' days');
+    lines.push('Next period: ' + d.nextPeriod + ' (' + weekdayName(parseDate(d.nextPeriod)) + ')');
+    lines.push('Ovulation day: ' + d.ovulation + ' (' + weekdayName(parseDate(d.ovulation)) + ')');
+    lines.push('Fertile window: ' + d.fertileStart + ' to ' + d.fertileEnd);
+    lines.push('Next 3 periods: ' + d.nextPeriods.join(', '));
+    lines.push('Current cycle day: ' + (d.cycleDayToday === null ? '—' : 'Day ' + d.cycleDayToday));
+    lines.push('Estimates only — cycles vary; this is not medical advice.');
+    return lines.join('\n') + '\n';
+  }
+  window.TD_periodOvulation = {
+    parseDate: parseDate, fmtISO: fmtISO, weekdayName: weekdayName,
+    predict: predict, buildCalendar: buildCalendar, renderCalendar: renderCalendar,
+    buildSummary: buildSummary
+  };
+
+  // ---- DOM wiring ----
+  var lastResult = null; // { summary } for the download button
+  var $ = function(id){ return document.getElementById(id); };
+  $('calc').addEventListener('click', function(){
+    var msg = $('msg');
+    var rawCycle = $('cycle').value, rawPeriod = $('periodlen').value;
+    var cyc = rawCycle === '' ? NaN : parseInt(rawCycle, 10);
+    var per = rawPeriod === '' ? NaN : parseInt(rawPeriod, 10);
+    var r = predict($('lmp').value, cyc, per);
+    if(r.error){
+      msg.textContent = r.error; msg.className = 'msg err';
+      $('results').classList.add('hidden');
+      $('more-results').classList.add('hidden');
+      lastResult = null;
+      return;
+    }
+    msg.textContent = ''; msg.className = 'msg';
+    $('r-next').textContent = r.nextPeriod + ' (' + weekdayName(parseDate(r.nextPeriod)) + ')';
+    $('r-ovulation').textContent = r.ovulation + ' (' + weekdayName(parseDate(r.ovulation)) + ')';
+    $('r-fertile').textContent = r.fertileStart + ' → ' + r.fertileEnd;
+    $('r-cycle-day').textContent = r.cycleDayToday === null ? '—' : 'Day ' + r.cycleDayToday;
+    $('next-list').innerHTML = r.nextPeriods.map(function(d){
+      return '<li>' + d + ' (' + weekdayName(parseDate(d)) + ')</li>';
+    }).join('');
+    var cal = buildCalendar($('lmp').value, cyc, per);
+    $('calendar-title').textContent = 'Calendar — ' + cal.label + ' (month of your next period)';
+    $('calendar').innerHTML = renderCalendar(cal);
+    $('results').classList.remove('hidden');
+    $('more-results').classList.remove('hidden');
+    lastResult = { summary: buildSummary(r) };
+  });
+  $('download').addEventListener('click', function(){
+    var msg = $('msg');
+    if(!lastResult){
+      msg.textContent = 'Calculate first, then download the summary.';
+      msg.className = 'msg err';
+      return;
+    }
+    var blob = new Blob([lastResult.summary], { type: 'text/plain;charset=utf-8' });
+    var dl = $('dl');
+    if(dl.href && dl.href !== '#') URL.revokeObjectURL(dl.href);
+    dl.href = URL.createObjectURL(blob);
+    dl.click();
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Enter the first day of your last period, your average cycle length (21–35 days) and your usual period length (2–10 days).</li>
+    <li>Press Calculate to see your next period, ovulation day, fertile window and current cycle day.</li>
+    <li>Check the calendar for the month of your next period, or download the summary as a .txt file.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>How is the ovulation day calculated?</summary><p>Ovulation is estimated as 14 days before your next period, based on your average cycle length. It is an estimate — the exact day varies from cycle to cycle.</p></details>
+  <details><summary>What is the fertile window?</summary><p>The fertile window is the 6 days ending on ovulation day: the 5 days before ovulation plus ovulation day itself. These are the days when conception is most likely.</p></details>
+  <details><summary>How accurate is this calculator?</summary><p>It is an estimate based on averages. Cycles vary in length, and stress or illness can shift ovulation. This tool is not medical advice — talk to a doctor if you have concerns about your cycle or fertility.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../pregnancy-due-date-calculator/">Pregnancy Due Date Calculator</a></li>
+        <li><a href="../age-calculator/">Age Calculator</a></li>
+        <li><a href="../date-difference-calculator/">Date Difference Calculator</a></li>
+        <li><a href="../countdown-to-date/">Countdown to Date</a></li>
+        <li><a href="../working-days-calculator/">Working Days Calculator</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+      <a href="../feedback/">Feedback</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>98 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
