@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Fat Calculator — US Navy Body Fat Percentage — ToolsDaily</title>
+<meta name="description" content="Free body fat calculator using the US Navy method: enter your waist, neck, hip and height to get your body fat percentage, category and fat mass. All in your browser.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<link rel="canonical" href="https://toolsdaily.vercel.app/body-fat-calculator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Body Fat Calculator — US Navy Body Fat Percentage — ToolsDaily">
+<meta property="og:description" content="Free body fat calculator using the US Navy method: enter your waist, neck, hip and height to get your body fat percentage, category and fat mass. All in your browser.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/body-fat-calculator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Body Fat Calculator — US Navy Body Fat Percentage — ToolsDaily">
+<meta name="twitter:description" content="Free body fat calculator using the US Navy method: enter your waist, neck, hip and height to get your body fat percentage, category and fat mass. All in your browser.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Body Fat Calculator",
+    "url": "https://toolsdaily.vercel.app/body-fat-calculator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free body fat calculator using the US Navy method: enter your waist, neck, hip and height to get your body fat percentage, category and fat mass. All in your browser."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How accurate is the US Navy body fat method?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is an estimate, typically within about 3 to 4 percentage points of a DEXA scan. It is good for tracking changes over time, but it is not a medical diagnosis — see a clinician for a precise measurement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is hip measured only for women?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The US Navy formula for women uses waist plus hip minus neck, because fat distribution differs by sex. The men's formula uses waist minus neck only, so no hip measurement is needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need my weight to use this calculator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your body fat percentage only needs height, neck and waist (plus hip for women). Weight is optional — add it and the calculator also shows your fat mass and lean mass."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">Calculators · No. 95</p></div>
+<h1 class="rise rise-1">Body Fat Calculator</h1>
+<p class="lead rise rise-2">Estimate your body fat percentage with the US Navy method — a tape measure, your height, and a few seconds.</p>
+
+<div class="card rise rise-3" id="tool">
+  <p role="group" aria-label="Sex">
+    <button id="sex-male" type="button" aria-pressed="true">Male</button>
+    <button id="sex-female" type="button" class="secondary" aria-pressed="false">Female</button>
+  </p>
+  <p role="group" aria-label="Units">
+    <button id="units-imperial" type="button" aria-pressed="true">Imperial (in / lb)</button>
+    <button id="units-metric" type="button" class="secondary" aria-pressed="false">Metric (cm / kg)</button>
+  </p>
+  <div class="row">
+    <div><label for="height">Height (<span id="height-unit">in</span>)</label><input type="number" id="height" step="any" min="0" placeholder="e.g. 70"></div>
+    <div><label for="neck">Neck circumference (<span id="neck-unit">in</span>)</label><input type="number" id="neck" step="any" min="0" placeholder="e.g. 15"></div>
+    <div><label for="waist">Waist circumference (<span id="waist-unit">in</span>)</label><input type="number" id="waist" step="any" min="0" placeholder="e.g. 34"></div>
+    <div id="hip-row" class="hidden"><label for="hip">Hip circumference (<span id="hip-unit">in</span>)</label><input type="number" id="hip" step="any" min="0" placeholder="e.g. 38"></div>
+    <div><label for="weight">Weight (<span id="weight-unit">lb</span>) — optional</label><input type="number" id="weight" step="any" min="0" placeholder="e.g. 180"></div>
+  </div>
+  <p><button id="calc" type="button">Calculate</button></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="stats hidden" id="results">
+    <div class="stat"><b id="r-pct">–</b><span>Body fat</span></div>
+    <div class="stat"><b id="r-category">–</b><span>Category</span></div>
+    <div class="stat"><b id="r-fat">–</b><span>Fat mass</span></div>
+    <div class="stat"><b id="r-lean">–</b><span>Lean mass</span></div>
+  </div>
+  <p class="hint">Measure waist at the navel, neck just below the Adam's apple, and hip at the widest point. Keep the tape level and snug, not tight.</p>
+</div>
+<script>
+(function(){
+  // US Navy body fat formulas. All measurements are converted to inches first,
+  // then the log10 formulas below (calibrated for inches) are applied.
+  var CM_PER_IN = 2.54;
+  // ACE body fat categories, as half-open [min, max) bands. Below the first band
+  // is "Below essential fat".
+  var CATEGORIES = {
+    male: [
+      { min: 2, label: 'Essential fat' },
+      { min: 6, label: 'Athletes' },
+      { min: 14, label: 'Fitness' },
+      { min: 18, label: 'Average' },
+      { min: 25, label: 'Obese' }
+    ],
+    female: [
+      { min: 10, label: 'Essential fat' },
+      { min: 14, label: 'Athletes' },
+      { min: 21, label: 'Fitness' },
+      { min: 25, label: 'Average' },
+      { min: 32, label: 'Obese' }
+    ]
+  };
+  function cmToIn(cm){ return cm / CM_PER_IN; }
+  function inToCm(inches){ return inches * CM_PER_IN; }
+  function kgToLb(kg){ return kg * 2.20462; }
+  function lbToKg(lb){ return lb / 2.20462; }
+  function isPositive(n){ return typeof n === 'number' && isFinite(n) && n > 0; }
+  // sex: 'male' | 'female'. All lengths in inches. hipIn is required for women
+  // and ignored for men. Returns a number (body fat %) or { error: string }.
+  function bodyFatPercent(sex, heightIn, neckIn, waistIn, hipIn){
+    if(!isPositive(heightIn)) return { error: 'Please enter a height above 0.' };
+    if(!isPositive(neckIn)) return { error: 'Please enter a neck circumference above 0.' };
+    if(!isPositive(waistIn)) return { error: 'Please enter a waist circumference above 0.' };
+    if(sex === 'female'){
+      if(!isPositive(hipIn)) return { error: 'Please enter a hip circumference above 0.' };
+      if(waistIn + hipIn <= neckIn) return { error: 'Waist plus hip must be larger than neck — please check your measurements.' };
+      return 163.205 * Math.log10(waistIn + hipIn - neckIn) - 97.684 * Math.log10(heightIn) - 78.387;
+    }
+    if(sex !== 'male') return { error: 'Please choose Male or Female.' };
+    if(waistIn <= neckIn) return { error: 'Waist must be larger than neck — please check your measurements.' };
+    return 86.010 * Math.log10(waistIn - neckIn) - 70.041 * Math.log10(heightIn) + 36.76;
+  }
+  function categoryFor(sex, pct){
+    var bands = CATEGORIES[sex];
+    if(!bands || typeof pct !== 'number' || !isFinite(pct)) return '—';
+    if(pct < bands[0].min) return 'Below essential fat';
+    var label = bands[0].label;
+    for(var i = 0; i < bands.length; i++){
+      if(pct >= bands[i].min) label = bands[i].label;
+    }
+    return label;
+  }
+  function fatMass(weight, pct){ return weight * pct / 100; }
+  function leanMass(weight, pct){ return weight - fatMass(weight, pct); }
+  window.TD_bodyFat = {
+    bodyFatPercent: bodyFatPercent, categoryFor: categoryFor,
+    fatMass: fatMass, leanMass: leanMass,
+    cmToIn: cmToIn, inToCm: inToCm, kgToLb: kgToLb, lbToKg: lbToKg
+  };
+
+  // ---- DOM wiring ----
+  var sex = 'male';
+  var units = 'imperial';
+  var $ = function(id){ return document.getElementById(id); };
+  function setSex(next){
+    sex = next;
+    var maleBtn = $('sex-male'), femaleBtn = $('sex-female');
+    maleBtn.classList.toggle('secondary', next !== 'male');
+    femaleBtn.classList.toggle('secondary', next !== 'female');
+    maleBtn.setAttribute('aria-pressed', next === 'male' ? 'true' : 'false');
+    femaleBtn.setAttribute('aria-pressed', next === 'female' ? 'true' : 'false');
+    $('hip-row').classList.toggle('hidden', next !== 'female');
+    $('results').classList.add('hidden');
+    var msg = $('msg');
+    msg.textContent = ''; msg.className = 'msg';
+  }
+  function setUnits(next){
+    units = next;
+    var impBtn = $('units-imperial'), metBtn = $('units-metric');
+    impBtn.classList.toggle('secondary', next !== 'imperial');
+    metBtn.classList.toggle('secondary', next !== 'metric');
+    impBtn.setAttribute('aria-pressed', next === 'imperial' ? 'true' : 'false');
+    metBtn.setAttribute('aria-pressed', next === 'metric' ? 'true' : 'false');
+    var len = next === 'metric' ? 'cm' : 'in';
+    var wt = next === 'metric' ? 'kg' : 'lb';
+    $('height-unit').textContent = len;
+    $('neck-unit').textContent = len;
+    $('waist-unit').textContent = len;
+    $('hip-unit').textContent = len;
+    $('weight-unit').textContent = wt;
+    $('results').classList.add('hidden');
+    var msg = $('msg');
+    msg.textContent = ''; msg.className = 'msg';
+  }
+  $('sex-male').addEventListener('click', function(){ setSex('male'); });
+  $('sex-female').addEventListener('click', function(){ setSex('female'); });
+  $('units-imperial').addEventListener('click', function(){ setUnits('imperial'); });
+  $('units-metric').addEventListener('click', function(){ setUnits('metric'); });
+  $('calc').addEventListener('click', function(){
+    var msg = $('msg');
+    function num(id){
+      var v = $(id).value;
+      if(v === '' || v === null || v === undefined) return NaN;
+      return parseFloat(v);
+    }
+    var height = num('height'), neck = num('neck'), waist = num('waist'), hip = num('hip');
+    var weight = num('weight');
+    var heightIn = units === 'metric' ? cmToIn(height) : height;
+    var neckIn = units === 'metric' ? cmToIn(neck) : neck;
+    var waistIn = units === 'metric' ? cmToIn(waist) : waist;
+    var hipIn = units === 'metric' ? cmToIn(hip) : hip;
+    var pct = bodyFatPercent(sex, heightIn, neckIn, waistIn, hipIn);
+    if(pct && typeof pct === 'object' && pct.error){
+      msg.textContent = pct.error; msg.className = 'msg err';
+      $('results').classList.add('hidden');
+      return;
+    }
+    if(weight !== '' && !isNaN(weight) && weight <= 0){
+      msg.textContent = 'Weight must be above 0 if you enter it.';
+      msg.className = 'msg err';
+      $('results').classList.add('hidden');
+      return;
+    }
+    msg.textContent = ''; msg.className = 'msg';
+    $('r-pct').textContent = pct.toFixed(1) + '%';
+    $('r-category').textContent = categoryFor(sex, pct);
+    var wtUnit = units === 'metric' ? ' kg' : ' lb';
+    if(!isNaN(weight)){
+      $('r-fat').textContent = fatMass(weight, pct).toFixed(1) + wtUnit;
+      $('r-lean').textContent = leanMass(weight, pct).toFixed(1) + wtUnit;
+    } else {
+      $('r-fat').textContent = '—';
+      $('r-lean').textContent = '—';
+    }
+    $('results').classList.remove('hidden');
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Choose Male or Female, then Metric or Imperial units.</li>
+    <li>Enter your height, neck and waist measurements — plus hip for women — and your weight if you want fat and lean mass.</li>
+    <li>Press Calculate to see your body fat percentage, ACE category, fat mass and lean mass.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>How accurate is the US Navy body fat method?</summary><p>It is an estimate, typically within about 3 to 4 percentage points of a DEXA scan. It is good for tracking changes over time, but it is not a medical diagnosis — see a clinician for a precise measurement.</p></details>
+  <details><summary>Why is hip measured only for women?</summary><p>The US Navy formula for women uses waist plus hip minus neck, because fat distribution differs by sex. The men's formula uses waist minus neck only, so no hip measurement is needed.</p></details>
+  <details><summary>Do I need my weight to use this calculator?</summary><p>No. Your body fat percentage only needs height, neck and waist (plus hip for women). Weight is optional — add it and the calculator also shows your fat mass and lean mass.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../bmi-calculator/">BMI Calculator</a></li>
+        <li><a href="../calorie-tdee-calculator/">Calorie &amp; TDEE Calculator</a></li>
+        <li><a href="../water-intake-calculator/">Water Intake Calculator</a></li>
+        <li><a href="../age-calculator/">Age Calculator</a></li>
+        <li><a href="../pregnancy-due-date-calculator/">Pregnancy Due Date Calculator</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+      <a href="../feedback/">Feedback</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>98 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
