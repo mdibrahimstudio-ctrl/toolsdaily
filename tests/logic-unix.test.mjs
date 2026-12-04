@@ -79,7 +79,7 @@ console.log('UNIX STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'unix: More-tools nav links the 5 related tools');
   ok(nav.indexOf('time-zone-converter') < nav.indexOf('date-difference-calculator') && nav.indexOf('date-difference-calculator') < nav.indexOf('countdown-to-date') && nav.indexOf('countdown-to-date') < nav.indexOf('binary-text-converter') && nav.indexOf('binary-text-converter') < nav.indexOf('roman-numeral-converter'), 'unix: More-tools nav links are in the required order');
   ok(nav.includes('>Time Zone Converter<') && nav.includes('>Date Difference Calculator<') && nav.includes('>Countdown to Date<') && nav.includes('>Binary / Text Converter<') && nav.includes('>Roman Numeral Converter<'), 'unix: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>93 tools · New tools added regularly.</p>'), 'unix: footer says 93 tools');
+  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'unix: footer says 98 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'unix: no emoji anywhere on the page');
   for (const id of ['#epoch', '#unit-s', '#unit-ms', '#convert', '#reset', '#use-now', '#now-epoch', '#now-date', '#r-utc', '#r-local', '#r-iso', '#r-relative', '#msg', '#copy-epoch', '#copy-date', '#rev-date', '#rev-time', '#rev-convert', '#rev-msg', '#r-epoch-s', '#r-epoch-ms']) {
     ok(html.includes(`id="${id.slice(1)}"`), `unix: element ${id} present`);
