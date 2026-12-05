@@ -70,7 +70,7 @@ console.log('AVERAGE STATIC');
   const related = ['percentage-calculator', 'tip-calculator', 'bmi-calculator', 'gpa-calculator', 'scientific-calculator'];
   const navHrefs = [...nav.matchAll(/href="\.\.\/([^/]+)\/"/g)].map((m) => m[1]);
   ok(JSON.stringify(navHrefs) === JSON.stringify(related), 'average: More-tools nav lists exactly the 5 related tools in order');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'average: footer count line says "98 tools"');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'average: footer count line says "103 tools"');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(html), 'average: no emoji anywhere in the page');
   for (const id of ['numbers', 'strict', 'calc', 'sample', 'clear', 'results', 'r-count', 'r-sum', 'r-mean', 'r-median', 'r-mode', 'r-range', 'r-stddev', 'msg']) {
     ok(html.includes(`id="${id}"`), `average: element #${id} exists`);
