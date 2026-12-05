@@ -81,7 +81,7 @@ console.log('JWT STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'jwt: More-tools nav links the 5 related tools');
   ok(nav.indexOf('hash-generator') < nav.indexOf('base64-encoder-decoder') && nav.indexOf('base64-encoder-decoder') < nav.indexOf('json-formatter') && nav.indexOf('json-formatter') < nav.indexOf('password-generator') && nav.indexOf('password-generator') < nav.indexOf('url-encoder-decoder'), 'jwt: More-tools nav links are in the required order');
   ok(nav.includes('>Hash Generator<') && nav.includes('>Base64 Encoder / Decoder<') && nav.includes('>JSON Formatter<') && nav.includes('>Password Generator<') && nav.includes('>URL Encoder / Decoder<'), 'jwt: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'jwt: footer says 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'jwt: footer says 103 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'jwt: no emoji anywhere on the page');
   const downloadButtons = [...html.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)]
     .filter((m) => /Download/i.test(m[1]));
