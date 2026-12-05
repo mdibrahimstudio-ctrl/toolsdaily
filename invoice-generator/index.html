@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Generator — Create a Professional PDF Invoice — ToolsDaily</title>
+<meta name="description" content="Free invoice generator: enter your business and client details, add line items with automatic totals, and download a professional PDF invoice. Everything runs in your browser — no sign-up, nothing uploaded.">
+<link rel="icon" type="image/png" sizes="192x192" href="https://toolsdaily.vercel.app/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('td-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/design.css">
+<style>
+table.items{width:100%;border-collapse:collapse;margin-top:.4rem}
+table.items th,table.items td{padding:.45rem .4rem;text-align:left;vertical-align:middle}
+table.items th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--border-strong)}
+table.items td{border-bottom:1px solid var(--border)}
+table.items input{width:100%;margin:0}
+table.items .col-qty,table.items .col-price{width:92px}
+table.items .col-amt{width:96px;text-align:right;font-family:var(--font-mono,monospace);white-space:nowrap}
+table.items .col-rm{width:74px;text-align:right}
+table.items .remove-item{padding:.3rem .6rem;font-size:.85rem}
+#notes{min-height:70px}
+.totals-note{font-size:.88rem;color:var(--muted)}
+</style>
+<link rel="canonical" href="https://toolsdaily.vercel.app/invoice-generator/">
+<meta property="og:site_name" content="ToolsDaily">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Invoice Generator — Create a Professional PDF Invoice — ToolsDaily">
+<meta property="og:description" content="Free invoice generator: enter your business and client details, add line items with automatic totals, and download a professional PDF invoice. Everything runs in your browser — no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://toolsdaily.vercel.app/invoice-generator/">
+<meta property="og:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Invoice Generator — Create a Professional PDF Invoice — ToolsDaily">
+<meta name="twitter:description" content="Free invoice generator: enter your business and client details, add line items with automatic totals, and download a professional PDF invoice. Everything runs in your browser — no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://toolsdaily.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Invoice Generator",
+    "url": "https://toolsdaily.vercel.app/invoice-generator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free invoice generator: enter your business and client details, add line items with automatic totals, and download a professional PDF invoice. Everything runs in your browser — no sign-up, nothing uploaded."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is the invoice generator really free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. There is no sign-up, no watermark and no limit on how many invoices you create. The PDF is generated entirely in your browser, so the tool costs nothing to run."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many line items can an invoice have?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Up to 12 line items fit on one page. If your invoice needs more items, split the work across two invoices — the Add item button stops at 12 so the PDF always stays on a single page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my business and client data uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Everything you type stays on your device: the invoice PDF is built locally in your browser and is never sent to a server, so your business and client details remain private."
+        }
+      }
+    ]
+  }
+]
+</script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KX85CZXTR4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KX85CZXTR4');
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../" aria-label="ToolsDaily — home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</a>
+  <span class="tag">Free everyday tools — no sign-up, files never leave your device</span>
+  <nav class="main-nav" aria-label="Main"><a href="../">All tools</a><a class="nav-feedback" href="/feedback/">Feedback</a></nav>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main>
+<div class="panel-head rise"><p class="eyebrow">PDF Tools · No. 102</p></div>
+<h1 class="rise rise-1">Invoice Generator</h1>
+<p class="lead rise rise-2">Create a professional PDF invoice in a minute — enter your business and client details, add your line items, and download a print-ready invoice.</p>
+
+<div class="card rise rise-3" id="tool">
+  <div class="row">
+    <div><label for="biz-name">Your business name</label><input type="text" id="biz-name" placeholder="e.g. Acme Studio"></div>
+    <div><label for="biz-contact">Your business address / email</label><input type="text" id="biz-contact" placeholder="e.g. 12 Market Street · hello@acme.example"></div>
+  </div>
+  <div class="row">
+    <div><label for="client-name">Client name</label><input type="text" id="client-name" placeholder="e.g. Jane Cooper"></div>
+    <div><label for="client-contact">Client address / email</label><input type="text" id="client-contact" placeholder="e.g. 8 River Road · jane@example.com"></div>
+  </div>
+  <div class="row">
+    <div><label for="inv-number">Invoice number</label><input type="text" id="inv-number" placeholder="INV-20261205-001"></div>
+    <div><label for="issue-date">Issue date</label><input type="date" id="issue-date"></div>
+    <div><label for="due-date">Due date</label><input type="date" id="due-date"></div>
+  </div>
+  <label>Line items</label>
+  <table class="items" id="items-table">
+    <thead><tr><th>Description</th><th class="col-qty">Qty</th><th class="col-price">Unit price ($)</th><th class="col-amt">Amount</th><th class="col-rm"><span class="hidden">Remove</span></th></tr></thead>
+    <tbody id="items-body"></tbody>
+  </table>
+  <p><button id="add-item" type="button" class="secondary">Add item</button> <span class="totals-note">Up to 12 items per invoice — rows with quantity 0 are left out, a $0.00 price stays in as a free item.</span></p>
+  <div class="row">
+    <div><label for="tax">Tax (%)</label><input type="number" id="tax" step="any" min="0" value="10" placeholder="e.g. 10"></div>
+    <div><label for="notes">Notes (shown on the invoice)</label><textarea id="notes" placeholder="e.g. Payment due within 14 days. Thank you!"></textarea></div>
+  </div>
+  <div class="stats" id="totals">
+    <div class="stat"><b id="r-subtotal">$0.00</b><span>Subtotal</span></div>
+    <div class="stat"><b id="r-tax">$0.00</b><span id="tax-label">Tax (10%)</span></div>
+    <div class="stat"><b id="r-total">$0.00</b><span>Total</span></div>
+  </div>
+  <p><button id="download" type="button">Download invoice PDF</button></p>
+  <p class="hidden"><a class="btn hidden" id="dl" href="#" download="invoice.pdf">Download invoice PDF</a></p>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</div>
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script>
+(function(){
+  var MAX_ITEMS = 12;
+  function round2(n){ return Math.round(n * 100) / 100; }
+  function isNum(n){ return typeof n === 'number' && isFinite(n); }
+  function money(n){ return '$' + n.toFixed(2); }
+  function fmtQty(q){ return (Math.round(q * 100) / 100).toString(); }
+
+  // Pure: rows with quantity <= 0 (blank, 0 or negative) are excluded; a $0.00
+  // unit price is kept as a free item. Unit prices are rounded to cents first,
+  // so the line amount always equals qty x the displayed unit price.
+  function calc(items, taxPct){
+    var lines = [], subtotal = 0;
+    (items || []).forEach(function(it){
+      if(!it) return;
+      var qty = Number(it.qty), price = Number(it.unitPrice);
+      if(!isNum(qty) || !isNum(price) || qty <= 0 || price < 0) return;
+      var unit = round2(price), amount = round2(qty * unit);
+      lines.push({ description: String(it.description || '').trim(), qty: qty, unitPrice: unit, amount: amount });
+      subtotal = round2(subtotal + amount);
+    });
+    var tax = (isNum(taxPct) && taxPct > 0) ? round2(subtotal * taxPct / 100) : 0;
+    return { lines: lines, subtotal: subtotal, tax: tax, total: round2(subtotal + tax) };
+  }
+
+  function isoDate(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function wrapText(text, font, size, maxW){
+    var out = [];
+    String(text).split('\n').forEach(function(raw){
+      var words = raw.split(/\s+/).filter(Boolean), cur = '';
+      words.forEach(function(wd){
+        var t = cur ? cur + ' ' + wd : wd;
+        if(font.widthOfTextAtSize(t, size) <= maxW) cur = t;
+        else { if(cur) out.push(cur); cur = wd; }
+      });
+      if(cur) out.push(cur);
+    });
+    return out;
+  }
+
+  async function buildInvoicePdf(data){
+    data = data || {};
+    var biz = String(data.businessName || '').trim();
+    var client = String(data.clientName || '').trim();
+    var invNo = String(data.invoiceNumber || '').trim();
+    if(!biz) throw new Error('Enter your business name.');
+    if(!client) throw new Error('Enter the client name.');
+    if(!invNo) throw new Error('Enter an invoice number.');
+    var r = calc(data.items || [], data.taxPct);
+    if(!r.lines.length || !r.lines.some(function(l){ return l.amount > 0; }))
+      throw new Error('Add at least one line item with an amount above $0.00.');
+    if(r.lines.length > MAX_ITEMS)
+      throw new Error('An invoice holds at most ' + MAX_ITEMS + ' items.');
+    var today = new Date();
+    var issue = String(data.issueDate || '').trim() || isoDate(today);
+    var due = String(data.dueDate || '').trim() || isoDate(new Date(today.getTime() + 14 * 86400000));
+    var taxPct = (isNum(data.taxPct) && data.taxPct > 0) ? data.taxPct : 0;
+
+    var doc = await PDFLib.PDFDocument.create();
+    var page = doc.addPage([595.28, 841.89]); // A4
+    var helv = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+    var helvBold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    var W = 595.28, M = 50, right = W - M;
+    var ink = PDFLib.rgb(0.106, 0.090, 0.188);
+    var muted = PDFLib.rgb(0.357, 0.333, 0.439);
+    var brand = PDFLib.rgb(0.357, 0.129, 0.710);
+    var hairline = PDFLib.rgb(0.894, 0.878, 0.949);
+    var shade = PDFLib.rgb(0.937, 0.918, 0.984);
+    function text(s, x, y, size, font, color){ page.drawText(String(s), { x: x, y: y, size: size, font: font || helv, color: color || ink }); }
+    function textR(s, xRight, y, size, font, color){ page.drawText(String(s), { x: xRight - (font || helv).widthOfTextAtSize(String(s), size), y: y, size: size, font: font || helv, color: color || ink }); }
+    function hline(y, color){ page.drawLine({ start: { x: M, y: y }, end: { x: right, y: y }, thickness: 1, color: color || hairline }); }
+
+    // Header: business (left) + INVOICE title and meta (right).
+    var y = 790;
+    text(biz, M, y, 18, helvBold);
+    textR('INVOICE', right, y, 22, helvBold, brand);
+    y -= 22;
+    wrapText(String(data.businessContact || ''), helv, 10, 280).slice(0, 3).forEach(function(ln){ text(ln, M, y, 10, helv, muted); y -= 14; });
+    var my = 790 - 26;
+    textR('Invoice no: ' + invNo, right, my, 10, helv, muted); my -= 15;
+    textR('Issue date: ' + issue, right, my, 10, helv, muted); my -= 15;
+    textR('Due date: ' + due, right, my, 10, helv, muted);
+    y = Math.min(y, my) - 18;
+    hline(y);
+
+    // Bill-to block.
+    y -= 24;
+    text('Bill to:', M, y, 11, helvBold); y -= 17;
+    text(client, M, y, 13, helvBold); y -= 16;
+    wrapText(String(data.clientContact || ''), helv, 10, 400).slice(0, 3).forEach(function(ln){ text(ln, M, y, 10, helv, muted); y -= 14; });
+
+    // Items table. Columns: Description | Qty | Unit Price | Amount.
+    var cDesc = M, cQty = 350, cUnit = 400, cAmt = 480;
+    y -= 22;
+    page.drawRectangle({ x: M, y: y - 6, width: right - M, height: 22, color: shade });
+    text('Description', cDesc + 6, y, 10, helvBold);
+    textR('Qty', cQty + 38, y, 10, helvBold);
+    textR('Unit Price', cUnit + 68, y, 10, helvBold);
+    textR('Amount', right, y, 10, helvBold);
+    y -= 22;
+    r.lines.forEach(function(ln){
+      var desc = ln.description || '(no description)';
+      if(desc.length > 52) desc = desc.slice(0, 49) + '...';
+      text(desc, cDesc + 6, y, 10);
+      textR(fmtQty(ln.qty), cQty + 38, y, 10);
+      textR(money(ln.unitPrice), cUnit + 68, y, 10);
+      textR(money(ln.amount), right, y, 10);
+      y -= 20;
+    });
+    hline(y + 6);
+
+    // Totals, right aligned.
+    y -= 16;
+    text('Subtotal', cAmt - 10, y, 10, helv, muted); textR(money(r.subtotal), right, y, 10); y -= 18;
+    text('Tax (' + fmtQty(taxPct) + '%)', cAmt - 10, y, 10, helv, muted); textR(money(r.tax), right, y, 10); y -= 18;
+    hline(y + 8);
+    text('TOTAL', cAmt - 10, y, 12, helvBold); textR(money(r.total), right, y, 12, helvBold); y -= 20;
+
+    // Notes.
+    var notes = String(data.notes || '').trim();
+    if(notes){
+      y -= 16;
+      text('Notes:', M, y, 11, helvBold); y -= 15;
+      wrapText(notes, helv, 10, right - M).slice(0, 6).forEach(function(ln){ text(ln, M, y, 10, helv, muted); y -= 14; });
+    }
+
+    text('Thank you for your business.', M, 56, 11, helvBold, muted);
+    return await doc.save();
+  }
+  window.TD_invoice = { calc: calc, buildInvoicePdf: buildInvoicePdf, MAX_ITEMS: MAX_ITEMS };
+
+  // ---- DOM wiring ----
+  var $ = function(id){ return document.getElementById(id); };
+  var tbody = $('items-body'), addBtn = $('add-item'), msg = $('msg'),
+      downloadBtn = $('download'), dl = $('dl'), outUrl = null;
+  function showMsg(t, isOk){ msg.textContent = t; msg.className = 'msg ' + (t ? (isOk ? 'ok' : 'err') : ''); }
+  function rowCount(){ return tbody.querySelectorAll('tr').length; }
+  function addRow(desc, qty, price){
+    if(rowCount() >= MAX_ITEMS) return null;
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input type="text" class="desc" placeholder="e.g. Design work" aria-label="Item description"></td>' +
+      '<td class="col-qty"><input type="number" class="qty" step="any" min="0" placeholder="1" aria-label="Quantity"></td>' +
+      '<td class="col-price"><input type="number" class="price" step="any" min="0" placeholder="0.00" aria-label="Unit price"></td>' +
+      '<td class="col-amt amt">$0.00</td>' +
+      '<td class="col-rm"><button type="button" class="secondary remove-item" aria-label="Remove item">Remove</button></td>';
+    tbody.appendChild(tr);
+    var d = tr.querySelector('.desc'), q = tr.querySelector('.qty'), p = tr.querySelector('.price');
+    if(desc !== undefined) d.value = desc;
+    if(qty !== undefined) q.value = qty;
+    if(price !== undefined) p.value = price;
+    addBtn.disabled = rowCount() >= MAX_ITEMS;
+    return tr;
+  }
+  function readItems(){
+    var items = [];
+    tbody.querySelectorAll('tr').forEach(function(tr){
+      items.push({
+        description: tr.querySelector('.desc').value,
+        qty: parseFloat(tr.querySelector('.qty').value),
+        unitPrice: parseFloat(tr.querySelector('.price').value)
+      });
+    });
+    return items;
+  }
+  function readForm(){
+    return {
+      businessName: $('biz-name').value,
+      businessContact: $('biz-contact').value,
+      clientName: $('client-name').value,
+      clientContact: $('client-contact').value,
+      invoiceNumber: $('inv-number').value,
+      issueDate: $('issue-date').value,
+      dueDate: $('due-date').value,
+      items: readItems(),
+      taxPct: parseFloat($('tax').value),
+      notes: $('notes').value
+    };
+  }
+  function updateTotals(){
+    var data = readForm();
+    var r = calc(data.items, data.taxPct);
+    var rows = tbody.querySelectorAll('tr');
+    // Per-row amounts are recomputed from that row's own inputs: calc() drops
+    // qty-0 rows from its lines array, so index-mapping lines to rows would misalign.
+    rows.forEach(function(tr){
+      var q = parseFloat(tr.querySelector('.qty').value);
+      var p = parseFloat(tr.querySelector('.price').value);
+      var a = (isNum(q) && isNum(p) && q > 0 && p >= 0) ? round2(q * round2(p)) : 0;
+      tr.querySelector('.amt').textContent = money(a);
+    });
+    $('r-subtotal').textContent = money(r.subtotal);
+    $('r-tax').textContent = money(r.tax);
+    $('r-total').textContent = money(r.total);
+    $('tax-label').textContent = 'Tax (' + fmtQty((isNum(data.taxPct) && data.taxPct > 0) ? data.taxPct : 0) + '%)';
+  }
+  // Defaults: invoice number from today's date, issue today, due in 14 days.
+  (function defaults(){
+    var today = new Date();
+    var stamp = String(today.getFullYear()) + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0');
+    $('inv-number').value = 'INV-' + stamp + '-001';
+    $('issue-date').value = isoDate(today);
+    $('due-date').value = isoDate(new Date(today.getTime() + 14 * 86400000));
+  })();
+  addRow(); addRow();
+  updateTotals();
+  tbody.addEventListener('input', updateTotals);
+  tbody.addEventListener('click', function(ev){
+    if(!ev.target || !ev.target.classList || !ev.target.classList.contains('remove-item')) return;
+    var tr = ev.target.closest('tr');
+    if(tr) tr.remove();
+    if(rowCount() === 0) addRow();
+    addBtn.disabled = rowCount() >= MAX_ITEMS;
+    updateTotals();
+  });
+  addBtn.addEventListener('click', function(){
+    if(!addRow()) showMsg('An invoice holds at most ' + MAX_ITEMS + ' items — remove one to add another.');
+    else { showMsg(''); updateTotals(); }
+  });
+  $('tax').addEventListener('input', updateTotals);
+  downloadBtn.addEventListener('click', async function(){
+    var data = readForm();
+    var r = calc(data.items, data.taxPct);
+    if(!String(data.businessName).trim()){ showMsg('Enter your business name before downloading.'); return; }
+    if(!String(data.clientName).trim()){ showMsg('Enter the client name before downloading.'); return; }
+    if(!String(data.invoiceNumber).trim()){ showMsg('Enter an invoice number before downloading.'); return; }
+    if(!r.lines.length || !r.lines.some(function(l){ return l.amount > 0; })){
+      showMsg('Add at least one line item with an amount above $0.00.'); return;
+    }
+    if(r.lines.length > MAX_ITEMS){ showMsg('An invoice holds at most ' + MAX_ITEMS + ' items — remove one and try again.'); return; }
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = 'Generating…';
+    try {
+      var bytes = await buildInvoicePdf(data);
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      if(outUrl) URL.revokeObjectURL(outUrl);
+      outUrl = URL.createObjectURL(blob);
+      dl.href = outUrl;
+      dl.download = String(data.invoiceNumber).replace(/[^\w.\-]+/g, '-') + '.pdf';
+      dl.click();
+      showMsg('Invoice ' + data.invoiceNumber + ' downloaded (' + r.lines.length + ' item' + (r.lines.length > 1 ? 's' : '') + ', total ' + money(r.total) + ').', true);
+    } catch(e){
+      showMsg(e && e.message ? e.message : 'Could not generate the PDF.');
+    } finally {
+      downloadBtn.disabled = false;
+      downloadBtn.textContent = 'Download invoice PDF';
+    }
+  });
+})();
+</script>
+<section><h2>How to use</h2><ol>
+    <li>Fill in your business details and the client you are billing, then check the invoice number and dates — the due date defaults to 14 days after today.</li>
+    <li>Add line items with a description, quantity and unit price; the amount, subtotal, tax and total update live as you type.</li>
+    <li>Press Download invoice PDF to save a professional one-page PDF invoice — up to 12 items per invoice.</li>
+</ol></section>
+<section><h2>FAQ</h2>
+  <details><summary>Is the invoice generator really free?</summary><p>Yes. There is no sign-up, no watermark and no limit on how many invoices you create. The PDF is generated entirely in your browser, so the tool costs nothing to run.</p></details>
+  <details><summary>How many line items can an invoice have?</summary><p>Up to 12 line items fit on one page. If your invoice needs more items, split the work across two invoices — the Add item button stops at 12 so the PDF always stays on a single page.</p></details>
+  <details><summary>Is my business and client data uploaded anywhere?</summary><p>No. Everything you type stays on your device: the invoice PDF is built locally in your browser and is never sent to a server, so your business and client details remain private.</p></details>
+</section>
+<nav class="more"><h2>More tools</h2><ul>
+        <li><a href="../pdf-merge/">PDF Merge</a></li>
+        <li><a href="../image-to-pdf/">Image to PDF</a></li>
+        <li><a href="../salary-pay-calculator/">Salary &amp; Hourly Pay Calculator</a></li>
+        <li><a href="../vat-tax-calculator/">VAT &amp; Sales Tax Calculator</a></li>
+        <li><a href="../pdf-to-word/">PDF to Word</a></li>
+</ul></nav>
+</main>
+<footer class="site"><div class="foot-wrap">
+  <div class="foot-top">
+    <p class="foot-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2.4 L6 13.2 h4.08 L9.6 21.6 L18 10.8 h-4.32 z"/></svg></span> ToolsDaily</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../#ai-tools">AI Tools</a>
+      <a href="../#image-tools">Image Tools</a>
+      <a href="../#pdf-tools">PDF Tools</a>
+      <a href="../#calculators">Calculators</a>
+      <a href="../#text-tools">Text Tools</a>
+      <a href="../#converters">Converters</a>
+      <a href="../#generators">Generators</a>
+      <a href="../feedback/">Feedback</a>
+    </nav>
+  </div>
+  <p class="foot-note">Privacy first: every ToolsDaily tool runs 100% in your browser. Your files and text are never uploaded to a server.</p>
+  <div class="foot-copy"><p>© <span id="year">2026</span> ToolsDaily — free tools for everyday tasks.</p><p>103 tools · New tools added regularly.</p></div>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
