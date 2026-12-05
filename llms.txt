@@ -14,6 +14,7 @@
 - [Average Calculator](https://toolsdaily.vercel.app/average-calculator/): Free average calculator: paste a list of numbers and instantly get the mean, median, mode, range and sample standard deviation.
 - [AI Audio Transcriber](https://toolsdaily.vercel.app/audio-transcriber/): Free AI audio transcriber: turn voice memos, interviews and podcasts into text, then download .txt or .srt.
 - [AI Background Remover](https://toolsdaily.vercel.app/background-remover/): Free AI background remover: cut out any photo's background in seconds and download a transparent PNG.
+- [Barcode Generator](https://toolsdaily.vercel.app/barcode-generator/): Free barcode generator: make Code 128 and Code 39 barcodes from any text and download them as PNG.
 - [Base64 Encoder / Decoder](https://toolsdaily.vercel.app/base64-encoder-decoder/): Free Base64 encoder and decoder that runs in your browser: encode text or any file to Base64, or decode Base64 back to text or a downloadable file.
 - [Binary / Text Converter](https://toolsdaily.vercel.app/binary-text-converter/): Free binary to text converter: turn text into binary code and decode binary back to text, with UTF-8 support, one-click copy and .txt download.
 - [BMI Calculator](https://toolsdaily.vercel.app/bmi-calculator/): Free BMI calculator: enter your height and weight to get your Body Mass Index, its category and the healthy weight range for your height.
@@ -22,11 +23,13 @@
 - [Color Palette Generator](https://toolsdaily.vercel.app/color-palette-generator/): Free color palette generator: create harmonious color palettes in one click, lock the colors you love, copy HEX or RGB, and export as text.
 - [Compound Interest Calculator](https://toolsdaily.vercel.app/compound-interest-calculator/): Free compound interest calculator: see how savings grow with monthly contributions, a year-by-year table and a growth chart, plus a downloadable CSV schedule.
 - [CSS Gradient Generator](https://toolsdaily.vercel.app/css-gradient-generator/): Free CSS gradient generator: design linear and radial gradients with custom color stops and angle, preview live, and copy the CSS or download a .css file.
+- [CSS Minifier](https://toolsdaily.vercel.app/css-minifier/): Free CSS minifier: strip comments and whitespace from your stylesheet and download the smaller .css file, with before/after sizes.
 - [CSV to JSON Converter](https://toolsdaily.vercel.app/csv-to-json-converter/): Free CSV to JSON converter: turn CSV data into JSON and back — custom delimiters, header rows, copy and download.
 - [Compress PDF](https://toolsdaily.vercel.app/pdf-compressor/): Free PDF compressor: shrink a PDF for email and upload limits, with a quality choice and before/after sizes.
 - [Calorie & TDEE Calculator](https://toolsdaily.vercel.app/calorie-tdee-calculator/): Free calorie and TDEE calculator: work out your BMR with the Mifflin-St Jeor formula and your daily calories for cutting, maintaining or bulking.
 - [Currency Converter](https://toolsdaily.vercel.app/currency-converter/): Free currency converter: convert between 150+ currencies with live exchange rates, with an offline fallback when you are not connected.
 - [Countdown to Date](https://toolsdaily.vercel.app/countdown-to-date/): Free countdown to date: count down the days, hours, minutes and seconds to any event date — with a live ticking display and a shareable link.
+- [Data Size Converter](https://toolsdaily.vercel.app/data-size-converter/): Free data size converter: convert between bytes, KB, MB, GB, TB and bits, in decimal and binary units.
 - [Date Difference Calculator](https://toolsdaily.vercel.app/date-difference-calculator/): Free date difference calculator: find the days, weeks and calendar months between any two dates, including leap years, and add or subtract days from a date.
 - [Debt Payoff Calculator](https://toolsdaily.vercel.app/debt-payoff-calculator/): Free debt payoff calculator: compare snowball vs avalanche, see months to debt-free, total interest and a month-by-month payoff table, downloadable as CSV.
 - [Dice Roller & Coin Flip](https://toolsdaily.vercel.app/dice-roller-coin-flip/): Free dice roller and coin flip: roll d4, d6, d8, d10, d12 or d20 dice, up to 10 at once, with roll history — plus a coin flip with heads and tails totals.
@@ -49,6 +52,7 @@
 - [Image Rotator & Flipper](https://toolsdaily.vercel.app/image-rotator-flipper/): Free image rotator and flipper: rotate any image 90°, 180° or 270° and flip it horizontally or vertically, then download it as PNG or JPG.
 - [Image SynthID Remover](https://toolsdaily.vercel.app/image-synthid-remover/): Free Image SynthID Remover: see the hidden data your photo carries — EXIF, GPS, XMP and C2PA — and download a clean copy with it stripped.
 - [Image to PDF](https://toolsdaily.vercel.app/image-to-pdf/): Free image to PDF converter: turn one or more JPG and PNG images into a single PDF, one image per page.
+- [Invoice Generator](https://toolsdaily.vercel.app/invoice-generator/): Free invoice generator: build a professional PDF invoice with client details, line items and tax.
 - [JSON Formatter](https://toolsdaily.vercel.app/json-formatter/): Free JSON formatter and validator: pretty-print, minify and check JSON with clear error messages.
 - [JWT Decoder](https://toolsdaily.vercel.app/jwt-decoder/): Free JWT decoder: decode a JSON Web Token’s header and payload, check its expiry — the token never leaves your device.
 - [Lorem Ipsum Generator](https://toolsdaily.vercel.app/lorem-ipsum-generator/): Free lorem ipsum generator: create placeholder text by paragraphs, sentences or words, with the classic 'Lorem ipsum dolor sit amet…' opening.
@@ -59,6 +63,7 @@
 - [Meme Generator](https://toolsdaily.vercel.app/meme-generator/): Free meme generator: add classic top and bottom captions to any image, or start from a blank canvas, and download the meme as a PNG.
 - [Morse Code Translator](https://toolsdaily.vercel.app/morse-code-translator/): Free Morse code translator: convert text to Morse code and decode Morse code back to text, with audio playback at any speed.
 - [Mortgage Calculator](https://toolsdaily.vercel.app/mortgage-calculator/): Free mortgage calculator: work out the monthly payment on a home loan — principal and interest plus tax, insurance and PMI — with a full amortization schedule and CSV download.
+- [Number Base Converter](https://toolsdaily.vercel.app/number-base-converter/): Free number base converter: convert numbers between decimal, binary, octal and hexadecimal, with live all-fields update.
 - [Number to Words Converter](https://toolsdaily.vercel.app/number-to-words-converter/): Free number to words converter: turn numbers into English words — plain, cheque-style or currency mode.
 - [OCR PDF](https://toolsdaily.vercel.app/ocr-pdf/): Free OCR for PDFs: read scanned or image-only PDFs into selectable text in your browser, then download it as .txt.
 - [Organize PDF](https://toolsdaily.vercel.app/organize-pdf/): Free PDF organizer: delete, reorder and rotate PDF pages with thumbnails, then save the rearranged file.
@@ -110,5 +115,5 @@
 
 ## Site
 
-- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 98 free tools by category, with live search.
+- [ToolsDaily home](https://toolsdaily.vercel.app/): browse all 103 free tools by category, with live search.
 - [Feedback](https://toolsdaily.vercel.app/feedback/): suggest a new tool or report a problem with one — we read every message.
