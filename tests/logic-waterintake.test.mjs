@@ -45,7 +45,7 @@ console.log('WATERINTAKE STATIC');
   ok(html.includes('<h1 class="rise rise-1">Water Intake Calculator</h1>'), 'waterintake: h1 present');
   ok((html.match(/<h1/g) || []).length === 1, 'waterintake: exactly ONE h1');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(html), 'waterintake: no emoji anywhere in the page');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'waterintake: footer counts 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'waterintake: footer counts 103 tools');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   const related = ['bmi-calculator', 'calorie-tdee-calculator', 'body-fat-calculator', 'sleep-calculator', 'age-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'waterintake: More-tools nav links exactly its 5 related tools');
