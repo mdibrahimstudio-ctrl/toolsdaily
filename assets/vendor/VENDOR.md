@@ -12,6 +12,7 @@ downloaded 2026-11-16. When upgrading, re-check the API against live docs first.
 | `pdf.min.js` + `pdf.worker.min.js` (+ `pdf.worker.js`, same content) | pdf.js (Mozilla) | **3.11.174** | jsdelivr `pdfjs-dist@3.11.174/build/` | Apache-2.0 |
 | `docx.umd.js` | docx | **9.15.4** | npm docx `dist/index.umd.cjs`, renamed to `.js` | MIT |
 | `qpdf/qpdf.js` + `qpdf/qpdf.wasm` | @neslinesli93/qpdf-wasm (QPDF compiled to WASM) | **0.3.1** | npm @neslinesli93/qpdf-wasm | ISC wrapper / Apache-2.0 (QPDF) |
+| `jsbarcode.all.min.js` | JsBarcode | **3.11.6** | npm jsbarcode `dist/JsBarcode.all.min.js` (UMD, all formats incl. CODE128 + CODE39) | MIT |
 | `tesseract/*` | tesseract.js + tesseract.js-core + eng data | **7.0.0** + core **7.0.0** | npm tesseract.js, tesseract.js-core; traineddata from tessdata.projectnaptha.com `4.0.0_fast` | Apache-2.0 |
 
 ### Why pdf.js 3.11.174 (not the latest 6.x)?
