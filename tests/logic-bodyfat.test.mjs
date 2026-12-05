@@ -46,7 +46,7 @@ console.log('BODYFAT STATIC');
   ok(html.includes('<h1 class="rise rise-1">Body Fat Calculator</h1>'), 'bodyfat: h1 present');
   ok((html.match(/<h1/g) || []).length === 1, 'bodyfat: exactly ONE h1 on the page');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(html), 'bodyfat: no emoji anywhere in the page');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'bodyfat: footer counts 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'bodyfat: footer counts 103 tools');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   const related = ['bmi-calculator', 'calorie-tdee-calculator', 'water-intake-calculator', 'age-calculator', 'pregnancy-due-date-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'bodyfat: More-tools nav links exactly its 5 related tools');
