@@ -66,17 +66,17 @@ console.log('USERNAME STATIC');
   const related = ['password-generator', 'fancy-text-generator', 'random-number-generator', 'uuid-generator', 'lorem-ipsum-generator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'username: More-tools nav links exactly its 5 related tools');
   const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
-  ok((sitemap.match(/<loc>/g) || []).length === 100, 'sitemap.xml has 100 URLs');
+  ok((sitemap.match(/<loc>/g) || []).length === 105, 'sitemap.xml has 105 URLs');
   ok(sitemap.includes('https://toolsdaily.vercel.app/username-generator/'), 'sitemap includes username-generator');
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok((home.match(/class="tool-card[\s"]/g) || []).length === 98, 'home has exactly 98 tool cards');
+  ok((home.match(/class="tool-card[\s"]/g) || []).length === 103, 'home has exactly 103 tool cards');
   ok(home.includes('/username-generator/'), 'home cards + nav include username-generator');
-  ok(home.includes('Ninety-eight handy tools'), 'home lead says Ninety-eight tools');
-  ok(home.includes('Generators <span class="n">10</span>'), 'home Generators chip says 10');
+  ok(home.includes('One hundred three handy tools'), 'home lead says One hundred three tools');
+  ok(home.includes('Generators <span class="n">12</span>'), 'home Generators chip says 12');
   const genSec = home.match(/<section class="cat" id="generators"[\s\S]*?<\/section>/)[0];
-  ok(genSec.includes('<span class="cat-n">10 tools</span>'), 'home Generators section says 10 tools');
+  ok(genSec.includes('<span class="cat-n">12 tools</span>'), 'home Generators section says 12 tools');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
-  ok(llms.includes('browse all 98 free tools'), 'llms.txt says 98 tools');
+  ok(llms.includes('browse all 103 free tools'), 'llms.txt says 103 tools');
   ok(llms.includes('https://toolsdaily.vercel.app/username-generator/'), 'llms.txt lists username-generator');
 }
 

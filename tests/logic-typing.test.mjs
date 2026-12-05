@@ -71,7 +71,7 @@ console.log('TYPING STATIC');
     const schema = (faq ? faq.mainEntity : []).map((q) => ({ name: q.name, text: q.acceptedAnswer.text }));
     ok(visible.length === 3 && JSON.stringify(visible) === JSON.stringify(schema), `typing: FAQPage schema exactly matches the ${visible.length} visible FAQs`);
   }
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'typing: footer says 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'typing: footer says 103 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'typing: no emoji anywhere on the page');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   const related = ['word-counter', 'text-case-converter', 'lorem-ipsum-generator', 'word-frequency-counter', 'morse-code-translator'];
