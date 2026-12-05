@@ -47,7 +47,7 @@ console.log('DEBTPAYOFF STATIC');
   ok((html.match(/<h1/g) || []).length === 1, 'debtpayoff: exactly ONE h1');
   ok(html.includes('<h1 class="rise rise-1">Debt Payoff Calculator</h1>'), 'debtpayoff: h1 present');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(html), 'debtpayoff: no emoji anywhere in the page');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'debtpayoff: footer counts 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'debtpayoff: footer counts 103 tools');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   const related = ['loan-calculator', 'mortgage-calculator', 'compound-interest-calculator', 'savings-goal-calculator', 'emi-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'debtpayoff: More-tools nav links exactly its 5 related tools');
