@@ -87,7 +87,7 @@ console.log('SAVINGS STATIC');
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'savings: More-tools nav links exactly its 5 related tools in order');
   const navHrefs = [...nav.matchAll(/href="\.\.\/([^/]+)\/"/g)].map((m) => m[1]);
   ok(JSON.stringify(navHrefs) === JSON.stringify(related), 'savings: nav.more order is compound, emi, loan, mortgage, percentage');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'savings: footer count line says 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'savings: footer count line says 103 tools');
   // Every ID the JS uses exists in the file (brief contract).
   const requiredIds = ['goal', 'current', 'deposit', 'rate', 'target-date', 'calc', 'results', 'r-months', 'r-date', 'r-deposits', 'r-interest', 'r-balance', 'year-table', 'year-body', 'download', 'dl', 'msg', 'target-info'];
   for (const id of requiredIds) {
