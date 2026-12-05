@@ -46,7 +46,7 @@ console.log('FUELCOST STATIC');
   ok((html.match(/<h1/g) || []).length === 1, 'fuelcost: exactly ONE h1');
   ok(html.includes('<h1 class="rise rise-1">Fuel Cost Calculator</h1>'), 'fuelcost: h1 present');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(html), 'fuelcost: no emoji anywhere in the page');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'fuelcost: footer counts 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'fuelcost: footer counts 103 tools');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   const related = ['emi-calculator', 'loan-calculator', 'percentage-calculator', 'unit-converter', 'discount-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'fuelcost: More-tools nav links exactly its 5 related tools');
