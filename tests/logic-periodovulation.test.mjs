@@ -47,7 +47,7 @@ console.log('PERIODOVULATION STATIC');
   ok(html.includes('<h1 class="rise rise-1">Period &amp; Ovulation Calculator</h1>'), 'periodovulation: h1 present');
   ok((html.match(/<h1/g) || []).length === 1, 'periodovulation: exactly ONE h1');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u.test(html), 'periodovulation: no emoji anywhere in the page');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'periodovulation: footer counts 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'periodovulation: footer counts 103 tools');
   const nav = html.match(/<nav class="more">[\s\S]*?<\/nav>/)[0];
   const related = ['pregnancy-due-date-calculator', 'age-calculator', 'date-difference-calculator', 'countdown-to-date', 'working-days-calculator'];
   ok((nav.match(/<li>/g) || []).length === related.length && related.every((s) => nav.includes(`href="../${s}/"`)), 'periodovulation: More-tools nav links exactly its 5 related tools');

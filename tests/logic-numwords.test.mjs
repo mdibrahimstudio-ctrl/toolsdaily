@@ -80,7 +80,7 @@ console.log('NUMWORDS STATIC');
   ok(related.every((s) => nav.includes(`href="../${s}/"`)), 'numwords: More-tools nav links the 5 related tools');
   ok(nav.indexOf('roman-numeral-converter') < nav.indexOf('unit-converter') && nav.indexOf('unit-converter') < nav.indexOf('currency-converter') && nav.indexOf('currency-converter') < nav.indexOf('binary-text-converter') && nav.indexOf('binary-text-converter') < nav.indexOf('date-difference-calculator'), 'numwords: More-tools nav links are in the required order');
   ok(nav.includes('>Roman Numeral Converter<') && nav.includes('>Unit Converter<') && nav.includes('>Currency Converter<') && nav.includes('>Binary / Text Converter<') && nav.includes('>Date Difference Calculator<'), 'numwords: More-tools nav uses the tools’ display names');
-  ok(html.includes('<p>98 tools · New tools added regularly.</p>'), 'numwords: footer says 98 tools');
+  ok(html.includes('<p>103 tools · New tools added regularly.</p>'), 'numwords: footer says 103 tools');
   ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), 'numwords: no emoji anywhere on the page');
   for (const id of ['#num', '#mode', '#convert', '#reset', '#copy', '#msg', '#r-result']) {
     ok(html.includes(`id="${id.slice(1)}"`), `numwords: element ${id} present`);
