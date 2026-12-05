@@ -78,6 +78,11 @@ const PAGES = [
   { path: 'savings-goal-calculator/', name: 'savings-goal-calculator', selectors: ['#goal', '#current', '#deposit', '#rate', '#calc', '#r-months', '#r-date', '#r-deposits', '#r-interest', '#r-balance', '#year-table', '#download', '#dl', '#msg'] },
   { path: 'sleep-calculator/', name: 'sleep-calculator', selectors: ['#wake-time', '#bed-time', '#fall-asleep', '#calc', '#now-btn', '#results', '#download', '#dl', '#msg'] },
   { path: 'working-days-calculator/', name: 'working-days-calculator', selectors: ['#start', '#end', '#inclusive', '#holidays', '#days', '#direction', '#calc', '#r-working', '#r-weekends', '#r-holidays', '#r-total', '#download', '#dl', '#msg'] },
+  { path: 'data-size-converter/', name: 'data-size-converter', selectors: ['#value', '#from-unit', '#to-unit', '#convert', '#result', '#all-rows'] },
+  { path: 'number-base-converter/', name: 'number-base-converter', selectors: ['#in-dec', '#in-bin', '#in-oct', '#in-hex', '#bits-row'] },
+  { path: 'barcode-generator/', name: 'barcode-generator', selectors: ['#input', '#format', '#generate', '#download', '#dl', '#barcode'] },
+  { path: 'invoice-generator/', name: 'invoice-generator', selectors: ['#biz-name', '#client-name', '#inv-number', '#add-item', '#download', '#dl', '#r-total'] },
+  { path: 'css-minifier/', name: 'css-minifier', selectors: ['#input', '#minify', '#output', '#copy', '#download', '#dl', '#st-orig'] },
   { path: 'feedback/', name: 'feedback', selectors: ['#feedback-form', '#fb-tool', '#fb-message', '#fb-name', '#fb-email', '#fb-submit', '#fb-target', '#fb-msg'] },
 ];
 
