@@ -244,6 +244,11 @@ function stubBarcodeEnv(win) {
     };
   };
   win.HTMLCanvasElement.prototype.toDataURL = function () {
+    // Regression guard for the 2026-12-06 live bug: JsBarcode sets the SVG
+    // size as e.g. width="272px", and assigning "272px" to canvas.width
+    // coerced to 0, so toDataURL() returned "data:," (an empty download).
+    // The download code must parse the number off, giving a real canvas.
+    win.__tdCanvasSize = { w: this.width, h: this.height };
     return 'data:image/png;base64,FAKEPNG';
   };
   win.Image = class {
@@ -337,6 +342,7 @@ console.log('BARCODE UI (jsdom, real page)');
   const href = q('#dl').getAttribute('href');
   ok(typeof href === 'string' && href.startsWith('data:image/png'), `barcode UI: download sets dl.href to a data:image/png URL (got ${String(href).slice(0, 30)}…)`);
   ok(q('#dl').getAttribute('download') === 'barcode.png', 'barcode UI: dl downloads as barcode.png');
+  ok(w.__tdCanvasSize && w.__tdCanvasSize.w > 0 && w.__tdCanvasSize.h > 0, `barcode UI: PNG canvas has real dimensions (${w.__tdCanvasSize ? w.__tdCanvasSize.w + 'x' + w.__tdCanvasSize.h : 'none'})`);
   // Generate button also works.
   setVal('#format', 'CODE39');
   setVal('#input', 'ABC-123');
