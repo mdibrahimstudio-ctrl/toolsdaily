@@ -197,15 +197,25 @@ gtag('config', 'G-KX85CZXTR4');
     var url = URL.createObjectURL(svgBlob);
     var img = new Image();
     img.onload = function(){
+      // JsBarcode sets the SVG size as e.g. width="272px": the "px" suffix
+      // must be parsed off — assigning "272px" to canvas.width coerces to 0,
+      // and toDataURL() of a 0x0 canvas returns "data:," (an empty file).
+      var w = parseInt(svg.getAttribute('width'), 10) || img.naturalWidth || img.width || 300;
+      var h = parseInt(svg.getAttribute('height'), 10) || img.naturalHeight || img.height || 100;
       var canvas = document.createElement('canvas');
-      canvas.width = svg.getAttribute('width') || img.width || 300;
-      canvas.height = svg.getAttribute('height') || img.height || 100;
+      canvas.width = w;
+      canvas.height = h;
       var ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0);
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
       URL.revokeObjectURL(url);
-      $('dl').setAttribute('href', canvas.toDataURL('image/png'));
+      var dataUrl = canvas.toDataURL('image/png');
+      if (!dataUrl || dataUrl.indexOf('data:image/png;base64,') !== 0 || dataUrl.length <= 22) {
+        setMsg('Could not create the PNG. Try generating the barcode again.', 'err');
+        return;
+      }
+      $('dl').setAttribute('href', dataUrl);
       setMsg('Downloaded barcode.png.', 'ok');
       $('dl').click();
     };
